@@ -97,7 +97,7 @@ export default function ChatBot() {
       <div className="shrink-0 border-t border-[#dce9e7] p-3">
         <div className="mb-3 flex gap-4 text-xs font-semibold"><Link href="/clinics">{ko ? "추천 목록" : "Seoul notes"} ↗</Link><Link href="/prices">{ko ? "가격표" : "Prices"} ↗</Link><Link href="/ai">{ko ? "AI 도구" : "AI tools"} ↗</Link></div>
         <form onSubmit={(event) => { event.preventDefault(); void send(); }} className="flex gap-2">
-          <input ref={inputRef} aria-label={ko ? "질문 입력" : "Your question"} value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && event.nativeEvent.isComposing) event.preventDefault(); }} maxLength={2000} placeholder={ko ? "예: 코 재수술 상담 어디서 받을까요?" : "Ask Tangle AI"} className="field min-w-0 flex-1 !rounded-xl !py-2.5 !text-sm" />
+          <input ref={inputRef} aria-label={ko ? "질문 입력" : "Your question"} value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && event.nativeEvent.isComposing) event.preventDefault(); }} maxLength={2000} placeholder={ko ? "예: 코 재수술 상담 어디서 받을까요?" : "Ask Tangle AI"} className="field min-w-0 flex-1 !rounded-xl !py-2.5 !text-[16px]" />
           <button type="submit" disabled={loading || !input.trim()} aria-label={t("chat.send")} className="rounded-xl bg-[#183e34] px-4 text-white disabled:opacity-40">↑</button>
         </form>
         <p className="mt-2 text-[10px] leading-5 text-stone-500">{ko ? "질문은 답변을 위해 OpenAI로 전송되고 저장하지 않아요. 이름·연락처는 적지 마세요." : "Questions are sent to OpenAI to answer and are not stored. Do not include personal details."}</p>

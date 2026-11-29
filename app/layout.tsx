@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ChatBot from "./components/ChatBot";
 import BottomTabs from "./components/하단탭";
+import ServiceWorker from "./components/서비스워커";
 import LanguageProvider from "./components/LanguageProvider";
 import Link from "next/link";
 import TangleLogo from "./components/탱글로고";
@@ -28,6 +29,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+// 견적·로그인 기능은 준비가 끝나기 전까지 숨깁니다.
+const quoteEnabled = process.env.QUOTE_WORKFLOW_ENABLED === "true";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -53,18 +57,23 @@ export default function RootLayout({
                 <Link href="/ai">탱글 AI</Link>
                 <Link href="/global">Global patients</Link>
                 <Link href="/recommend">조건별 추천</Link>
-                <Link href="/request">견적 요청</Link>
                 <Link href="/booking">상담 준비</Link>
-                <Link href="/hospital">병원 센터</Link>
-                <Link href="/my">내 요청</Link>
+                {quoteEnabled && <Link href="/request">견적 요청</Link>}
+                {quoteEnabled && <Link href="/hospital">병원 센터</Link>}
+                {quoteEnabled && <Link href="/my">내 요청</Link>}
               </nav>
             </div>
             <FooterPartnerStrip><TangleXDrAidee variant="strip" placement="footer" /></FooterPartnerStrip>
             <p className="mt-4 max-w-3xl text-xs leading-6">경험 추천과 참고 가격은 상담 준비를 위한 정보입니다. 개인별 시술 적합성·비용·현재 진료 여부는 의료기관에 확인해 주세요.</p>
-            <p className="mt-2 text-xs"><Link href="/privacy" className="font-semibold text-[var(--color-carbon)] underline underline-offset-4">개인정보처리방침</Link></p>
+            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+              <Link href="/privacy" className="font-semibold text-[var(--color-carbon)] underline underline-offset-4">개인정보처리방침</Link>
+              <Link href="/terms" className="underline underline-offset-4">이용약관</Link>
+              <Link href="/support" className="underline underline-offset-4">고객지원</Link>
+            </p>
           </footer>
           <ChatBot />
           <BottomTabs />
+          <ServiceWorker />
         </LanguageProvider>
       </body>
     </html>

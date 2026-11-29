@@ -25,7 +25,7 @@
   --color-warm-paper: #f3efe8;
   --color-line: #e6dfd4;
   --color-line-soft: rgba(32, 34, 31, 0.08);
-  --color-muted: rgba(29, 31, 28, 0.64);
+  --color-muted: rgba(29, 31, 28, 0.7);
   --color-muted-light: rgba(32, 34, 31, 0.44);
   --font-body: "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", Inter, ui-sans-serif, system-ui, sans-serif;
   --font-display: "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", Inter, ui-sans-serif, system-ui, sans-serif;
@@ -120,8 +120,9 @@ span {
     color: var(--accent);
   }
 
+  /* 아이폰은 16px보다 작은 입력칸을 누르면 화면을 확대하므로 16px로 둡니다. */
   .field {
-    @apply w-full rounded-[18px] border border-[var(--color-silver-mist)] bg-white/85 px-4 py-3 text-[15px] outline-none;
+    @apply w-full rounded-[18px] border border-[var(--color-silver-mist)] bg-white/85 px-4 py-3 text-[16px] outline-none;
     color: var(--color-carbon);
   }
 
@@ -276,3 +277,7 @@ button:disabled { cursor: not-allowed; }
 @media (max-width: 767px) {
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
+
+/* 앱처럼: 탭할 때 회색 상자 없애기, 끝에서 튕기며 새로고침되는 동작 줄이기 */
+html { -webkit-tap-highlight-color: transparent; }
+body { overscroll-behavior-y: none; }

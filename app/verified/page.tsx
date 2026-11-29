@@ -28,7 +28,14 @@ export default function VerifiedPage() {
         <p className="mt-6 max-w-2xl text-[16px] leading-8 text-[var(--color-muted)]">
           후기나 광고가 아니라, 원장님이 직접 낸 서류로 확인해요. 아래 기준을 모두 통과한 병원만 올리고, 1년마다 다시 확인해요.
         </p>
-        <div className="mt-6 flex flex-wrap gap-2 text-xs font-medium text-[#53665b]">
+        <a href="#list-title" className="mt-6 flex items-center justify-between gap-4 rounded-[20px] bg-[var(--brand)] px-5 py-4 text-white">
+          <span>
+            <span className="block text-[13px] text-white/70">지금 검증 현황</span>
+            <span className="mt-0.5 block text-[18px] font-bold">{clinics.length > 0 ? `검증 완료 ${clinics.length}곳` : "검증 완료 0곳 · 첫 병원 심사 중"}</span>
+          </span>
+          <span aria-hidden="true" className="text-[20px]">↓</span>
+        </a>
+        <div className="mt-4 flex flex-wrap gap-2 text-[13px] font-medium text-[#53665b]">
           <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">서류로 확인</span>
           <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">광고비로 못 사요</span>
           <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">1년마다 재확인</span>
@@ -42,8 +49,11 @@ export default function VerifiedPage() {
             <li key={criterion.id} className="rounded-[22px] border border-[var(--color-silver-mist)] bg-white p-5">
               <p className="flex items-center gap-2 text-[12px] font-bold text-[var(--accent)]"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand)]"><CheckIcon /></span>{String(index + 1).padStart(2, "0")}</p>
               <h3 className="mt-3 text-[17px] font-bold text-[var(--color-carbon)]">{criterion.title}</h3>
-              <p className="mt-2 text-[14px] leading-6 text-[var(--color-muted)]">{criterion.detail}</p>
-              <p className="mt-3 border-t border-[var(--color-silver-mist)] pt-3 text-[12px] text-[#5f6d63]">확인 방법 · {criterion.proof}</p>
+              <p className="mt-2 text-[15px] leading-6 text-[#4d5c52]">{criterion.detail}</p>
+              <details className="group mt-3 border-t border-[var(--color-silver-mist)] pt-2">
+                <summary className="flex min-h-[40px] cursor-pointer list-none items-center justify-between text-[13px] font-semibold text-[var(--brand)]">확인 방법<span aria-hidden="true" className="transition group-open:rotate-180">⌄</span></summary>
+                <p className="pb-1 text-[13px] leading-6 text-[#4d5c52]">{criterion.proof}</p>
+              </details>
             </li>
           ))}
         </ul>

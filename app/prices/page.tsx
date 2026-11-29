@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import PriceIndexNote from "../components/PriceIndexNote";
 import StandardPriceTable, { StandardPriceNotice } from "../components/시술표준가격";
 import PublicPriceList from "../components/공개시술가격목록";
@@ -100,7 +101,7 @@ export default async function PricesPage() {
           <a href="#price-method" className="mt-2 inline-block text-sm font-medium text-[var(--brand)] underline underline-offset-4">가격 집계 기준</a>
         </section>
 
-        <PublicPriceList items={getPublicPriceSummaries()} />
+        <Suspense fallback={null}><PublicPriceList items={getPublicPriceSummaries()} /></Suspense>
         <PublicPriceMethod />
         <details id="price-archive" className="scroll-mt-24 rounded-2xl border border-[var(--color-silver-mist)] bg-white p-4 sm:p-6">
           <summary className="cursor-pointer font-semibold text-[var(--brand)]">이전 가격 자료 보기</summary>

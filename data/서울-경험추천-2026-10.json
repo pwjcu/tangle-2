@@ -34,13 +34,13 @@
       "source_text": "리투오 : 닥터미 의원 전윤주, 이서하님"
     },
     {
-      "id": "gouri", "category": "skin", "title": "고우리", "summary": "고우리 추천 정보는 아직 모으는 중이에요.",
+      "id": "gouri", "category": "skin", "title": "고우리", "summary": "콜라겐 생성을 돕는 주사 고우리로 추천받은 곳이에요.",
       "treatments": ["고우리"],
       "aliases": [],
-      "status": "insufficient",
-      "providers": [],
+      "status": "experience",
+      "providers": [{"clinic": "레디피부과", "doctors": [], "location_hint": null, "note": "대표원장 진료"}],
       "note": null,
-      "source_text": "고우리 : 데이터 부족"
+      "source_text": "고우리 : 데이터 부족 / 운영진 추천 (2026-11-29): 고우리 — 레디피부과(대표원장)"
     },
     {
       "id": "sofwave-toning-hair-removal", "category": "skin", "title": "소프웨이브·토닝·제모", "summary": "소프웨이브 리프팅부터 토닝·제모까지 한곳에서 받은 곳이에요.",
@@ -63,11 +63,11 @@
     {
       "id": "thread-lifting-fillers", "category": "skin", "title": "실리프팅·필러", "summary": "실리프팅(압토스 포함)과 필러로 추천받은 원장님들이에요.",
       "treatments": ["실리프팅", "압토스", "필러"],
-      "aliases": ["실 리프팅"],
+      "aliases": ["실 리프팅", "미엘르인", "킴 카다시안"],
       "status": "experience",
-      "providers": [{"clinic": "페이스플러스", "doctors": ["박정근"], "location_hint": null, "note": null}, {"clinic": "창피부과", "doctors": ["김창식"], "location_hint": null, "note": null}],
+      "providers": [{"clinic": "페이스플러스", "doctors": ["박정근"], "location_hint": null, "note": null}, {"clinic": "창피부과", "doctors": ["김창식"], "location_hint": null, "note": null}, {"clinic": "미엘르인청담", "doctors": ["정재윤"], "location_hint": "청담", "note": "리프팅 특화 의원. 2025년 방한한 킴 카다시안이 방문한 곳으로 보도됐어요."}],
       "note": null,
-      "source_text": "실리프팅 (압토스 포함), 필러 : 페이스플러스 박정근 님 , 창피부과 김창식 님"
+      "source_text": "실리프팅 (압토스 포함), 필러 : 페이스플러스 박정근 님 , 창피부과 김창식 님 / 운영진 추천 (2026-11-29): 실리프팅 — 미엘르인청담(킴 카다시안 방문 병원)"
     },
     {
       "id": "acne-scars", "category": "skin", "title": "여드름 흉터", "summary": "여드름 흉터 치료로 추천받은 원장님이에요.",
@@ -115,13 +115,13 @@
       "source_text": "윤곽 : 안승현 님, 박정근 님"
     },
     {
-      "id": "eyes", "category": "surgery", "title": "눈", "summary": "쌍꺼풀과 트임 수술로 추천받은 병원과 원장님들이에요.",
-      "treatments": ["눈", "쌍꺼풀", "앞트임", "뒷밑트임"],
-      "aliases": ["눈 성형", "매몰", "빵트임", "뒤트임", "밑트임", "쌍수"],
+      "id": "eyes", "category": "surgery", "title": "눈", "summary": "쌍꺼풀·트임·하안검 등 눈 성형. 운영진이 직접 받은 곳 2곳이 있어요.",
+      "treatments": ["눈", "쌍꺼풀", "앞트임", "뒷밑트임", "하안검"],
+      "aliases": ["눈 성형", "매몰", "빵트임", "뒤트임", "밑트임", "쌍수", "눈밑 수술", "아래 눈꺼풀"],
       "status": "experience",
-      "providers": [{"clinic": "에이비성형외과", "doctors": ["배인호"], "location_hint": "강남역", "note": null, "address": "서울 서초구 서초대로77길 17 2~4층", "links": [{"kind": "phone", "url": "tel:+8225121288"}]}, {"clinic": "조셉성형외과", "doctors": [], "location_hint": "구리역 (경기 구리)", "note": null, "experience": "쌍꺼풀(매몰)·앞트임. 14년이 지나도 풀리지 않았고 흉 없이 자연스러워요.", "region": "경기 구리"}, {"clinic": "디엠성형외과", "doctors": [], "location_hint": "압구정역", "note": "대표원장 유원민·이주홍", "experience": "비절개 뒷밑트임(빵트임). 시간이 지나며 조금 돌아왔지만, 하기 전보다 눈이 확실히 커졌어요.", "address": "서울 강남구 압구정로 158 2층"}],
+      "providers": [{"clinic": "에이비성형외과", "doctors": ["배인호"], "location_hint": "강남역", "note": null, "address": "서울 서초구 서초대로77길 17 2~4층", "links": [{"kind": "phone", "url": "tel:+8225121288"}]}, {"clinic": "조셉성형외과", "doctors": [], "location_hint": "구리역 (경기 구리)", "note": null, "experience": "쌍꺼풀(매몰)·앞트임. 14년이 지나도 풀리지 않았고 흉 없이 자연스러워요.", "region": "경기 구리"}, {"clinic": "디엠성형외과", "doctors": [], "location_hint": "압구정역", "note": "대표원장 유원민·이주홍", "experience": "비절개 뒷밑트임(빵트임). 시간이 지나며 조금 돌아왔지만, 하기 전보다 눈이 확실히 커졌어요.", "address": "서울 강남구 압구정로 158 2층"}, {"clinic": "비아이오성형외과", "doctors": ["조인창"], "location_hint": null, "note": null}, {"clinic": "제이미성형외과", "doctors": [], "location_hint": null, "note": null}, {"clinic": "유이성형외과", "doctors": [], "location_hint": null, "note": "하안검(아래 눈꺼풀) 수술"}],
       "note": null,
-      "source_text": "눈 : 배인호 님 / 운영진 경험: 쌍꺼풀·앞트임 — 조셉성형외과(구리역), 뒷밑트임 — 디엠성형외과(압구정역)"
+      "source_text": "눈 : 배인호 님 / 운영진 경험: 쌍꺼풀·앞트임 — 조셉성형외과(구리역), 뒷밑트임 — 디엠성형외과(압구정역) / 운영진 추천 (2026-11-29): 눈성형 — 비아이오 조인창, 제이미성형외과, 유이성형외과(하안검)"
     },
     {
       "id": "breast", "category": "surgery", "title": "가슴 (보형물 상담)", "summary": "가슴 보형물 상담을 위해 방문한 병원 10곳이에요.",
@@ -217,11 +217,11 @@
     {
       "id": "ulthera-thermage-output", "category": "skin", "title": "울쎄라·써마지 — 출력 관련 경험", "summary": "울쎄라·써마지 출력을 아끼지 않는다는 경험담이 있는 곳이에요.",
       "treatments": ["울쎄라", "써마지"],
-      "aliases": ["강한 출력", "울세라"],
+      "aliases": ["강한 출력", "울세라", "울써마지", "닥터리필", "디엘브"],
       "status": "experience",
-      "providers": [{"clinic": "뷰앤플 의원", "doctors": [], "location_hint": null, "note": null}],
+      "providers": [{"clinic": "뷰앤플 의원", "doctors": [], "location_hint": null, "note": null}, {"clinic": "디엘브의원", "doctors": [], "location_hint": "홍대 (닥터리필)", "note": null}],
       "note": null,
-      "source_text": "강한 출력 울쎄라, 써마지 : 뷰앤플 의원"
+      "source_text": "강한 출력 울쎄라, 써마지 : 뷰앤플 의원 / 운영진 추천 (2026-11-29): 울써마지 — 홍대 디엘브(닥터리필)"
     },
     {
       "id": "body-care", "category": "body", "title": "체형 관리", "summary": "체형 관리로 꾸준히 다닌 한의원들이에요.",
@@ -285,6 +285,51 @@
       "providers": [{"clinic": "청담고운세상닥터지피부과", "doctors": ["도미옥"], "location_hint": "압구정로데오 (논현동)", "note": null, "address": "서울 강남구 도산대로 326 대동타워 5층"}, {"clinic": "나의계절의원", "doctors": ["김근영"], "location_hint": "대구 반월당", "note": null, "region": "대구", "address": "대구 중구 명륜로23길 106 반월당역클래시아 2차 5층", "links": [{"kind": "phone", "url": "tel:+82534247575"}]}, {"clinic": "비엘성형외과", "doctors": ["조한결"], "location_hint": "대구", "note": "소속은 방문 전에 확인해 주세요.", "region": "대구"}],
       "note": null,
       "source_text": "기억에 남는 피부과 원장님 TOP 5 중 — 청담고운세상피부과 도미옥, 대구 나의계절의원 김근영, 대구 지금은 비엘 조한결 (나머지 두 분은 다른 항목에 있음)"
+    },
+    {
+      "id": "fillers", "category": "skin", "title": "필러", "summary": "얼굴 전체 균형을 보고 자연스럽게 채우는 필러로 추천받은 원장님들이에요.",
+      "treatments": ["필러"],
+      "aliases": ["볼륨 필러", "앞볼 필러", "팔자 필러", "이마 필러"],
+      "status": "experience",
+      "providers": [{"clinic": "닥터디자이너의원", "doctors": [], "location_hint": "청담", "note": null}, {"clinic": "끌로에피부과", "doctors": [], "location_hint": "압구정", "note": null}, {"clinic": "조재홍피부과", "doctors": ["조재홍"], "location_hint": null, "note": null}, {"clinic": "스토리클리닉", "doctors": ["김주하"], "location_hint": null, "note": null}],
+      "note": null,
+      "source_text": "운영진 추천 (2026-11-29): 필러 — 닥터디자이너의원 청담, 압구정 끌로에 피부과, 조재홍피부과, 스토리클리닉 김주하 원장님"
+    },
+    {
+      "id": "face-contour-injection", "category": "skin", "title": "얼굴 윤곽 주사", "summary": "수술 없이 얼굴선을 정리하는 윤곽 주사로 추천받은 곳이에요.",
+      "treatments": ["윤곽주사", "더모톡신", "셀르디엠V"],
+      "aliases": ["얼굴형", "얼굴 라인", "턱선"],
+      "status": "experience",
+      "providers": [{"clinic": "마이어스클리닉", "doctors": [], "location_hint": null, "note": "더모톡신"}, {"clinic": "에비앙스의원", "doctors": [], "location_hint": null, "note": "셀르디엠V"}],
+      "note": null,
+      "source_text": "운영진 추천 (2026-11-29): 얼굴형 — 마이어스클리닉(더모톡신), 에비앙스의원(셀르디엠v)"
+    },
+    {
+      "id": "onda", "category": "skin", "title": "온다 리프팅 (얼굴·바디)", "summary": "극초단파로 지방층을 관리하는 온다 리프팅으로 추천받은 곳이에요.",
+      "treatments": ["온다", "온다 리프팅", "바디 온다"],
+      "aliases": ["온다리프팅"],
+      "status": "experience",
+      "providers": [{"clinic": "아르나의원", "doctors": ["이현아"], "location_hint": null, "note": "얼굴 온다"}, {"clinic": "그램한의원", "doctors": [], "location_hint": null, "note": "바디 온다 · 대표원장 진료"}],
+      "note": null,
+      "source_text": "운영진 추천 (2026-11-29): 온다 — 아르나의원 이현아원장님(얼굴), 그램한의원(바디 - 대표원장님)"
+    },
+    {
+      "id": "neck-wrinkles", "category": "skin", "title": "목주름", "summary": "목주름 개선 시술로 추천받은 곳이에요.",
+      "treatments": ["목주름"],
+      "aliases": ["목 주름", "넥 라인"],
+      "status": "experience",
+      "providers": [{"clinic": "릴리브의원", "doctors": [], "location_hint": null, "note": "남성 원장님 진료"}],
+      "note": null,
+      "source_text": "운영진 추천 (2026-11-29): 목주름 — 릴리브의원(남자원장님)"
+    },
+    {
+      "id": "instant-glow", "category": "skin", "title": "즉각적인 피부 광채·결 개선", "summary": "시술 직후부터 피부가 맑고 윤기 있어 보이는 관리로 추천받은 곳이에요.",
+      "treatments": ["광채", "피부결", "물광"],
+      "aliases": ["뽀용한 피부", "광채 시술", "고우리", "셀르디엠V", "동안"],
+      "status": "experience",
+      "providers": [{"clinic": "레디피부과", "doctors": [], "location_hint": null, "note": "고우리 · 대표원장 진료"}, {"clinic": "에비앙스의원", "doctors": [], "location_hint": null, "note": "셀르디엠V"}, {"clinic": "서울원피부과", "doctors": [], "location_hint": null, "note": null}, {"clinic": "동안의원", "doctors": [], "location_hint": null, "note": null}],
+      "note": null,
+      "source_text": "운영진 추천 (2026-11-29): 바로 뽀용한 얼굴 — 레디피부과(고우리-대표원장님), 에비앙스의원(셀르디엠v), 서울원피부과, 동안의원"
     },
     {
       "id": "orthodontics", "category": "dental", "title": "치아교정", "summary": "반투명 브라켓 교정으로 추천받은 치과예요.",

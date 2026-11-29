@@ -17,6 +17,7 @@ export default function VerifiedApplyForm({ kakaoUrl }: { kakaoUrl: string | nul
   const [error, setError] = useState("");
   const [result, setResult] = useState<Result>(null);
   const [copied, setCopied] = useState(false);
+  const [step, setStep] = useState(1);
 
   const items = declarationItems.filter((item) => !item.surgeryOnly || surgery === true);
   const allChecked = surgery !== null && items.every((item) => checked[item.id]);
@@ -39,7 +40,16 @@ export default function VerifiedApplyForm({ kakaoUrl }: { kakaoUrl: string | nul
     } finally { setLoading(false); }
   };
 
-  const field = "field w-full";
+  const stepOk = [
+    form.clinic.trim().length >= 2 && form.doctor.trim().length >= 2 && form.specialty.trim().length >= 2 && form.address.trim().length >= 5,
+    form.contact_name.trim().length >= 2 && /^[0-9+\-() ]{8,20}$/.test(form.contact_phone.trim()),
+  ];
+  const stepNames = ["병원 정보", "연락받을 분", "자기신고·동의"];
+  const goTo = (next: number) => {
+    setStep(next);
+    document.getElementById("apply-steps")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const field = "field w-full min-h-[48px]";
   const label = "grid gap-2 text-[14px] font-semibold text-[var(--color-carbon)]";
 
   if (result) {
@@ -81,7 +91,15 @@ export default function VerifiedApplyForm({ kakaoUrl }: { kakaoUrl: string | nul
         <p className="mt-4 text-[16px] leading-8 text-[var(--color-muted)]">검증은 무료이고, 광고비로 살 수 없어요. 신청 후 서류를 받아 하나씩 확인하고, 모든 기준을 통과하면 검증 병원에 올려 드려요.</p>
       </section>
 
-      <form className="shell grid max-w-3xl gap-8" onSubmit={(event) => { event.preventDefault(); void submit(); }}>
+      <div id="apply-steps" className="shell max-w-3xl scroll-mt-20 pb-5">
+        <p className="text-[14px] font-semibold text-[var(--color-carbon)]"><span className="text-[var(--brand)]">{step}</span> / 3 · {stepNames[step - 1]}</p>
+        <ol className="mt-2 grid grid-cols-3 gap-1.5" aria-label="신청 단계">
+          {stepNames.map((name, index) => <li key={name} aria-current={step === index + 1 ? "step" : undefined} className={`h-1.5 rounded-full ${index < step ? "bg-[var(--brand)]" : "bg-[#e2ddd4]"}`}><span className="sr-only">{name}</span></li>)}
+        </ol>
+      </div>
+
+      <form className="shell grid max-w-3xl gap-8" onSubmit={(event) => { event.preventDefault(); if (step < 3) { if (stepOk[step - 1]) goTo(step + 1); return; } void submit(); }}>
+        {step === 1 && <>
         <fieldset className="grid gap-4 rounded-[24px] border border-[var(--color-silver-mist)] bg-white p-5 sm:grid-cols-2 sm:p-7">
           <legend className="px-1 text-[16px] font-bold">병원 정보</legend>
           <label className={label}>병원명<input required maxLength={80} value={form.clinic} onChange={set("clinic")} className={field} /></label>
@@ -90,6 +108,11 @@ export default function VerifiedApplyForm({ kakaoUrl }: { kakaoUrl: string | nul
           <label className={label}>홈페이지 (선택)<input type="url" maxLength={300} placeholder="https://" value={form.website} onChange={set("website")} className={field} /></label>
           <label className={`${label} sm:col-span-2`}>병원 주소<input required maxLength={160} value={form.address} onChange={set("address")} className={field} /></label>
         </fieldset>
+        <button type="submit" disabled={!stepOk[0]} className="action-primary w-full disabled:opacity-40 sm:w-auto">다음<Arrow /></button>
+        {!stepOk[0] && <p className="-mt-5 text-[13px] text-[var(--color-muted)]">병원명, 원장 이름, 전문과목, 주소를 적으면 다음으로 넘어가요.</p>}
+        </>}
+
+        {step === 2 && <>
 
         <fieldset className="grid gap-4 rounded-[24px] border border-[var(--color-silver-mist)] bg-white p-5 sm:grid-cols-3 sm:p-7">
           <legend className="px-1 text-[16px] font-bold">연락받을 분</legend>
@@ -97,6 +120,14 @@ export default function VerifiedApplyForm({ kakaoUrl }: { kakaoUrl: string | nul
           <label className={label}>연락처<input required inputMode="tel" maxLength={20} placeholder="010-0000-0000" value={form.contact_phone} onChange={set("contact_phone")} className={field} /></label>
           <label className={label}>이메일 (선택)<input type="email" maxLength={120} value={form.contact_email} onChange={set("contact_email")} className={field} /></label>
         </fieldset>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => goTo(1)} className="action-secondary">이전</button>
+          <button type="submit" disabled={!stepOk[1]} className="action-primary flex-1 disabled:opacity-40 sm:flex-none">다음<Arrow /></button>
+        </div>
+        {!stepOk[1] && <p className="-mt-5 text-[13px] text-[var(--color-muted)]">이름과 연락처(숫자와 -)를 적으면 다음으로 넘어가요.</p>}
+        </>}
+
+        {step === 3 && <>
 
         <fieldset className="rounded-[24px] border border-[var(--color-silver-mist)] bg-white p-5 sm:p-7">
           <legend className="px-1 text-[16px] font-bold">원장님 자기신고</legend>
@@ -104,14 +135,14 @@ export default function VerifiedApplyForm({ kakaoUrl }: { kakaoUrl: string | nul
           <div className="mt-2 flex gap-2" role="radiogroup">
             {[{ v: true, t: "수술을 해요" }, { v: false, t: "수술은 안 해요" }].map((option) => (
               <button key={option.t} type="button" role="radio" aria-checked={surgery === option.v} onClick={() => setSurgery(option.v)}
-                className={`rounded-full border px-4 py-2 text-[14px] font-semibold ${surgery === option.v ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[var(--color-silver-mist)] text-[var(--color-muted)]"}`}>{option.t}</button>
+                className={`min-h-[44px] rounded-full border px-5 py-2 text-[14px] font-semibold ${surgery === option.v ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[var(--color-silver-mist)] text-[var(--color-muted)]"}`}>{option.t}</button>
             ))}
           </div>
           <ul className="mt-5 space-y-3">
             {items.map((item) => (
               <li key={item.id}>
-                <label className="flex cursor-pointer gap-3 text-[14px] leading-6">
-                  <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[var(--brand)]" checked={Boolean(checked[item.id])} onChange={(event) => setChecked({ ...checked, [item.id]: event.target.checked })} />
+                <label className="flex min-h-[44px] cursor-pointer gap-3 py-1 text-[15px] leading-6">
+                  <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]" checked={Boolean(checked[item.id])} onChange={(event) => setChecked({ ...checked, [item.id]: event.target.checked })} />
                   {item.text}
                 </label>
               </li>
@@ -128,14 +159,18 @@ export default function VerifiedApplyForm({ kakaoUrl }: { kakaoUrl: string | nul
           <p className="mt-3 text-[13px] text-[var(--color-muted)]">서류는 이 화면에서 올리지 않아요. 신청 후 안전한 방법으로 따로 받아요.</p>
         </section>
 
-        <label className="flex cursor-pointer gap-3 text-[13px] leading-6 text-[var(--color-muted)]">
-          <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[var(--brand)]" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
+        <label className="flex min-h-[44px] cursor-pointer gap-3 text-[13px] leading-6 text-[var(--color-muted)]">
+          <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
           <span><strong className="text-[var(--color-carbon)]">[필수] 개인정보 수집·이용 동의</strong> — {consentText}</span>
         </label>
 
         {error && <p role="alert" className="text-[14px] font-semibold text-[var(--accent)]">{error}</p>}
-        <button type="submit" disabled={loading || !allChecked || !consent} className="action-primary w-full disabled:opacity-40 sm:w-auto">{loading ? <><span aria-hidden="true" className="cta-spinner" />보내는 중…</> : <>검증 신청하기<Arrow /></>}</button>
-        {!allChecked && <p className="-mt-5 text-[13px] text-[var(--color-muted)]">수술 여부를 고르고 모든 항목에 체크하면 신청할 수 있어요.</p>}
+        <div className="flex gap-2">
+        <button type="button" onClick={() => goTo(2)} className="action-secondary">이전</button>
+        <button type="submit" disabled={loading || !allChecked || !consent} className="action-primary flex-1 disabled:opacity-40 sm:flex-none">{loading ? <><span aria-hidden="true" className="cta-spinner" />보내는 중…</> : <>검증 신청하기<Arrow /></>}</button>
+        </div>
+        {(!allChecked || !consent) && <p className="-mt-5 text-[13px] text-[var(--color-muted)]">{!allChecked ? "수술 여부를 고르고 모든 항목에 체크해 주세요." : "개인정보 수집·이용에 동의해 주세요."}</p>}
+        </>}
       </form>
     </main>
   );

@@ -194,12 +194,12 @@ export default function ClinicRecommendationsList() {
           </div>
           <form className="mt-4 flex gap-2" onSubmit={(event) => { event.preventDefault(); const data = new FormData(event.currentTarget); updateFilters({ q: String(data.get("q") ?? "").trim() }); }}>
             <label htmlFor="clinic-search" className="sr-only">시술, 병원, 원장 이름 검색</label>
-            <input key={query} id="clinic-search" name="q" type="search" defaultValue={query} maxLength={100} placeholder="예: 리쥬란, 김창식, 창피부과" className="min-w-0 flex-1 rounded-2xl border border-[#dce5da] bg-[var(--cream)] px-4 py-3 text-sm outline-none focus:border-[#719579] focus:ring-2 focus:ring-[#dce9d9]" />
+            <input key={query} id="clinic-search" name="q" type="search" defaultValue={query} maxLength={100} placeholder="예: 리쥬란, 김창식, 창피부과" className="min-w-0 flex-1 rounded-2xl border border-[#dce5da] bg-[var(--cream)] px-4 py-3 text-[16px] outline-none focus:border-[#719579] focus:ring-2 focus:ring-[#dce9d9]" />
             <button className="rounded-2xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0f2b24]" type="submit">검색</button>
           </form>
           <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#edf0e9] pt-4">
             <label htmlFor="clinic-status" className="text-xs font-medium text-[#6c7968]">정보 상태</label>
-            <select id="clinic-status" value={status} onChange={(event) => updateFilters({ status: event.target.value })} className="rounded-lg border border-[#e0e6db] bg-white px-3 py-2 text-sm text-[#4c604d]">
+            <select id="clinic-status" value={status} onChange={(event) => updateFilters({ status: event.target.value })} className="rounded-lg border border-[#e0e6db] bg-white px-3 py-2 text-[16px] text-[#4c604d]">
               <option value="all">모든 상태</option>
               {Object.entries(uiStatusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>

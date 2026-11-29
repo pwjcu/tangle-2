@@ -10,11 +10,12 @@ import { supabase, isSupabaseConfigured } from "../lib/supabaseClient";
 import type { SupportedLanguage } from "../lib/i18n";
 import { displayCategoryName, treatmentCategories } from "../lib/siteContent";
 import { categoryImages } from "../lib/카테고리이미지";
-import { clinicCategoryLabels, clinicGroups, clinicRecommendations } from "../lib/서울경험추천";
+import { clinicGroups, clinicRecommendations } from "../lib/서울경험추천";
 import { globalGuideCopy } from "../lib/글로벌가이드";
 import { useLanguage } from "./components/LanguageProvider";
 
 import Arrow from "./components/화살표";
+import { departments } from "../lib/진료분류";
 const homeContent: Record<
   SupportedLanguage,
   {
@@ -367,21 +368,20 @@ export default function Home() {
     await supabase.auth.signOut();
   };
 
-  const firsthand = clinicRecommendations.flatMap((item) =>
-    item.providers.filter((provider) => provider.experience).map((provider) => ({ item, provider })),
-  );
   const groupChips: Record<string, string[]> = {
     skin: ["리쥬란", "입술필러", "써마지", "여드름 흉터"],
     surgery: ["눈", "코재수술", "가슴", "모발이식"],
     dental: ["임플란트", "치아미백", "치아교정"],
   };
   const ko = language === "ko";
+  // 견적 기능을 켜기 전까지는 로그인 버튼을 숨깁니다(앱스토어: 쓸 곳 없는 로그인·애플 로그인·계정 삭제 요건).
+  const loginEnabled = process.env.NEXT_PUBLIC_LOGIN_ENABLED === "true";
   const loginButton = userEmail ? (
     <>
       <Link href="/my" className="ghost-link hidden sm:inline-flex">{t("nav.my")}</Link>
       <button onClick={handleLogout} className="rounded-full border border-[var(--color-silver-mist)] bg-white px-3 py-1.5 text-[12px] font-semibold">{t("nav.logout")}</button>
     </>
-  ) : (
+  ) : !loginEnabled ? null : (
     <button onClick={handleKakaoLogin} className="rounded-full bg-[var(--brand)] px-4 py-2 text-[12px] font-semibold text-white hover:opacity-90 sm:text-[13px]">{ko ? "로그인" : t("nav.login")}</button>
   );
 
@@ -467,23 +467,6 @@ export default function Home() {
           </section>
         )}
 
-        {ko && firsthand.length > 0 && (
-          <section className="shell py-16 lg:py-24" aria-labelledby="firsthand-title">
-            <p className="eyebrow">고객의 직접 경험</p>
-            <h2 id="firsthand-title" className="type-section mt-3">직접 고르고 결국 선택한 곳들</h2>
-            <div className="snap-strip mt-8 lg:grid lg:grid-cols-3 lg:overflow-visible">
-              {firsthand.map(({ item, provider }) => (
-                  <Link key={`${item.id}-${provider.clinic}`} href={`/clinics?item=${item.id}`} className="snap-card flex flex-col rounded-[22px] border border-[var(--color-silver-mist)] bg-white p-6 hover:border-[var(--brand)] lg:w-auto lg:max-w-none">
-                    <span className="text-[12px] font-semibold text-[var(--accent)]">{clinicCategoryLabels[item.category]} · {item.title}</span>
-                    <span className="mt-3 text-[19px] font-bold text-[var(--color-carbon)]">{provider.clinic}{provider.region ? ` (${provider.region})` : ""}</span>
-                    <span className="mt-3 line-clamp-3 text-[14px] leading-6 text-[var(--color-muted)]">{provider.experience}</span>
-                    <span className="mt-auto pt-5 text-[13px] font-semibold text-[var(--brand)]">자세히 보기 →</span>
-                  </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
         {ko && (
           <section className="shell pb-16 lg:pb-24" aria-labelledby="verified-band-title">
             <Link href="/verified" className="group flex flex-col gap-6 rounded-[28px] border border-[var(--color-silver-mist)] bg-white p-6 transition hover:shadow-[0_14px_40px_rgba(23,58,49,0.08)] sm:flex-row sm:items-center sm:justify-between sm:p-9">
@@ -544,16 +527,23 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">{content.categoryEyebrow === "category index" ? (ko ? "시술 가격" : "Price index") : content.categoryEyebrow}</p>
-              <h2 id="price-title" className="type-section mt-3">{ko ? "상담 전에, 가격부터." : content.categoryTitle.join(" ")}</h2>
+              <h2 id="price-title" className="type-section mt-3">{ko ? "상담 전에, 가격부터" : content.categoryTitle.join(" ")}</h2>
               {ko && <p className="mt-3 max-w-xl text-[15px] leading-7 text-[var(--color-muted)]">서울 병원의 공개 가격을 샷 수·용량·회차별로 비교하세요. 일반가와 이벤트가를 함께 확인할 수 있어요.</p>}
             </div>
             <Link href="/prices" className="action-secondary !py-3">{content.secondaryCta}</Link>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {ko ? ["울쎄라피 프라임", "써마지", "리쥬란", "인모드", "온다 리프팅", "볼뉴머", "세르프", "포텐자"].map((name) => (
-              <Link key={name} href={`/prices/${encodeURIComponent(name)}`} className="flex items-center justify-between gap-2 rounded-[18px] border border-[var(--color-silver-mist)] bg-white p-4 text-base font-bold hover:border-[var(--brand)] sm:p-5">
-                {name}<span aria-hidden="true" className="text-[var(--brand)]">→</span>
-              </Link>
+            {ko ? departments.map((dept) => (
+              <div key={dept.id} className="col-span-2 flex flex-col rounded-[20px] border border-[var(--color-silver-mist)] bg-white p-5 sm:col-span-1">
+                <Link href={`/prices?dept=${dept.id}`} className="flex items-center justify-between gap-2 text-[18px] font-bold text-[var(--color-carbon)] hover:text-[var(--brand)]">
+                  {dept.label}<Arrow />
+                </Link>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {dept.subs.map((subName) => (
+                    <Link key={subName} href={`/prices?dept=${dept.id}&sub=${encodeURIComponent(subName)}`} className="rounded-full bg-[var(--cream)] px-3 py-1.5 text-[13px] font-medium text-[#4d5c52] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)]">{subName}</Link>
+                  ))}
+                </div>
+              </div>
             )) : treatmentCategories.map((category) => (
               <Link key={category.name} href={`/category/${encodeURIComponent(category.name)}`} className="rounded-[18px] border border-[var(--color-silver-mist)] bg-white p-5 hover:border-[var(--brand)]">
                 <p className="text-[17px] font-bold">{localizedCategory[displayCategoryName(category.name)]?.name ?? localizedCategory[category.name]?.name ?? displayCategoryName(category.name)}</p>

@@ -14,11 +14,11 @@ delete process.env.OPENAI_API_KEY; // 테스트는 외부 AI 없이 대체 로�
 const root = path.resolve(import.meta.dirname, "..");
 const recommendations = require(path.join(root, "lib/서울경험추천.ts"));
 const items = recommendations.clinicRecommendations;
-assert.equal(items.length, 33);
-assert.equal(new Set(items.map((item) => item.id)).size, 33);
+assert.equal(items.length, 38);
+assert.equal(new Set(items.map((item) => item.id)).size, 38);
 const expected = {
   "skin-injections": ["네스트의원", "이경연"], "rituo": ["닥터미 의원", "전윤주", "이서하"],
-  "gouri": ["데이터 부족"], "sofwave-toning-hair-removal": ["신사디온", "박지영"],
+  "gouri": ["레디피부과"], "fillers": ["닥터디자이너의원", "조재홍", "김주하"], "onda": ["아르나의원", "이현아", "그램한의원"], "neck-wrinkles": ["릴리브의원"], "instant-glow": ["레디피부과", "서울원피부과", "동안의원"], "face-contour-injection": ["마이어스클리닉", "더모톡신", "에비앙스의원"], "sofwave-toning-hair-removal": ["신사디온", "박지영"],
   "custom-hand-injections": ["드네의원", "신예진", "소은의원", "김소은"],
   "thread-lifting-fillers": ["압토스", "페이스플러스", "박정근", "창피부과", "김창식"],
   "acne-scars": ["창피부과", "김창식"], "acne-hair-removal": ["채선경", "선릉 라엘르", "대치동?"],
@@ -38,7 +38,7 @@ for (const [id, keywords] of Object.entries(expected)) {
   assert.ok(item, id);
   for (const keyword of keywords) assert.ok(JSON.stringify(item).includes(keyword), id + ": " + keyword);
 }
-assert.equal(items.filter((row) => row.status === "insufficient").length, 2);
+assert.equal(items.filter((row) => row.status === "insufficient").length, 1);
 assert.equal(items.find((row) => row.id === "breast").providers.length, 10);
 assert.equal(items.filter((row) => row.status === "withheld").length, 1);
 assert.ok(items.filter((row) => ["insufficient", "withheld"].includes(row.status)).every((row) => row.providers.length === 0));
@@ -108,7 +108,7 @@ for (const budget of [true, null, {}, "", "Infinity", -1, 10001]) {
 const chat = route("chat").POST;
 assert.equal((await chat(request({ message: "" }))).status, 400);
 assert.equal((await chat(request({ message: "a".repeat(18000) }))).status, 413);
-for (const [query, expectedText] of [["리쥬란 병원", "네스트"], ["써마지 600샷 가격", "2,279,750원"], ["치과 임플란트 가격", "임플란트"], ["채선경 원장", "확인 중"], ["고우리 병원", "데이터 부족"], ["가슴 보형물 뭐가 좋아요", "/guide/breast"], ["모티바 병원", "바노바기"]]) {
+for (const [query, expectedText] of [["리쥬란 병원", "네스트"], ["써마지 600샷 가격", "2,279,750원"], ["치과 임플란트 가격", "임플란트"], ["채선경 원장", "확인 중"], ["고우리 병원", "레디피부과"], ["가슴 보형물 뭐가 좋아요", "/guide/breast"], ["모티바 병원", "바노바기"]]) {
  const response = await chat(request({ message: query }));
  assert.equal(response.status, 200);
  const body = await response.json();
@@ -207,5 +207,5 @@ for (const lang of languages) assert.ok(i18n.translations[lang]["nav.global"], "
 const partner = require(path.join(root, "lib/파트너.ts"));
 assert.ok(partner.drAideePartner.disclosure.includes("운영진") && partner.drAideePartner.disclosure.includes("광고"), "운영진 브랜드의 광고임을 밝혀야 함");
 assert.ok(partner.partnerShopHref("test").startsWith("https://doctoraidee.com/"));
-console.log("추천 병원 33개 분야·가슴성형 가이드·파트너 표기 원문·검색·정보상태, 인증권한·외부전송 차단 검증 통과");
+console.log("추천 병원 38개 분야·가슴성형 가이드·파트너 표기 원문·검색·정보상태, 인증권한·외부전송 차단 검증 통과");
 console.log("추천 105개 조건 검증 통과: 결과 " + successCount + "개, 자료 부족 " + noResultCount + "개");

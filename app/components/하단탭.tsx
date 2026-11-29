@@ -21,14 +21,14 @@ export default function BottomTabs() {
   const tabs = tabLinks[language === "ko" ? "ko" : "global"];
   return (
     <nav aria-label={language === "ko" ? "하단 메뉴" : "Bottom menu"}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-silver-mist)] bg-[var(--cream)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm md:hidden print:hidden">
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e2ddd4] bg-[var(--cream)] pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(23,58,49,0.05)] md:hidden print:hidden">
       <ul className="mx-auto grid h-16 max-w-lg grid-cols-5">
         {tabs.map((tab) => {
           const active = isActive(pathname, tab.match);
           return (
             <li key={tab.href}>
               <Link href={tab.href} aria-current={active ? "page" : undefined}
-                className={`flex h-full flex-col items-center justify-center gap-1 text-[11px] font-semibold ${active ? "text-[var(--brand)]" : "text-[#8a948d]"}`}>
+                className={`flex h-full flex-col items-center justify-center gap-1 text-[11px] font-semibold ${active ? "text-[var(--brand)]" : "text-[#6b756e]"}`}>
                 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={active ? 2 : 1.6} strokeLinecap="round" strokeLinejoin="round">{paths[tab.icon]}</svg>
                 {tab.label}
               </Link>
