@@ -132,10 +132,17 @@ export default function ClinicRecommendationsList() {
       if (status !== "all") url.searchParams.set("status", status);
       if (firsthandOnly) url.searchParams.set("firsthand", "1");
     }
-    const title = item ? `탱글 추천 병원 · ${item.title}` : "탱글 추천 병원";
+    const title = item ? `탱글 병원 탐색 · ${item.title}` : "탱글 병원 탐색";
     try {
+      const cap = (window as unknown as {
+        Capacitor?: { isNativePlatform?: () => boolean; Plugins?: { Share?: { share?: (o: { title: string; text: string; url: string }) => Promise<void> } } };
+      }).Capacitor;
+      if (cap?.isNativePlatform?.() && cap.Plugins?.Share?.share) {
+        await cap.Plugins.Share.share({ title, text: "광고 없는 탱글 병원 정보", url: url.href });
+        return;
+      }
       if (navigator.share) {
-        await navigator.share({ title, text: "광고 없는 탱글 추천 병원", url: url.href });
+        await navigator.share({ title, text: "광고 없는 탱글 병원 정보", url: url.href });
         return;
       }
       if (!navigator.clipboard) throw new Error("clipboard-unavailable");
@@ -152,24 +159,14 @@ export default function ClinicRecommendationsList() {
     <main className="min-h-screen pb-28">
       <SiteHeader />
 
-      <section className="shell pb-10 pt-10 sm:pb-14 sm:pt-16" aria-labelledby="clinic-title">
-        <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-end">
-          <div>
-            <p className="eyebrow mb-5"><span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />병원 화이트리스트</p>
-            <h1 id="clinic-title" className="type-title">추천 병원.<br /><span className="text-[var(--brand)]">광고 없이, 경험으로만.</span></h1>
-            <p className="mt-6 max-w-xl text-[15px] leading-7 text-[#637066] sm:text-base">{clinicRecommendationMeta.trust_note}</p>
-          </div>
-          <aside className="rounded-[24px] border border-[var(--color-silver-mist)] bg-white p-6 sm:p-7" aria-label="탱글이 고르는 기준">
-            <h2 className="text-lg font-semibold !leading-snug text-[var(--color-carbon)]">탱글이 고르는 기준</h2>
-            <ul className="mt-4 space-y-3 text-[14px] leading-6 text-[#4d5c52]">
-              <li className="flex gap-3"><span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />추천 목록에 오르기 위한 광고비를 받지 않아요.</li>
-              <li className="flex gap-3"><span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />서울 밖 병원은 (대구)처럼 지역을 표시해요.</li>
-              <li className="flex gap-3"><span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />원장님 소속은 바뀔 수 있으니 방문 전에 한 번 확인해 주세요.</li>
-            </ul>
-          </aside>
-        </div>
+      <section className="shell clinic-intro" aria-labelledby="clinic-title">
+        <h1 id="clinic-title">병원 탐색</h1>
+        <p>피부·성형·치과 분야별 참고 병원과 상담 포인트를 확인하세요.</p>
+        <details>
+          <summary>선정 기준 안내</summary>
+          <p>{clinicRecommendationMeta.trust_note} 목록 등록을 위한 광고비는 받지 않습니다. 의료진 소속과 진료 가능 여부는 방문 전에 병원에 확인해 주세요.</p>
+        </details>
       </section>
-
       <section className="shell" aria-labelledby="search-heading">
         <div className="mb-4 grid grid-cols-3 gap-2 sm:gap-4" role="group" aria-label="피부·성형·치과 선택">
           {clinicGroups.map((group) => {
@@ -189,7 +186,7 @@ export default function ClinicRecommendationsList() {
         </div>
         <div className="rounded-[24px] border border-[var(--color-silver-mist)] bg-white p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="search-heading" className="text-lg font-semibold !leading-snug text-[#304a3a]">찾고 싶은 시술이나 이름이 있나요?</h2>
+            <h2 id="search-heading" className="text-lg font-semibold !leading-snug text-[#304a3a]">시술명, 병원명 또는 원장님 이름 검색</h2>
             <button type="button" onClick={() => void share()} className="rounded-full border border-[#dce5da] px-4 py-2 text-xs font-semibold text-[#48654f] hover:bg-[#f4f7ef]">검색 결과 공유 ↗</button>
           </div>
           <form className="mt-4 flex gap-2" onSubmit={(event) => { event.preventDefault(); const data = new FormData(event.currentTarget); updateFilters({ q: String(data.get("q") ?? "").trim() }); }}>
@@ -203,7 +200,7 @@ export default function ClinicRecommendationsList() {
               <option value="all">모든 상태</option>
               {Object.entries(uiStatusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>
-            <button type="button" aria-pressed={firsthandOnly} onClick={() => updateFilters({ firsthand: firsthandOnly ? null : "1" })} className={`rounded-full border px-3 py-2 text-sm ${firsthandOnly ? "border-[#c98f55] bg-[#fff1e2] text-[#7a4a1c]" : "border-[#e0e6db] text-[#647160]"}`}>시술·수술 메모만</button>
+            <button type="button" aria-pressed={firsthandOnly} onClick={() => updateFilters({ firsthand: firsthandOnly ? null : "1" })} className={`rounded-full border px-3 py-2 text-sm ${firsthandOnly ? "border-[#c98f55] bg-[#fff1e2] text-[#7a4a1c]" : "border-[#e0e6db] text-[#647160]"}`}>상세 기록만</button>
             <button type="button" aria-pressed={savedOnly} onClick={() => updateFilters({ saved: savedOnly ? null : "1" })} className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-sm ${savedOnly ? "border-[#78987a] bg-[#eff5e8] text-[var(--brand)]" : "border-[#e0e6db] text-[#647160]"}`}><BookmarkIcon filled={savedOnly} /> 저장한 항목 <span>{savedIds.length}</span></button>
             {(query || category !== "all" || status !== "all" || savedOnly || firsthandOnly || focusedId) && <button type="button" onClick={() => router.replace(pathname, { scroll: false })} className="ml-auto rounded-lg px-3 py-2 text-xs font-semibold text-[#6c7968] underline underline-offset-4">필터 초기화</button>}
           </div>
@@ -212,13 +209,13 @@ export default function ClinicRecommendationsList() {
         <div className="mt-4 min-h-6 text-sm text-[#405b45]" role="status" aria-live="polite">{message}</div>
         {shareFallback && <div className="mb-4 rounded-xl border border-[#dce5da] bg-white p-4"><label htmlFor="clinic-share-link" className="block text-sm font-medium">공유 링크</label><input id="clinic-share-link" readOnly value={shareFallback} onFocus={(event) => event.currentTarget.select()} className="mt-2 w-full rounded-lg border border-[#dce5da] p-3 text-sm" /><button type="button" onClick={() => setShareFallback("")} className="mt-2 text-sm underline">닫기</button></div>}
         <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
-          <p className="text-sm font-medium text-[#42573f]" aria-live="polite">{query ? `“${query}” 검색 결과` : focusedId ? "공유된 항목" : savedOnly ? "저장한 항목" : "추천 메모"} <strong className="ml-1 text-lg">{filtered.length}</strong><span className="ml-1 text-[#7c8778]">개</span></p>
+          <p className="text-sm font-medium text-[#42573f]" aria-live="polite">{query ? `“${query}” 검색 결과` : focusedId ? "공유된 항목" : savedOnly ? "저장한 항목" : "분야별 병원"} <strong className="ml-1 text-lg">{filtered.length}</strong><span className="ml-1 text-[#7c8778]">개</span></p>
         </div>
 
         {filtered.length === 0 ? (
           <div className="rounded-[28px] border border-dashed border-[#cfdcc9] bg-white/60 px-6 py-16 text-center">
-            <h3 className="text-xl font-semibold !leading-snug text-[#42573f]">조건에 맞는 메모가 없습니다.</h3>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#71806b]">{savedOnly ? "관심 있는 항목의 저장 버튼을 눌러 나만의 목록을 만들어 보세요." : "시술명이나 이름을 짧게 입력하거나 필터를 초기화해 보세요. 목록에 없는 정보를 임의로 추천하지 않습니다."}</p>
+            <h3 className="text-xl font-semibold !leading-snug text-[#42573f]">조건에 맞는 항목이 없습니다.</h3>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#71806b]">{savedOnly ? "관심 있는 항목의 저장 버튼을 눌러 나만의 목록을 만들어 보세요." : "시술명이나 이름을 짧게 입력하거나 필터를 초기화해 보세요. 등록되지 않은 정보는 임의로 추천하지 않습니다."}</p>
             <button type="button" onClick={() => router.replace(pathname, { scroll: false })} className="mt-6 rounded-full bg-[var(--brand)] px-6 py-3 text-sm font-semibold text-white">전체 {clinicRecommendations.length}개 항목 보기</button>
           </div>
         ) : (

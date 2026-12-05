@@ -40,6 +40,7 @@ export const clinicConsultationLabel = "상담에서 참고할 점";
 
 /** 경험 본문이 없는 추천에서 공통으로 확인할 상담 질문. */
 export const clinicConsultationChecks: Record<string, string> = {
+  "general-dermatology": "증상이 시작된 시점과 그동안 사용한 약·화장품을 기록하고, 진료 후 다시 방문해야 하는 기준을 물어보세요.",
   gouri: "고우리의 1회 용량과 권장 회차, 효과가 나타나는 시기와 유지 기간을 확인해 보세요. 대표원장이 직접 시술하는지도 물어보세요.",
   fillers: "제품명과 부위별 cc, 녹이는 주사(히알라제) 비용 포함 여부, 리터치 기간을 확인해 보세요.",
   "face-contour-injection": "더모톡신·셀르디엠V처럼 쓰는 제품명과 용량, 주사 부위와 권장 회차, 효과 유지 기간을 확인해 보세요.",
@@ -146,11 +147,11 @@ export function formatClinicRecommendationContext(query?: string): string {
   const items = query === undefined ? clinicRecommendations : getClinicRecommendationsForQuestion(query);
   if (!items.length) return "";
   return [
-    "[탱글 추천 병원 — 개인 경험 참고자료 / 외부 검증 전]",
+    "[탱글 병원 탐색 — 참고 자료]",
     clinicRecommendationMeta.source_claim,
     clinicRecommendationMeta.scope_note,
     clinicRecommendationMeta.notice,
-    "시술 경험 시점은 알 수 없습니다. 아래 이름을 현재 소속으로 확정하거나 명의·안전성·효과·예약 가능 여부를 보장하지 마세요. 병원명을 추정하지 마세요. 데이터 부족과 비공개는 추천 대상이 아닙니다.",
+    "시술 시점은 병원마다 다를 수 있습니다. 아래 이름을 현재 소속으로 확정하거나 명의·안전성·효과·예약 가능 여부를 보장하지 마세요. 병원명을 추정하지 마세요. 데이터 부족과 비공개는 추천 대상이 아닙니다.",
     formatEntries(items),
   ].join("\n\n");
 }
@@ -160,8 +161,8 @@ export function findClinicRecommendationText(query: string): string {
   const items = getClinicRecommendationsForQuestion(query);
   if (!items.length) return "";
   return [
-    "탱글 추천 병원에서 찾았어요. 개인 경험을 모은 참고 정보이니, 방문 전 병원 정보를 한 번 확인해 주세요.",
+    "탱글 병원 탐색에서 찾은 참고 정보입니다. 방문 전 최신 진료 정보와 소속을 병원에 확인해 주세요.",
     formatEntries(items),
-    `전체 ${clinicRecommendations.length}개 분야는 추천 병원(/clinics)에서 볼 수 있어요.`,
+    `전체 ${clinicRecommendations.length}개 분야는 병원 탐색(/clinics)에서 볼 수 있어요.`,
   ].join("\n\n");
 }

@@ -74,7 +74,7 @@ export default function ChatBot() {
         <button type="button" aria-label={t("chat.close")} onClick={() => { setIsOpen(false); toggleRef.current?.focus(); }} className="h-9 w-9 rounded-full hover:bg-white/10">✕</button>
       </div>
       <div ref={scrollRef} role="log" aria-live="polite" aria-relevant="additions" className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
-        <div className="rounded-2xl bg-[#f0f7f3] p-4 text-sm leading-7">{ko ? "궁금한 시술이나 상담 내용을 적어 보세요. 탱글의 추천 메모와 공개 시술 가격을 바탕으로 답해요." : "Ask about treatments or clinics in Korea. Tangle uses its clinic notes and published reference prices."}</div>
+        <div className="rounded-2xl bg-[#f0f7f3] p-4 text-sm leading-7">{ko ? "궁금한 시술이나 상담 내용을 적어 보세요. 탱글의 병원 정보와 공개 시술 가격을 바탕으로 답해 드립니다." : "Ask about treatments or clinics in Korea. Tangle uses its ad-free clinic directory and published reference prices."}</div>
         {messages.length === 0 && <div className="flex flex-wrap gap-2">{(ko ? ["코 재수술 병원 추천", "리쥬란 가격", "여드름 흉터 어디가 좋아요?", "써마지 회복 기간"] : ["Skin clinic for foreigners", "Rejuran price", "What to bring to a clinic"]).map((query) => <button key={query} onClick={() => void send(query)} disabled={loading} className="rounded-full border px-3 py-2 text-xs hover:bg-[#f0f7f3]">{query}</button>)}</div>}
         {messages.map((message, index) => (
           <div key={index} className={message.role === "user" ? "flex justify-end" : "flex justify-start"}>
@@ -84,7 +84,7 @@ export default function ChatBot() {
                 <Fragment key={lineIndex}>
                   {lineIndex > 0 && "\n"}
                   {/^\/prices\/(?:%[0-9a-f]{2}|[\w-])+$/i.test(line) ? (
-                    <Link href={line} className="font-semibold text-[var(--brand)] underline underline-offset-4">{ko ? "규격별 가격과 원문 보기 →" : "Open prices and sources →"}</Link>
+                    <Link href={line} onClick={() => setIsOpen(false)} className="font-semibold text-[var(--brand)] underline underline-offset-4">{ko ? "규격별 가격과 원문 보기 →" : "Open prices and sources →"}</Link>
                   ) : line}
                 </Fragment>
               ))}
@@ -95,7 +95,7 @@ export default function ChatBot() {
         {failedQuery && <div role="alert" className="rounded-2xl bg-amber-50 p-3 text-sm"><p>{t("chat.error")}</p><button onClick={() => void send(failedQuery)} className="mt-2 font-semibold underline">{ko ? "다시 시도" : "Retry"}</button></div>}
       </div>
       <div className="shrink-0 border-t border-[#dce9e7] p-3">
-        <div className="mb-3 flex gap-4 text-xs font-semibold"><Link href="/clinics">{ko ? "추천 목록" : "Seoul notes"} ↗</Link><Link href="/prices">{ko ? "가격표" : "Prices"} ↗</Link><Link href="/ai">{ko ? "AI 도구" : "AI tools"} ↗</Link></div>
+        <div className="mb-3 flex gap-4 text-xs font-semibold"><Link href="/clinics" onClick={() => setIsOpen(false)}>{ko ? "병원 탐색" : "Clinics"} ↗</Link><Link href="/prices" onClick={() => setIsOpen(false)}>{ko ? "가격표" : "Prices"} ↗</Link><Link href="/ai" onClick={() => setIsOpen(false)}>{ko ? "AI 도구" : "AI tools"} ↗</Link></div>
         <form onSubmit={(event) => { event.preventDefault(); void send(); }} className="flex gap-2">
           <input ref={inputRef} aria-label={ko ? "질문 입력" : "Your question"} value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && event.nativeEvent.isComposing) event.preventDefault(); }} maxLength={2000} placeholder={ko ? "예: 코 재수술 상담 어디서 받을까요?" : "Ask Tangle AI"} className="field min-w-0 flex-1 !rounded-xl !py-2.5 !text-[16px]" />
           <button type="submit" disabled={loading || !input.trim()} aria-label={t("chat.send")} className="rounded-xl bg-[#183e34] px-4 text-white disabled:opacity-40">↑</button>

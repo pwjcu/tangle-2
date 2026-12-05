@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import 서울경험추천목록 from "./서울경험추천목록";
 
 export const metadata: Metadata = {
-  title: "추천 병원 화이트리스트 — 피부·성형·치과",
-  description: "내돈내산 경험으로 고른 피부·성형·치과 병원 화이트리스트. 병원과 의료진, 상담에서 참고할 점을 살펴보세요.",
+  title: "병원 탐색 — 피부·성형·치과",
+  description: "광고 없이 정리한 피부·성형·치과 병원 정보. 관심 분야별 병원과 의료진, 상담 시 확인할 핵심 포인트를 살펴보세요.",
   alternates: { canonical: "/clinics" },
 };
 

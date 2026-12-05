@@ -78,8 +78,8 @@ export default function StandardPriceTable({
 export function StandardPriceNotice() {
   return (
     <aside className="rounded-2xl border border-[var(--color-silver-mist)] bg-[var(--color-porcelain-gray)] p-5 text-[12px] leading-6 text-[var(--color-muted)]">
-      <p>사용자 제공 요약자료 · 2026.10.21 반영. 원본 및 평균 산출 근거 대조는 미완료입니다.</p>
-      <p className="mt-1">단위: 만원 · 부가세 10% 별도 기준이며, 일부 출처의 원문 부가세 표기는 미확인입니다. ‘제공 평균’은 자료에 기재된 값으로, 검증된 시장 평균을 뜻하지 않습니다.</p>
+      <p>기존 참고 가격 자료 · 2026.10.21 기준. 실제 병원 견적은 진료 조건에 따라 달라질 수 있습니다.</p>
+      <p className="mt-1">단위: 만원 · 부가세 10% 별도 기준이며, 일부 항목은 병원별 과세 기준이 다를 수 있습니다. ‘제공 평균’은 참고용 수치입니다.</p>
       <p className="mt-1">규격·횟수·복합 구성이 다른 가격은 직접 비교하기 어렵습니다. 실제 적용 조건과 최종 비용은 병원에서 확인하세요.</p>
     </aside>
   );

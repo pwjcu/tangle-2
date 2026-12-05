@@ -11,14 +11,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: siteUrl, changeFrequency: "weekly", priority: 1 },
     { url: `${siteUrl}/recommend`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${siteUrl}/request`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/prices`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/clinics`, changeFrequency: "monthly", priority: 0.9 },
+    ...["skin", "dental", "surgery"].map((field) => ({ url: `${siteUrl}/guide/${field}`, priority: 0.9 })),
     { url: `${siteUrl}/guide/breast`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/global`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/ai`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteUrl}/specialists`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/verified`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/privacy`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${siteUrl}/terms`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${siteUrl}/support`, changeFrequency: "monthly", priority: 0.4 },
   ];
 
   const publicRoutes: MetadataRoute.Sitemap = getPublicPriceNames().map((name) => ({

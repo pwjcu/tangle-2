@@ -6,6 +6,7 @@ import { useLanguage } from "./LanguageProvider";
 import { isActive, tabLinks, type TabIcon } from "./메뉴";
 
 const paths: Record<TabIcon, React.ReactNode> = {
+  specialist: <><circle cx="12" cy="7" r="3.2" /><path d="M4 21v-2a8 8 0 0 1 16 0v2M9 12l3 4 3-4" /></>,
   home: <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-9.5Z" />,
   clinic: <><path d="M5 21V8l7-4 7 4v13" /><path d="M12 10v6M9 13h6" /></>,
   verified: <><path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6l-7-3Z" /><path d="m9 12 2.2 2.2L15.5 10" /></>,
@@ -29,7 +30,7 @@ export default function BottomTabs() {
             <li key={tab.href}>
               <Link href={tab.href} aria-current={active ? "page" : undefined}
                 className={`flex h-full flex-col items-center justify-center gap-1 text-[11px] font-semibold ${active ? "text-[var(--brand)]" : "text-[#6b756e]"}`}>
-                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={active ? 2 : 1.6} strokeLinecap="round" strokeLinejoin="round">{paths[tab.icon]}</svg>
+                <span className={`grid h-7 w-12 place-items-center rounded-full ${active ? "bg-[var(--brand-soft)]" : ""}`}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={active ? 2 : 1.6} strokeLinecap="round" strokeLinejoin="round">{paths[tab.icon]}</svg></span>
                 {tab.label}
               </Link>
             </li>

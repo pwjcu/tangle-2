@@ -7,20 +7,20 @@ export default function BookingPage() {
   const { language } = useLanguage();
   const ko = language === "ko";
   const steps = ko ? [
-    { title: "후보를 찾기", text: "추천 병원에서 관심 시술과 의료진을 찾아보고, 현재 소속과 진료 여부를 확인해 주세요.", href: "/clinics", action: "추천 병원 살펴보기" },
-    { title: "조건을 비교하기", text: "같은 샷수·용량·회차인지 확인하고, 포함 항목과 추가 비용을 상담 때 물어보세요.", href: "/prices", action: "규격별 가격 보기" },
-    { title: "상담을 준비하기", text: "예산, 원하는 변화와 회복 가능 시간을 메모로 정리해 두세요.", href: "/request", action: "상담 메모 만들기" },
+    { title: "후보 찾기", text: "병원 탐색에서 관심 분야의 병원과 의료진을 확인하고, 방문 전 최신 진료 여부를 체크하세요.", href: "/clinics", action: "병원 탐색 보기" },
+    { title: "조건 비교하기", text: "같은 샷 수·용량·회차인지 확인하고, 포함 항목과 추가 비용을 상담 때 물어보세요.", href: "/prices", action: "규격별 가격 보기" },
+    { title: "상담 질문 정리하기", text: "예산, 원하는 변화, 회복 가능 시간을 바탕으로 상담 질문지를 미리 만들어 두세요.", href: "/ai#questions", action: "상담 질문지 만들기" },
   ] : [
-    { title: "Find candidates", text: "Browse Seoul experience notes. Confirm the doctor's current clinic and availability directly.", href: "/clinics", action: "Browse Seoul notes" },
+    { title: "Find candidates", text: "Browse clinic information by specialty and confirm the doctor's current availability directly.", href: "/clinics", action: "Browse clinics" },
     { title: "Compare conditions", text: "Match shot count, volume, sessions, included items and additional costs.", href: "/prices", action: "Compare reference prices" },
-    { title: "Prepare questions", text: "Organize your budget, goals and available recovery time before contacting the clinic.", href: "/request", action: "Prepare consultation notes" },
+    { title: "Prepare questions", text: "Create a personalized consultation question sheet based on your goals and recovery window.", href: "/ai#questions", action: "Create question sheet" },
   ];
   return <><SiteHeader /><main className="shell pb-16 pt-7">
     
     <section className="mt-8 rounded-[32px] bg-[#183e34] p-6 text-white sm:p-10">
       <p className="text-xs tracking-widest text-[#c5e2d2]">BEFORE YOUR CONSULTATION</p>
       <h1 className="mt-5 text-4xl font-semibold leading-tight sm:text-5xl">{ko ? "상담 예약 전, 차근차근." : "Prepare your clinic consultation."}</h1>
-      <p className="mt-6 max-w-2xl text-sm leading-7 text-[#d4e4dc]">{ko ? "후보를 정하고, 같은 조건의 가격을 비교하고, 상담에서 물어볼 점을 정리해요. 현재 탱글에서는 병원의 실시간 예약 가능 시간이나 예약 확정 기능을 제공하지 않습니다." : "Choose candidates, compare equivalent specifications and prepare questions. Tangle does not currently provide live appointment slots or booking confirmation."}</p>
+      <p className="mt-6 max-w-2xl text-sm leading-7 text-[#d4e4dc]">{ko ? "관심 병원 후보를 정리하고, 같은 규격의 공개 가격을 비교한 뒤, 진료실에서 물어볼 핵심 질문까지 한 번에 준비하세요." : "Shortlist clinics, compare equivalent specifications and prices, and prepare the right questions before your consultation."}</p>
     </section>
     <section className="mt-6 grid gap-4 md:grid-cols-3" aria-label={ko ? "상담 준비 순서" : "Consultation steps"}>
       {steps.map((step, index) => <article key={step.href} className="flex flex-col rounded-[28px] border border-[#dce8df] bg-white p-6"><span className="text-xs font-semibold text-[#75947a]">0{index+1}</span><h2 className="mt-5 text-2xl font-semibold">{step.title}</h2><p className="mb-7 mt-4 flex-1 text-sm leading-7 text-[#637066]">{step.text}</p><Link href={step.href} className="action-secondary !px-4">{step.action} →</Link></article>)}

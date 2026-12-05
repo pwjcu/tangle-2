@@ -8,7 +8,7 @@ import { partnerLinkLabels } from "@/lib/협업병원";
 import Arrow from "../components/화살표";
 export const metadata: Metadata = {
   title: "검증 병원 — 자격·이력을 서류로 확인한 원장님",
-  description: "의사면허·정상적인 의대 졸업·범죄 경력·의료사고·행정처분·수술실 CCTV까지 서류로 확인한 원장님만 올립니다. 광고비로 살 수 없는 자리예요.",
+  description: "의사면허·의대 학위·범죄 경력·의료사고·행정처분·수술실 CCTV까지 8가지 기준을 서류로 확인한 의료진만 등록합니다.",
   alternates: { canonical: "/verified" },
 };
 
@@ -26,19 +26,19 @@ export default function VerifiedPage() {
         <p className="eyebrow mb-5"><span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />검증 병원</p>
         <h1 id="verified-title" className="type-title">자격과 이력을<br /><span className="text-[var(--brand)]">서류로 확인한 원장님.</span></h1>
         <p className="mt-6 max-w-2xl text-[16px] leading-8 text-[var(--color-muted)]">
-          후기나 광고가 아니라, 원장님이 직접 낸 서류로 확인해요. 아래 기준을 모두 통과한 병원만 올리고, 1년마다 다시 확인해요.
+          후기나 광고가 아니라 의료진이 직접 제출한 공식 서류로 확인합니다. 8가지 기준을 모두 통과한 병원만 등록하며 1년마다 재검증합니다.
         </p>
         <a href="#list-title" className="mt-6 flex items-center justify-between gap-4 rounded-[20px] bg-[var(--brand)] px-5 py-4 text-white">
           <span>
-            <span className="block text-[13px] text-white/70">지금 검증 현황</span>
-            <span className="mt-0.5 block text-[18px] font-bold">{clinics.length > 0 ? `검증 완료 ${clinics.length}곳` : "검증 완료 0곳 · 첫 병원 심사 중"}</span>
+            <span className="block text-[13px] text-white/70">검증 현황</span>
+            <span className="mt-0.5 block text-[18px] font-bold">{clinics.length > 0 ? `서류 검증 완료 ${clinics.length}곳` : "서류 검증 심사 진행 중 · 8가지 검증 기준 공개"}</span>
           </span>
           <span aria-hidden="true" className="text-[20px]">↓</span>
         </a>
         <div className="mt-4 flex flex-wrap gap-2 text-[13px] font-medium text-[#53665b]">
-          <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">서류로 확인</span>
-          <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">광고비로 못 사요</span>
-          <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">1년마다 재확인</span>
+          <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">서류 기반 확인</span>
+          <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">광고비 등록 불가</span>
+          <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">연 1회 재검증</span>
         </div>
       </section>
 
@@ -66,9 +66,9 @@ export default function VerifiedPage() {
         </div>
         {clinics.length === 0 ? (
           <div className="mt-6 rounded-[28px] border border-dashed border-[#cfdcc9] bg-white/70 px-6 py-14 text-center">
-            <p className="text-[20px] font-bold text-[var(--color-carbon)]">첫 검증 병원을 심사하고 있어요</p>
-            <p className="mx-auto mt-3 max-w-md text-[14px] leading-6 text-[var(--color-muted)]">기준을 모두 통과한 곳만 올리기 때문에 시간이 조금 걸려요. 그동안 운영진 경험으로 고른 추천 병원을 둘러보세요.</p>
-            <Link href="/clinics" className="action-secondary mt-6 inline-flex">추천 병원 보기</Link>
+            <p className="text-[20px] font-bold text-[var(--color-carbon)]">서류 검증 심사를 진행하고 있습니다</p>
+            <p className="mx-auto mt-3 max-w-md text-[14px] leading-6 text-[var(--color-muted)]">8가지 기준을 모두 통과한 의료기관만 순차적으로 공개합니다. 병원 탐색에서 분야별 참고 병원과 상담 포인트를 먼저 확인해 보세요.</p>
+            <Link href="/clinics" className="action-secondary mt-6 inline-flex">병원 탐색 보기</Link>
           </div>
         ) : (
           <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">

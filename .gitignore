@@ -45,3 +45,17 @@ next-env.d.ts
 
 # 홍보 영상 원본 (용량이 커서 저장소에 올리지 않음)
 promo/*.mp4
+debug.log
+
+# 모바일 앱 빌드 산출물 및 서명 키 (서명 키는 절대 커밋 금지)
+mobile/node_modules/
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/local.properties
+mobile/ios/App/Pods/
+mobile/ios/DerivedData/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision

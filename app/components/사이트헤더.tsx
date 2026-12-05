@@ -38,14 +38,14 @@ export default function SiteHeader({ right }: { right?: React.ReactNode }) {
     <header className="sticky top-0 z-40 border-b border-[var(--color-silver-mist)] bg-[var(--cream)]/95 backdrop-blur-sm">
       <div className="shell flex h-16 items-center justify-between gap-3">
         <TangleLogo />
-        <nav aria-label="주 메뉴" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="주 메뉴" className="hidden items-center gap-1 lg:flex">
           {desktopLinks[key].map((link) => <Link key={link.href} href={link.href} className="ghost-link">{link.label}</Link>)}
         </nav>
         <div className="flex items-center gap-2">
           <LanguageSwitcher compactLight />
           {right}
           <button type="button" onClick={toggle} aria-expanded={open} aria-controls="site-menu" aria-label={open ? (key === "ko" ? "메뉴 닫기" : "Close menu") : (key === "ko" ? "전체 메뉴" : "Menu")}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-silver-mist)] bg-white text-[var(--color-carbon)] md:hidden">
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-silver-mist)] bg-white text-[var(--color-carbon)] lg:hidden">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
               {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h10" />}
             </svg>
@@ -55,7 +55,7 @@ export default function SiteHeader({ right }: { right?: React.ReactNode }) {
     </header>
 
       {open && (
-        <div id="site-menu" className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-[var(--cream)] md:hidden">
+        <div id="site-menu" className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-[var(--cream)] lg:hidden">
           <nav aria-label={key === "ko" ? "전체 메뉴" : "All menu"} className="shell grid gap-8 pb-28 pt-6">
             {menuGroups[key].map((group) => (
               <section key={group.title}>
@@ -71,7 +71,11 @@ export default function SiteHeader({ right }: { right?: React.ReactNode }) {
                 </ul>
               </section>
             ))}
-            <Link href="/privacy" onClick={() => setOpen(false)} className="text-[13px] text-[var(--color-muted)] underline underline-offset-4">{key === "ko" ? "개인정보처리방침" : "Privacy policy"}</Link>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-[var(--color-muted)]">
+              <Link href="/privacy" onClick={() => setOpen(false)} className="underline underline-offset-4">{key === "ko" ? "개인정보처리방침" : "Privacy policy"}</Link>
+              <Link href="/terms" onClick={() => setOpen(false)} className="underline underline-offset-4">{key === "ko" ? "이용약관" : "Terms of service"}</Link>
+              <Link href="/support" onClick={() => setOpen(false)} className="underline underline-offset-4">{key === "ko" ? "고객지원" : "Support"}</Link>
+            </div>
           </nav>
         </div>
       )}

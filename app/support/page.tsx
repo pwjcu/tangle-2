@@ -9,11 +9,11 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: "탱글은 무료인가요?", a: "네. 모든 정보와 탱글 AI는 무료예요. 병원에게서도 광고비를 받지 않아요." },
-  { q: "추천 병원은 어떻게 고르나요?", a: "운영진이 직접 다녀 본 곳과 검증된 후기를 바탕으로 골라요. 광고·체험단 후기는 제외해요." },
-  { q: "병원 정보가 틀렸어요.", a: "아래 연락처로 병원 이름과 틀린 내용을 알려 주시면 확인 후 바로 고칠게요." },
-  { q: "탱글 AI 답변을 믿어도 되나요?", a: "탱글이 모은 자료만 근거로 답하지만 참고 정보예요. 진단이나 치료 결정은 꼭 의료진과 상담해 주세요." },
-  { q: "원장님인데 검증 병원에 신청하고 싶어요.", a: "검증 병원 신청 페이지에서 신청할 수 있어요. 검증은 무료예요." },
+  { q: "탱글은 무료인가요?", a: "네. 모든 병원·가격 정보와 탱글 AI 기능은 무료로 제공됩니다. 병원으로부터 광고비나 소개 수수료를 받지 않습니다." },
+  { q: "병원 정보는 어떤 기준으로 정리하나요?", a: "광고나 체험단 후기를 제외하고, 실제 방문·상담 기준과 공개 자료를 바탕으로 분야별 참고 병원과 상담 포인트를 정리합니다." },
+  { q: "병원 정보가 변경되었거나 틀렸어요.", a: "아래 고객지원 연락처로 병원명과 수정이 필요한 내용을 알려 주시면 확인 후 신속히 반영합니다." },
+  { q: "탱글 AI 답변을 의료 진단으로 봐도 되나요?", a: "탱글에 등록된 병원·가격 데이터를 근거로 상담 준비를 돕는 참고 정보입니다. 의학적 진단이나 치료 결정은 반드시 의료진과 상담해 주세요." },
+  { q: "원장님인데 검증 병원에 신청하고 싶어요.", a: "검증 병원 신청 페이지에서 무료로 신청하실 수 있습니다. 8가지 서류 기준을 확인한 뒤 등록됩니다." },
 ];
 
 export default function SupportPage() {
@@ -25,8 +25,11 @@ export default function SupportPage() {
         <h1 className="type-section">무엇을 도와드릴까요?</h1>
         <div className="mt-8 rounded-[24px] border border-[var(--color-silver-mist)] bg-white p-6">
           <h2 className="text-[17px] font-bold">문의하기</h2>
-          <p className="mt-2 text-[15px] leading-7 text-[var(--color-muted)]">정보 정정, 개인정보, 그 밖의 문의는 아래로 연락해 주세요. 영업일 기준 2일 안에 답변드려요.</p>
-          <a href="tel:+821091691137" className="action-primary mt-5">전화 010-9169-1137</a>
+          <p className="mt-2 text-[15px] leading-7 text-[var(--color-muted)]">병원 정보 정정, 개인정보 문의, 앱 이용 중 불편 사항은 이메일로 접수해 주세요. 영업일 기준 2일 이내에 답변드립니다.</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a href="mailto:hwaranguk@gmail.com?subject=%5B%ED%83%B1%EA%B8%80%20%EA%B3%A0%EA%B0%9D%EC%A7%80%EC%9B%90%5D%20%EB%AC%B8%EC%9D%98" className="action-primary">이메일 문의 · hwaranguk@gmail.com</a>
+            <a href="tel:+821091691137" className="action-secondary">전화 010-9169-1137</a>
+          </div>
         </div>
         <h2 className="mt-12 text-[18px] font-bold">자주 묻는 질문</h2>
         <div className="mt-4 divide-y divide-[var(--color-silver-mist)] border-y border-[var(--color-silver-mist)]">

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">탱글</string>
+    <string name="title_activity_main">탱글</string>
+    <string name="package_name">kr.tangle.app</string>
+    <string name="custom_url_scheme">kr.tangle.app</string>
+</resources>

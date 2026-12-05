@@ -1,0 +1,240 @@
+[
+  {
+    "name": "강윤구",
+    "region": "강원",
+    "hospital": "원주세브란스기독병원",
+    "field": "당원병·소아소화기질환",
+    "url": "https://www.ywmc.or.kr/web/www/pediatrics/schedule"
+  },
+  {
+    "name": "곽철",
+    "region": "서울",
+    "hospital": "서울대학교암병원",
+    "field": "전립선암",
+    "url": "https://cancer.snuh.org/reservation/meddept/UPCC/cancerSchedule.do"
+  },
+  {
+    "name": "구자현",
+    "region": "서울",
+    "hospital": "서울대학교암병원",
+    "field": "방광암",
+    "url": "https://cancer.snuh.org/reservation/meddept/UPCC/cancerSchedule.do"
+  },
+  {
+    "name": "김기웅",
+    "region": "경기",
+    "hospital": "분당서울대학교병원",
+    "field": "치매·경도인지장애",
+    "url": "https://www.snubh.org/dh/module/drIntroduce.do?DP_CD=DCD21&MENU_ID=002"
+  },
+  {
+    "name": "김남규",
+    "region": "경기",
+    "hospital": "용인세브란스병원",
+    "field": "대장항문외과",
+    "url": "https://yi.severance.healthcare/yi/doctor/board_news.do?empNo=eXVoczIwMjBAKUApMuAmjFs%2FE9RqVa3PDBNINB1g2cka2NHMENXxU%2BlSgv4%3D"
+  },
+  {
+    "name": "김명환",
+    "region": "경남",
+    "hospital": "창원한마음병원",
+    "field": "췌장·담도질환",
+    "url": "https://www.hanheart.co.kr/medical/detail_doctor.php?deptCd=2010300000&doctorId=12220365"
+  },
+  {
+    "name": "김영태",
+    "region": "서울",
+    "hospital": "서울대학교암병원",
+    "field": "폐암",
+    "url": "https://cancer.snuh.org/reservation/meddept/LUCC/cancerSchedule.do"
+  },
+  {
+    "name": "김의현",
+    "region": "서울",
+    "hospital": "세브란스병원",
+    "field": "뇌하수체종양",
+    "url": "https://sev.severance.healthcare/sev/doctor/board_disease.do?empNo=eXVoczIwMjBAKUApMuAmi0QPFPtyVa%2FPDRdJN47v4xq2qVmk1rkkQL8FHGg%3D"
+  },
+  {
+    "name": "김창현",
+    "region": "전남",
+    "hospital": "화순전남대학교병원",
+    "field": "대장암",
+    "url": "https://www.cnuhh.com/cnuhh/medical/info/dept.cs?act=view&deptCd=GSA&doctCd=GE00061&mode=doctor"
+  },
+  {
+    "name": "김태환",
+    "region": "서울",
+    "hospital": "한양대학교류마티스병원",
+    "field": "류마티스내과",
+    "url": "https://seoul.hyumc.com/rheumatism/hospital/profList002002002.do?deptNo=258"
+  },
+  {
+    "name": "김호진",
+    "region": "경기",
+    "hospital": "국립암센터",
+    "field": "다발성경화증·시신경척수염",
+    "url": "https://www2.ncc.re.kr/main.ncc?centercd=SV&uri=ncc_reservation02"
+  },
+  {
+    "name": "노동영",
+    "region": "서울",
+    "hospital": "강남차병원",
+    "field": "유방암",
+    "url": "https://gangnam.chamc.co.kr/treatment/list/cancer/reservation.cha"
+  },
+  {
+    "name": "노성훈",
+    "region": "서울",
+    "hospital": "강남세브란스병원",
+    "field": "위암",
+    "url": "https://gs-cancer.severance.healthcare/gs-cancer/doctor/doctor-view.do?empNo=eXVoczIwMjBAKUApM9wei10mFPh%2BVa3NDRNJNfudJ1GDusFpAm9t676XHCE%3D"
+  },
+  {
+    "name": "노우철",
+    "region": "서울",
+    "hospital": "건국대학교병원",
+    "field": "유방암",
+    "url": "https://www.kuh.ac.kr/doctor/press.do?dept_cd=000300&dr_sid=20210415"
+  },
+  {
+    "name": "문종호",
+    "region": "경기",
+    "hospital": "순천향대학교부천병원",
+    "field": "췌장·담도내시경",
+    "url": "https://www.schmc.ac.kr/bucheon/doctr/home.do?doctrNo=1184&key=2947"
+  },
+  {
+    "name": "박규주",
+    "region": "서울",
+    "hospital": "서울대학교암병원",
+    "field": "대장암",
+    "url": "https://cancer.snuh.org/m/reservation/meddept/CCC/cancerSchedule.do"
+  },
+  {
+    "name": "박승정",
+    "region": "서울",
+    "hospital": "서울아산병원",
+    "field": "심장내과",
+    "url": "https://asanawardinmedicine.amc.seoul.kr/asan/staff/base/staffBaseInfoDetail.do?drEmpId=QWpCdUVXUWZtOFRNM2lodllMOXNFdz09&searchHpCd=D008"
+  },
+  {
+    "name": "박정열",
+    "region": "서울",
+    "hospital": "서울아산병원",
+    "field": "난소암",
+    "url": "https://www.amc.seoul.kr/asan/staff/base/staffBaseInfoDetail.do?drEmpId=WDlEYzdYQ2pFR2h5M21MQzc2bG9yZz09&searchHpCd=D019&tabIndex1=3"
+  },
+  {
+    "name": "박희남",
+    "region": "서울",
+    "hospital": "세브란스병원",
+    "field": "부정맥",
+    "url": "https://sev-heart.severance.healthcare/sev-heart/doctor/doctor-view.do?empNo=eXVoczIwMjBAKUApM%2BkzikQ7EuFeVa7PDBNLNQvBrQC1mdqzRNgkq91LfaM%3D"
+  },
+  {
+    "name": "안세현",
+    "region": "서울",
+    "hospital": "이대여성암병원",
+    "field": "유방암",
+    "url": "https://wch.eumc.ac.kr/doctor/basicInfo.do?dept_cd=WBGS&dr_sid=1017984"
+  },
+  {
+    "name": "오창완",
+    "region": "경기",
+    "hospital": "중앙대학교광명병원",
+    "field": "뇌동맥류·모야모야병",
+    "url": "https://gh.cauhs.or.kr/home/medical/profView.do?deptNo=111&empNo=01789&profNo=1198"
+  },
+  {
+    "name": "윤종필",
+    "region": "대구",
+    "hospital": "경북대학교병원",
+    "field": "어깨·팔꿈치질환",
+    "url": "https://www.knuh.kr/content/01treatment/08_0102.asp?ct_idx=30"
+  },
+  {
+    "name": "이병인",
+    "region": "경기",
+    "hospital": "명지병원",
+    "field": "뇌전증",
+    "url": "https://mjh.or.kr/main/doctor/view.do?doctor_code=NR024&md_idx=224&mp_idx=&part_code=NR"
+  },
+  {
+    "name": "이승규",
+    "region": "서울",
+    "hospital": "서울아산병원",
+    "field": "간이식",
+    "url": "https://www.amc.seoul.kr/asan/staff/base/staffBaseInfoDetail.do?drEmpId=eWlUUFM5T3ZFSWlHbm1BeXVnS25BUT09&searchHpCd=D150"
+  },
+  {
+    "name": "이영탁",
+    "region": "인천",
+    "hospital": "인천세종병원",
+    "field": "심장혈관흉부외과",
+    "url": "https://incheon.sejongh.co.kr/medical_part/part_01_detail?cate1=176&cate2=191&orddeptcd=1031305000&orddrid=20200031"
+  },
+  {
+    "name": "이재일",
+    "region": "부산",
+    "hospital": "부산대학교병원",
+    "field": "뇌동맥류·뇌혈관질환",
+    "url": "https://www.pnuh.or.kr/pnuh/medical/doctor-info.do?dno=070543&tCode=N0000"
+  },
+  {
+    "name": "이종호",
+    "region": "경기",
+    "hospital": "국립암센터",
+    "field": "구강암·설암",
+    "url": "https://www.ncc.re.kr/main.ncc?centercd=SPDT&uri=ncc_special02"
+  },
+  {
+    "name": "이종화",
+    "region": "부산",
+    "hospital": "동아대학교병원",
+    "field": "뇌졸중·심장재활",
+    "url": "https://www.damc.or.kr/mypage/inc.medical.view.php?aomp_cd=628830&detl_aomp_cd=&idx=08579"
+  },
+  {
+    "name": "임경택",
+    "region": "서울",
+    "hospital": "강동성심병원",
+    "field": "산부인과",
+    "url": "https://www.kdh.or.kr/sub202_1.php?bid=102690"
+  },
+  {
+    "name": "장진영",
+    "region": "서울",
+    "hospital": "서울대학교암병원",
+    "field": "췌장암",
+    "url": "https://cancer.snuh.org/reservation/meddept/PBCC/cancerDoctor.do"
+  },
+  {
+    "name": "장항석",
+    "region": "서울",
+    "hospital": "강남세브란스병원",
+    "field": "갑상선암",
+    "url": "https://gs-cancer.severance.healthcare/gs-cancer/doctor/doctor-view.do?empNo=eXVoczIwMjBAKUApNMcDikw6FedrVa7KDBFINfNhyhXJ22aTf0jCMxGgb%2FU%3D"
+  },
+  {
+    "name": "정선주",
+    "region": "서울",
+    "hospital": "서울아산병원",
+    "field": "파킨슨병",
+    "url": "https://ydh.asanfoundation.or.kr/asan/staff/base/staffBaseInfoDetail.do?drEmpId=YkkwQmVXeUNmN1B0RkxnQ0FtL0lIdz09"
+  },
+  {
+    "name": "조용욱",
+    "region": "경기",
+    "hospital": "분당차병원",
+    "field": "당뇨병·갑상선질환",
+    "url": "https://bundang.m.chamc.co.kr/professor/profile.cha?idx=121"
+  },
+  {
+    "name": "황대용",
+    "region": "서울",
+    "hospital": "건국대학교병원",
+    "field": "대장암",
+    "url": "https://www.kuh.ac.kr/doctor/basicInfo.do?dept_cd=100029&dr_sid=20080522"
+  }
+]

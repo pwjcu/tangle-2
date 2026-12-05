@@ -1,6 +1,6 @@
 /** 상단 메뉴·전체 메뉴·하단 탭이 함께 쓰는 메뉴 목록. 메뉴를 바꿀 때는 여기만 고치면 됩니다. */
 export type MenuLink = { href: string; label: string };
-export type TabIcon = "home" | "clinic" | "verified" | "price" | "ai" | "globe";
+export type TabIcon = "home" | "clinic" | "verified" | "price" | "ai" | "globe" | "specialist";
 export type TabLink = MenuLink & { icon: TabIcon; match: string };
 
 /** PC 상단 메뉴 */
@@ -10,6 +10,7 @@ export const desktopLinks: Record<"ko" | "global", MenuLink[]> = {
     { href: "/clinics?category=surgery", label: "성형" },
     { href: "/clinics?category=dental", label: "치과" },
     { href: "/verified", label: "검증 병원" },
+    { href: "/specialists", label: "명의" },
     { href: "/prices", label: "시술 가격" },
     { href: "/global", label: "외국인 안내" },
     { href: "/ai", label: "AI 상담" },
@@ -22,13 +23,13 @@ export const desktopLinks: Record<"ko" | "global", MenuLink[]> = {
   ],
 };
 
-/** 휴대폰 하단 탭 (5개) */
+/** 휴대폰 하단 탭 (5개 — iOS/Android 네이티브 기준) */
 export const tabLinks: Record<"ko" | "global", TabLink[]> = {
   ko: [
     { href: "/", label: "홈", icon: "home", match: "/" },
-    { href: "/clinics", label: "추천 병원", icon: "clinic", match: "/clinics" },
-    { href: "/verified", label: "검증 병원", icon: "verified", match: "/verified" },
+    { href: "/clinics", label: "병원", icon: "clinic", match: "/clinics" },
     { href: "/prices", label: "가격", icon: "price", match: "/prices" },
+    { href: "/verified", label: "검증", icon: "verified", match: "/verified" },
     { href: "/ai", label: "AI 상담", icon: "ai", match: "/ai" },
   ],
   global: [
@@ -44,6 +45,7 @@ export const tabLinks: Record<"ko" | "global", TabLink[]> = {
 export const menuGroups: Record<"ko" | "global", { title: string; links: MenuLink[] }[]> = {
   ko: [
     { title: "병원 찾기", links: [
+      { href: "/specialists", label: "지역별 명의" },
       { href: "/clinics?category=skin", label: "피부" },
       { href: "/clinics?category=surgery", label: "성형" },
       { href: "/clinics?category=dental", label: "치과" },

@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "탱글 — 광고 없는 병원 정보",
     short_name: "탱글",
-    description: "운영진 경험과 검증된 후기로 거른 피부·성형·치과 추천 병원, 시술 가격, 탱글 AI 상담.",
+    description: "광고 없는 피부·성형·치과 병원 정보, 규격별 공개 시술 가격 비교, 탱글 AI 상담.",
     lang: "ko",
     start_url: "/?source=app",
     scope: "/",

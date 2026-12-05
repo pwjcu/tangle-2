@@ -86,21 +86,16 @@ export default async function PricesPage() {
     <main>
       <SiteHeader />
 
-      <div className="shell" style={{ padding: "48px 24px 72px", display: "grid", gap: "36px" }}>
-        <section>
-          <span className="eyebrow">Tangle · 시술 가격표</span>
-          <h1 className="type-title" style={{ fontSize: "42px", margin: "14px 0 16px" }}>
-            시술 가격, 규격별로 확인하세요
-          </h1>
-          <p className="type-copy" style={{ maxWidth: "640px" }}>
-            상담 전에 같은 제품·샷 수·용량·회차끼리 비교해 보세요. 일반가와 이벤트가부터 세금과 적용 조건까지 확인할 수 있어요.
-          </p>
-          <p className="mt-4 text-sm text-[var(--color-muted)]">
-            <time dateTime={publicPriceDate}>{publicPriceDate.replaceAll("-", ".")}</time> 확인 · 서울 병원 {publicPriceSnapshot.clinicCount}곳 · 가격 {publicPriceSnapshot.observationCount}건
-          </p>
-          <a href="#price-method" className="mt-2 inline-block text-sm font-medium text-[var(--brand)] underline underline-offset-4">가격 집계 기준</a>
+      <div className="shell price-page">
+        <section className="price-intro">
+          <h1>서울 시술 가격표</h1>
+          <p>같은 제품·용량·샷 수로 병원 공개 가격을 비교하세요.</p>
+          <div className="price-dateline">
+            <span>병원 {publicPriceSnapshot.clinicCount}곳 · 공개 가격 {publicPriceSnapshot.observationCount}건</span>
+            <time dateTime={publicPriceDate}>{publicPriceDate.replaceAll("-", ".")} 최근 갱신</time>
+          </div>
+          <a href="#price-method">가격 집계 기준 ↗</a>
         </section>
-
         <Suspense fallback={null}><PublicPriceList items={getPublicPriceSummaries()} /></Suspense>
         <PublicPriceMethod />
         <details id="price-archive" className="scroll-mt-24 rounded-2xl border border-[var(--color-silver-mist)] bg-white p-4 sm:p-6">
@@ -231,18 +226,18 @@ export default async function PricesPage() {
           }}
         >
           <h2 className="type-section" style={{ margin: 0, color: "var(--color-carbon)" }}>
-            내 조건의 실제 견적이 궁금하다면
+            상담에서 확인할 조건을 챙기세요
           </h2>
           <p className="type-copy" style={{ margin: 0 }}>
-            지수는 시장의 기준선입니다. 내 부위·예산에 맞는 실제 견적은 병원 역제안으로 받아볼 수
-            있습니다.
+            부가세, 추가 비용, 이벤트 적용 여부처럼 가격표에서 궁금했던 점을 질문지로 정리하세요.
           </p>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-            <Link href="/request" className="action-primary" style={{ textDecoration: "none" }}>
-              내 조건으로 견적 요청하기
+            <Link href="/ai#questions" className="action-primary" style={{ textDecoration: "none" }}>
+              상담 질문지 만들기
             </Link>
+            <Link href="/clinics" className="ghost-link">병원 탐색 보기</Link>
             <Link href="/recommend" className="ghost-link">
-              AI 추천부터 받아보기
+              조건별 후보 탐색
             </Link>
           </div>
         </section>

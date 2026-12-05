@@ -1,0 +1,25 @@
+{
+  "name": "tangle-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "탱글 공식 모바일 앱 (Android · iOS Capacitor 래퍼)",
+  "scripts": {
+    "sync": "cap sync",
+    "sync:android": "cap sync android",
+    "sync:ios": "cap sync ios",
+    "assets": "capacitor-assets generate --ios --android --iconBackgroundColor \"#173a31\" --iconBackgroundColorDark \"#173a31\" --splashBackgroundColor \"#f8f5f0\" --splashBackgroundColorDark \"#173a31\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/app": "^7.0.1",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/ios": "^7.4.0",
+    "@capacitor/share": "^7.0.1",
+    "@capacitor/splash-screen": "^7.0.1",
+    "@capacitor/status-bar": "^7.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.4.0"
+  }
+}

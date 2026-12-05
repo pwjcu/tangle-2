@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "../../components/사이트헤더";
+import ShareButton from "../../components/공유버튼";
 import {
   breastAdvice,
   breastChecklist,
@@ -17,7 +18,7 @@ import { clinicRecommendations } from "@/lib/서울경험추천";
 
 export const metadata: Metadata = {
   title: "가슴성형 상담 가이드 — 보형물 5종 비교와 상담 체크리스트",
-  description: "서울 성형외과 10곳 상담과 의료진 의견으로 정리한 가슴성형 가이드. 멘토 엑스트라·부스트, 바운스, 모티바 비교, 근막하 vs 이중평면, 상담에서 꼭 물어볼 것.",
+  description: "주요 보형물 5종(멘토 엑스트라·부스트, 바운스, 모티바 등) 비교, 근막하·이중평면 차이, 가슴성형 상담 전 꼭 확인할 체크리스트를 정리했습니다.",
   alternates: { canonical: "/guide/breast" },
 };
 
@@ -37,19 +38,20 @@ export default function BreastGuidePage() {
 
       <section className="shell pb-10 pt-10 sm:pt-16" aria-labelledby="guide-title">
         <p className="mb-5 flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#4a705d]"><span className="h-2 w-2 rounded-full bg-[#6b9277]" /> <Link href="/clinics?category=surgery" className="underline underline-offset-4">성형</Link> · 가슴</p>
-        <h1 id="guide-title" className="text-[2.2rem] font-semibold !leading-[1.18] text-[#243f33] sm:text-[3.4rem]">상담 10곳을 다녀와서<br /><span className="text-[#75947a]">정리한 가슴성형 가이드.</span></h1>
+        <h1 id="guide-title" className="text-[2.2rem] font-semibold !leading-[1.18] text-[#243f33] sm:text-[3.4rem]">가슴성형 상담 전,<br /><span className="text-[#75947a]">핵심 기준부터 정리하세요.</span></h1>
         <p className="mt-6 max-w-2xl text-[16px] leading-8 text-[#4f5f55] sm:text-[17px]"><strong className="text-[#243f33]">{breastGuideSummary}</strong></p>
-        <div className="mt-6 flex flex-wrap gap-2 text-xs font-medium text-[#53665b]">
-          <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">서울 성형외과 10곳 직접 상담</span>
-          <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">치과·간호·성형외과·일반의 의견</span>
+        <div className="mt-6 flex flex-wrap items-center gap-2 text-xs font-medium text-[#53665b]">
+          <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">보형물 5종 비교</span>
+          <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">수술 층·체형별 기준</span>
           <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">병원·제조사 협찬 없음</span>
+          <ShareButton title="탱글 가슴성형 상담 가이드" text="보형물 5종 비교와 가슴성형 상담 체크리스트" />
         </div>
       </section>
 
       <div className="shell space-y-14">
         <section aria-labelledby="priority-heading">
           <h2 id="priority-heading" className="text-2xl font-semibold !leading-snug text-[#2f4a3a]">결과를 좌우하는 순서</h2>
-          <p className="mt-2 text-sm text-[#6b7867]">프리미엄급 보형물을 쓴다는 전제에서, 만나 본 의료진 모두가 같은 순서를 말했습니다.</p>
+          <p className="mt-2 text-sm text-[#6b7867]">동급 보형물을 선택할 때 실제 만족도에 영향을 주는 핵심 요소입니다.</p>
           <ol className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
             {breastGuidePriority.map((item, index) => (
               <li key={item.title} className="rounded-[24px] border border-[#dde6da] bg-white p-5">
@@ -67,7 +69,7 @@ export default function BreastGuidePage() {
           <div className="mt-5 overflow-x-auto rounded-[24px] border border-[#dde6da] bg-white">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="bg-[#f4f8f1] text-xs text-[#5a6d55]">
-                <tr><th scope="col" className="px-4 py-3 font-semibold">보형물</th><th scope="col" className="px-4 py-3 font-semibold">상담 가격대</th><th scope="col" className="px-4 py-3 font-semibold">촉감</th><th scope="col" className="px-4 py-3 font-semibold">잘 맞는 체형</th><th scope="col" className="px-4 py-3 font-semibold">장기 데이터</th></tr>
+                <tr><th scope="col" className="px-4 py-3 font-semibold">보형물</th><th scope="col" className="px-4 py-3 font-semibold">참고 가격대</th><th scope="col" className="px-4 py-3 font-semibold">촉감</th><th scope="col" className="px-4 py-3 font-semibold">잘 맞는 체형</th><th scope="col" className="px-4 py-3 font-semibold">장기 데이터</th></tr>
               </thead>
               <tbody>
                 {priced.map((item) => (
@@ -88,7 +90,7 @@ export default function BreastGuidePage() {
               <article key={item.id} id={item.id} className="scroll-mt-6 rounded-[24px] border border-[#dde6da] bg-white p-5 sm:p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-xl font-semibold text-[#31492e]">{item.name}</h3>
-                  <span className="text-sm font-semibold text-[#4b6640]">{item.price ?? "요즘 잘 쓰지 않음"}</span>
+                  <span className="text-sm font-semibold text-[#4b6640]">{item.price ?? "사용 빈도 낮음"}</span>
                 </div>
                 <p className="mt-1 text-xs text-[#839079]">{item.maker}</p>
                 <dl className="mt-4 space-y-3 text-sm leading-6">
@@ -123,8 +125,8 @@ export default function BreastGuidePage() {
         </section>
 
         <section aria-labelledby="advice-heading">
-          <h2 id="advice-heading" className="text-2xl font-semibold !leading-snug text-[#2f4a3a]">의료진에게 들은 현실 조언</h2>
-          <p className="mt-2 text-sm text-[#6b7867]">가장 많이 들은 말은 “크기 욕심을 내려놓으라”였습니다.</p>
+          <h2 id="advice-heading" className="text-2xl font-semibold !leading-snug text-[#2f4a3a]">상담 전 알아둘 핵심 원칙</h2>
+          <p className="mt-2 text-sm text-[#6b7867]">장기적인 만족도와 안전을 위해 상담 전에 미리 정리해 두면 좋은 기준입니다.</p>
           <ul className="mt-5 grid gap-3 md:grid-cols-2">
             {breastAdvice.map((tip) => <li key={tip.title} className="rounded-[20px] border border-[#e3e9df] bg-white p-5"><p className="font-semibold text-[#31492e]">{tip.title}</p>{tip.detail && <p className="mt-2 text-sm leading-6 text-[#5f6c58]">{tip.detail}</p>}</li>)}
           </ul>
@@ -139,12 +141,12 @@ export default function BreastGuidePage() {
         </section>
 
         {consulted && <section aria-labelledby="consulted-heading">
-          <h2 id="consulted-heading" className="text-2xl font-semibold !leading-snug text-[#2f4a3a]">상담 다녀온 병원 10곳</h2>
-          <p className="mt-2 text-sm text-[#6b7867]">방문 순서이며 순위가 아닙니다. 수술 후기가 아닌 상담 경험입니다.</p>
+          <h2 id="consulted-heading" className="text-2xl font-semibold !leading-snug text-[#2f4a3a]">가슴성형 참고 병원</h2>
+          <p className="mt-2 text-sm text-[#6b7867]">순위가 아닌 참고 목록입니다. 진료 가능 여부와 담당 의료진은 방문 전 병원에 확인해 주세요.</p>
           <ul className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
             {consulted.providers.map((provider) => <li key={provider.clinic} className="rounded-2xl border border-[#e3e9df] bg-white px-4 py-3"><p className="text-sm font-semibold text-[#3f5138]">{provider.clinic}</p><p className="mt-1 text-xs text-[#6b7867]">{provider.doctors.length ? `${provider.doctors.join(" · ")} 원장` : provider.note}</p></li>)}
           </ul>
-          <Link href="/clinics?item=breast" className="mt-4 inline-block text-sm font-semibold text-[#4b6640] underline underline-offset-4">추천 병원에서 보기 ↗</Link>
+          <Link href="/clinics?item=breast" className="mt-4 inline-block text-sm font-semibold text-[#4b6640] underline underline-offset-4">병원 탐색에서 보기 ↗</Link>
         </section>}
 
         <section aria-labelledby="sources-heading" className="border-t border-[#dce5d4] pt-8 text-xs leading-6 text-[#6f7b68]">

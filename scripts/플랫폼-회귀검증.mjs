@@ -14,9 +14,10 @@ delete process.env.OPENAI_API_KEY; // 테스트는 외부 AI 없이 대체 로�
 const root = path.resolve(import.meta.dirname, "..");
 const recommendations = require(path.join(root, "lib/서울경험추천.ts"));
 const items = recommendations.clinicRecommendations;
-assert.equal(items.length, 38);
-assert.equal(new Set(items.map((item) => item.id)).size, 38);
+assert.equal(items.length, 39);
+assert.equal(new Set(items.map((item) => item.id)).size, 39);
 const expected = {
+  "general-dermatology": ["바른피부과의원", "동양프라자"],
   "skin-injections": ["네스트의원", "이경연"], "rituo": ["닥터미 의원", "전윤주", "이서하"],
   "gouri": ["레디피부과"], "fillers": ["닥터디자이너의원", "조재홍", "김주하"], "onda": ["아르나의원", "이현아", "그램한의원"], "neck-wrinkles": ["릴리브의원"], "instant-glow": ["레디피부과", "서울원피부과", "동안의원"], "face-contour-injection": ["마이어스클리닉", "더모톡신", "에비앙스의원"], "sofwave-toning-hair-removal": ["신사디온", "박지영"],
   "custom-hand-injections": ["드네의원", "신예진", "소은의원", "김소은"],
@@ -207,5 +208,5 @@ for (const lang of languages) assert.ok(i18n.translations[lang]["nav.global"], "
 const partner = require(path.join(root, "lib/파트너.ts"));
 assert.ok(partner.drAideePartner.disclosure.includes("운영진") && partner.drAideePartner.disclosure.includes("광고"), "운영진 브랜드의 광고임을 밝혀야 함");
 assert.ok(partner.partnerShopHref("test").startsWith("https://doctoraidee.com/"));
-console.log("추천 병원 38개 분야·가슴성형 가이드·파트너 표기 원문·검색·정보상태, 인증권한·외부전송 차단 검증 통과");
+console.log("추천 병원 39개 분야·가슴성형 가이드·파트너 표기 원문·검색·정보상태, 인증권한·외부전송 차단 검증 통과");
 console.log("추천 105개 조건 검증 통과: 결과 " + successCount + "개, 자료 부족 " + noResultCount + "개");

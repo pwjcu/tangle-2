@@ -3,6 +3,7 @@ import "./globals.css";
 import ChatBot from "./components/ChatBot";
 import BottomTabs from "./components/하단탭";
 import ServiceWorker from "./components/서비스워커";
+import AppBridge from "./components/앱브릿지";
 import LanguageProvider from "./components/LanguageProvider";
 import Link from "next/link";
 import TangleLogo from "./components/탱글로고";
@@ -14,16 +15,21 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://tangle.kr"),
   title: {
-    default: "탱글 | 광고 없는 추천 병원과 시술 가격",
-    template: "%s | Tangle",
+    default: "탱글 | 광고 없는 병원 정보와 시술 가격",
+    template: "%s | 탱글",
   },
   description:
-    "내돈내산 경험으로 고른 피부·성형·치과 병원 화이트리스트와 서울 병원의 규격별 공개 시술 가격을 비교하세요.",
+    "광고 없는 피부·성형·치과 병원 정보와 서울 병원의 규격별 공개 시술 가격을 비교하고, 탱글 AI로 상담을 준비하세요.",
+  appleWebApp: {
+    capable: true,
+    title: "탱글",
+    statusBarStyle: "default",
+  },
   openGraph: {
     type: "website",
-    siteName: "탱글 tangle",
-    title: "탱글 | 광고 없는 추천 병원과 시술 가격",
-    description: "내돈내산 경험으로 고른 병원 화이트리스트와 서울 병원의 규격별 공개 시술 가격.",
+    siteName: "탱글 Tangle",
+    title: "탱글 | 광고 없는 병원 정보와 시술 가격",
+    description: "광고 없는 피부·성형·치과 병원 정보와 서울 병원의 규격별 공개 시술 가격.",
     locale: "ko_KR",
   },
   twitter: { card: "summary_large_image" },
@@ -53,6 +59,7 @@ export default function RootLayout({
                 <Link href="/clinics?category=surgery">성형</Link>
                 <Link href="/clinics?category=dental">치과</Link>
                 <Link href="/verified">검증 병원</Link>
+                <Link href="/specialists">지역별 명의</Link>
                 <Link href="/prices">시술 가격</Link>
                 <Link href="/ai">탱글 AI</Link>
                 <Link href="/global">Global patients</Link>
@@ -64,7 +71,7 @@ export default function RootLayout({
               </nav>
             </div>
             <FooterPartnerStrip><TangleXDrAidee variant="strip" placement="footer" /></FooterPartnerStrip>
-            <p className="mt-4 max-w-3xl text-xs leading-6">경험 추천과 참고 가격은 상담 준비를 위한 정보입니다. 개인별 시술 적합성·비용·현재 진료 여부는 의료기관에 확인해 주세요.</p>
+            <p className="mt-4 max-w-3xl text-xs leading-6">탱글의 병원 정보와 참고 가격은 상담 준비를 위한 안내입니다. 개인별 시술 적합성·비용·현재 진료 여부는 의료기관에 확인해 주세요.</p>
             <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
               <Link href="/privacy" className="font-semibold text-[var(--color-carbon)] underline underline-offset-4">개인정보처리방침</Link>
               <Link href="/terms" className="underline underline-offset-4">이용약관</Link>
@@ -74,6 +81,7 @@ export default function RootLayout({
           <ChatBot />
           <BottomTabs />
           <ServiceWorker />
+          <AppBridge />
         </LanguageProvider>
       </body>
     </html>

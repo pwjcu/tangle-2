@@ -17,7 +17,7 @@ export type VerificationCriterion = {
 
 export const verificationCriteria: VerificationCriterion[] = [
   { id: "license", title: "국내 의사면허·전문의 자격", detail: "대한민국 의사면허가 유효하고, 표시한 전문의 자격이 실제와 같아요.", proof: "의사면허증·전문의 자격증 사본" },
-  { id: "education", title: "정상적인 의대 입학·졸업", detail: "정상 절차로 의대에 입학·졸업했고, 입시비리로 입학이나 학위가 취소·처분된 이력이 없어요.", proof: "의대 졸업증명서·학위증명서" },
+  { id: "education", title: "의대 졸업·학위 확인", detail: "적법한 절차로 의과대학을 졸업하고 학위를 취득했으며, 입학·학위 취소 처분 이력이 없습니다.", proof: "의대 졸업증명서·학위증명서" },
   { id: "criminal", title: "범죄 경력 없음", detail: "형사처벌 받은 범죄 경력이 없어요.", proof: "원장님 본인이 발급한 범죄경력회보서" },
   { id: "malpractice", title: "의료사고·분쟁 이력 확인", detail: "의료사고로 형사처벌을 받거나 면허가 정지된 이력이 없어요. 조정 중인 분쟁은 숨기지 않고 신고해요.", proof: "의료사고·분쟁 자기신고서 + 공개 판결 확인" },
   { id: "sanction", title: "행정처분 없음", detail: "대리수술·불법 광고·면허 정지 같은 행정처분 이력이 없어요.", proof: "보건복지부 행정처분 공개 자료 확인" },

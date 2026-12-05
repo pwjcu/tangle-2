@@ -6,6 +6,7 @@ import StandardPriceTable, { StandardPriceNotice } from "../../components/시술
 import { getPublicPriceGroups, getPublicPriceNames, getPublicPriceTreatment, publicPriceDate } from "@/lib/공개시술가격";
 import { getStandardPricesForTreatment, getStandardPriceTreatmentNames } from "@/lib/시술표준가격";
 import SiteHeader from "../../components/사이트헤더";
+import ShareButton from "../../components/공유버튼";
 import {
   EVIDENCE_KIND_LABELS,
   SOURCE_TYPE_LABELS,
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const current = getPublicPriceTreatment(treatment);
   if (current) {
     const title = `${current.name} 가격 — 서울 병원 공개 가격 비교`;
-    const description = `${publicPriceDate} 확인. ${current.name}의 규격별 일반가·이벤트가, 세금과 병원별 원문을 확인하세요.`;
+    const description = `가격표 최근 갱신 ${publicPriceDate}. ${current.name}의 규격별 일반가·이벤트가, 세금과 병원별 원문을 확인하세요.`;
     return {
       title,
       description,
@@ -57,7 +58,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (standardPrices.length > 0) {
       const name = standardPrices[0].treatment_name;
       const title = `${name} 가격 — 2026년 표준규격 참고 가격`;
-      const description = `${name}의 규격별 가격 범위와 제공 평균을 확인하세요. 2026년 10월 21일 반영한 사용자 제공 요약자료이며, 원본 가격표와 평균 산출 근거는 대조 전입니다.`;
+      const description = `${name}의 규격별 참고 가격 범위와 구성을 확인하세요. 실제 비용과 적용 조건은 병원 상담에서 확인해 주세요.`;
       return {
         title,
         description,
@@ -238,6 +239,7 @@ export default async function PriceTreatmentPage({ params }: PageProps) {
   const packageRows = rows.filter(
     (row) => row.evidence_kind === "package" || row.evidence_kind === "addon" || row.evidence_kind === "unlimited",
   );
+  const quoteEnabled = process.env.QUOTE_WORKFLOW_ENABLED === "true";
   const requestHref = `/request?category=${encodeURIComponent(
     requestCategoryFor(current?.category ?? entry?.category ?? standardPrices[0]?.category ?? rows[0]?.category ?? null),
   )}&budget=${current ? "" : entry?.median_price ?? ""}&symptom=${encodeURIComponent(
@@ -269,9 +271,12 @@ export default async function PriceTreatmentPage({ params }: PageProps) {
             Tangle · {current ? "서울" : entry?.region ?? rows[0]?.region ?? "표준규격 참고가"} ·{" "}
             {categoryLabel(current?.category ?? entry?.category ?? standardPrices[0]?.category ?? rows[0]?.category ?? null)}
           </span>
-          <h1 className="type-title" style={{ fontSize: "38px", margin: "14px 0 16px" }}>
-            {name} 가격
-          </h1>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", flexWrap: "wrap", margin: "14px 0 16px" }}>
+            <h1 className="type-title" style={{ fontSize: "38px", margin: 0 }}>
+              {name} 가격
+            </h1>
+            <ShareButton title={`탱글 ${name} 시술 가격`} text={`${name} 서울 병원 규격별 공개 가격 비교`} />
+          </div>
           {current ? (
             <p className="type-copy">같은 규격에서 일반가·이벤트가와 실제 적용 조건을 확인하세요.</p>
           ) : entry ? (
@@ -386,19 +391,23 @@ export default async function PriceTreatmentPage({ params }: PageProps) {
           }}
         >
           <h2 className="type-section" style={{ margin: 0, color: "var(--color-carbon)" }}>
-            {dental ? "상담할 치과를 찾고 있다면" : `${name}, 내 조건 실제 견적 받아보기`}
+            {dental ? "상담할 치과를 찾고 있다면" : quoteEnabled ? `${name}, 내 조건 실제 견적 받아보기` : `${name} 상담 전 체크포인트 정리`}
           </h2>
           <p className="type-copy" style={{ margin: 0 }}>
-            {dental ? "병원 화이트리스트에서 치과 추천 메모와 상담에서 참고할 점을 볼 수 있어요." : "내 부위·샷 수·용량·예산을 정해 병원 역제안으로 실제 견적을 받아보세요."}
+            {dental
+              ? "병원 탐색에서 치과 정보와 상담 시 확인할 포인트를 살펴볼 수 있습니다."
+              : quoteEnabled
+                ? "내 부위·샷 수·용량·예산을 정해 병원 역제안으로 실제 견적을 받아보세요."
+                : "부가세·추가 비용·적용 조건을 미리 정리해 두면 상담 시 비교가 훨씬 수월합니다."}
           </p>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-            <Link href={dental ? "/clinics?category=dental" : requestHref} className="action-primary" style={{ textDecoration: "none" }}>
-              {dental ? "치과 추천 목록 보기" : "이 시술로 견적 요청하기"}
+            <Link href={dental ? "/clinics?category=dental" : quoteEnabled ? requestHref : "/ai#questions"} className="action-primary" style={{ textDecoration: "none" }}>
+              {dental ? "치과 목록 보기" : quoteEnabled ? "이 시술로 견적 요청하기" : "상담 질문지 만들기"}
             </Link>
             <Link href="/prices" className="ghost-link">
-              다른 시술 지수 보기
+              다른 시술 가격 보기
             </Link>
-            {!dental && <Link href={`/clinics?q=${encodeURIComponent(name)}`} className="ghost-link">관련 추천 병원 보기 →</Link>}
+            {!dental && <Link href={`/clinics?q=${encodeURIComponent(name)}`} className="ghost-link">관련 병원 보기 →</Link>}
           </div>
         </section>
 

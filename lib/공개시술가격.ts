@@ -1,5 +1,7 @@
 import snapshot from "../data/서울-공개시술가격-2026-11.json";
 
+import supplement from "../data/서울-공개시술가격-2026-12-추가.json";
+
 type PriceKind = "regular" | "event" | "intro" | "conditional";
 type Tax = "excluded" | "included" | "exempt" | "unknown";
 type Source = {
@@ -8,6 +10,7 @@ type Source = {
   url: string;
   kind: PriceKind;
   tax: Tax;
+  checkedOn: string;
   postedOn?: string;
   endsOn?: string;
   terms?: string;
@@ -50,17 +53,17 @@ export type PublicPriceSummary = {
   category: string;
   aliases: string[];
   variants: string[];
-  preview?: { label: string; price: string };
+  preview?: { variant: string; label: string; price: string };
 };
 
 const money = new Intl.NumberFormat("ko-KR");
 export const formatWon = (won: number) => `${money.format(won)}원`;
-export const publicPriceDate = snapshot.checkedOn;
+export const publicPriceDate = supplement.checkedOn;
 const normalize = (text: string) => text.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}.]+/gu, "");
 
 type Treatment = Pick<PublicPriceSummary, "name" | "category" | "aliases">;
-const treatments: Treatment[] = snapshot.treatments;
-const sources = snapshot.sources as Source[];
+const treatments: Treatment[] = [...snapshot.treatments, ...supplement.treatments];
+const sources = [snapshot, supplement].flatMap(batch => batch.sources.map(row => ({ ...row, checkedOn: batch.checkedOn }))) as Source[];
 const rowsByTreatment = new Map<string, PublicPrice[]>();
 for (const { prices, ...source } of sources) {
   for (const [name, variant, postedWon] of prices) {
@@ -86,6 +89,7 @@ export function getPublicPriceSummaries(): PublicPriceSummary[] {
       ...treatment,
       variants: [...new Set(groups.map((group) => group.variant))],
       preview: preview && {
+        variant: preview.variant,
         label: `${preview.variant} · ${priceKindLabels[preview.kind]} · ${preview.samples.length}곳`,
         price: preview.averageWon !== null ? `평균 ${formatWon(preview.averageWon)}` : formatPublicPriceRange(preview),
       },
@@ -194,7 +198,7 @@ export function findPublicPriceAnswer(question: string) {
     ].join("\n");
   });
   return [
-    `서울 병원 공개 자료 · ${publicPriceDate} 확인 · 세금을 반영한 비교가`,
+    `서울 병원 공개 자료 · ${publicPriceDate} 최근 갱신 · 세금을 반영한 비교가`,
     ...results,
     "체험·이벤트 조건과 종료일은 원문에서 확인해 주세요.",
   ].join("\n\n");

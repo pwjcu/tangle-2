@@ -16,7 +16,7 @@ const copy = {
   eyebrow: { ko: "탱글 AI", en: "Tangle AI", zh: "Tangle AI", ja: "Tangle AI", th: "Tangle AI" },
   title: { ko: "광고 없이 데이터로 답하는\n탱글 AI", en: "Clinic consultation AI\nbuilt on ad-free data", zh: "基于无广告数据的\n医院咨询 AI", ja: "広告なしのデータで答える\nクリニック相談AI", th: "AI ปรึกษาคลินิก\nจากข้อมูลไร้โฆษณา" },
   intro: {
-    ko: "탱글 AI는 탱글의 추천 메모와 시술 가격을 바탕으로 답해요. 상담 질문을 준비하고, 후기의 광고 신호를 살펴보고, 병원에서 쓸 한국어 문장을 만들 수 있어요.",
+    ko: "탱글 AI는 탱글의 병원 정보와 공개 시술 가격 데이터를 바탕으로 답합니다. 상담 질문지 작성, 후기 점검, 병원 번역을 바로 이용할 수 있습니다.",
     en: "Tangle AI answers only from Tangle's ad-free clinic notes and reference prices. Prepare for your consultation, spot sponsored reviews and talk to Korean clinic staff in your language.",
     zh: "Tangle AI 只根据 Tangle 无广告的医院记录和参考价格回答。帮助您准备面诊、识别广告评价，并用您的语言与韩国医院沟通。",
     ja: "Tangle AI は広告のないクリニック記録と参考価格だけをもとに答えます。相談の準備、広告レビューの見分け、韓国のクリニックとの会話をサポートします。",
@@ -82,6 +82,10 @@ function SourceTag({ ai, L }: { ai: boolean; L: (text: Text) => string }) {
   return <p className={`text-[11px] font-bold tracking-wider ${ai ? "text-[var(--accent)]" : "text-[var(--color-muted)]"}`}>{ai ? `✦ ${L(copy.aiTag)}` : L(copy.basicTag)}</p>;
 }
 
+function scrollToToolPanel() {
+  requestAnimationFrame(() => document.getElementById("ai-tool-panel")?.scrollIntoView({ block: "start", behavior: "instant" }));
+}
+
 export default function AITools() {
   const { language } = useLanguage();
   const L = (text: Text) => text[language] ?? text.en;
@@ -90,7 +94,10 @@ export default function AITools() {
   useEffect(() => {
     const fromHash = () => {
       const hash = window.location.hash.replace("#", "");
-      if (hash === "questions" || hash === "review" || hash === "translate") setTool(hash);
+      if (hash === "questions" || hash === "review" || hash === "translate") {
+        setTool(hash);
+        scrollToToolPanel();
+      }
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
@@ -100,6 +107,7 @@ export default function AITools() {
   const select = (next: Tool) => {
     setTool(next);
     history.replaceState(null, "", `#${next}`);
+    scrollToToolPanel();
   };
 
   const tabs: { id: Tool; title: Text; body: Text }[] = [
@@ -134,7 +142,7 @@ export default function AITools() {
         ))}
       </section>
 
-      <section className="shell mt-8">
+      <section id="ai-tool-panel" className="shell mt-8 scroll-mt-20">
         <div className="rounded-[28px] border border-[var(--color-silver-mist)] bg-white p-5 sm:p-8">
           {tool === "questions" && <QuestionTool L={L} language={language} />}
           {tool === "review" && <ReviewTool L={L} language={language} />}
@@ -142,9 +150,9 @@ export default function AITools() {
           <p className="mt-6 border-t border-[var(--color-silver-mist)] pt-4 text-[12px] leading-6 text-[var(--color-muted)]">{L(copy.privacy)}</p>
         </div>
         <p className="mt-6 text-[14px] text-[var(--color-muted)]">
-          <Link href="/clinics" className="font-semibold text-[var(--brand)] underline-offset-4 hover:underline">추천 병원 →</Link>
+          <Link href="/clinics" className="font-semibold text-[var(--brand)] underline-offset-4 hover:underline">{L({ ko: "병원 탐색 →", en: "Browse clinics →", zh: "查看医院 →", ja: "クリニック一覧 →", th: "ดูคลินิก →" })}</Link>
           <span className="mx-3">·</span>
-          <Link href="/global" className="font-semibold text-[var(--brand)] underline-offset-4 hover:underline">Global guide →</Link>
+          <Link href="/global" className="font-semibold text-[var(--brand)] underline-offset-4 hover:underline">{L({ ko: "외국인 안내 →", en: "Global guide →", zh: "外国患者指南 →", ja: "外国人患者ガイド →", th: "คู่มือผู้ป่วยต่างชาติ →" })}</Link>
         </p>
       </section>
     </main>

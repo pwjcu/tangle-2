@@ -4,7 +4,7 @@ export type DeptId = "skin" | "surgery" | "dental" | "esthetic";
 export const departments: { id: DeptId; label: string; subs: string[]; emptyNote?: string; clinicsHref: string }[] = [
   { id: "skin", label: "피부과", subs: ["질환", "리프팅", "제모", "스킨부스터", "보톡스", "안티에이징"], clinicsHref: "/clinics?category=skin" },
   { id: "surgery", label: "성형외과", subs: ["눈", "코", "윤곽", "가슴"], emptyNote: "성형외과는 병원마다 상담 후 견적이 정해져 공개 가격이 거의 없어요. 추천 병원에서 원장님을 먼저 확인해 보세요.", clinicsHref: "/clinics?category=surgery" },
-  { id: "dental", label: "치과", subs: ["미백", "임플란트", "교정"], clinicsHref: "/clinics?category=dental" },
+  { id: "dental", label: "치과", subs: ["미백", "임플란트", "교정", "보철"], clinicsHref: "/clinics?category=dental" },
   { id: "esthetic", label: "경락·에스테틱", subs: ["경락", "체형 관리"], emptyNote: "경락·에스테틱 가격은 모으는 중이에요. 추천 병원의 경락·체형 관리 항목을 먼저 참고해 주세요.", clinicsHref: "/clinics?q=경락" },
 ];
 
@@ -18,6 +18,8 @@ const byName: Record<string, [DeptId, string]> = {
   "물톡스": ["skin", "보톡스"],
   "임플란트": ["dental", "임플란트"],
   "치아교정": ["dental", "교정"],
+  "쌍꺼풀 수술": ["surgery", "눈"],
+  "치아 크라운": ["dental", "보철"],
   "치아미백": ["dental", "미백"],
 };
 

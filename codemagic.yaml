@@ -1,0 +1,103 @@
+# Codemagic 클라우드 빌드 설정 — 탱글 (kr.tangle.app)
+# GitHub 저장소(pwjcu/tangle-2)를 Codemagic(https://codemagic.io)에 연결하면
+# Mac이나 Android Studio 없이도 Android(.aab)와 iOS(.ipa) 스토어 제출 파일을 자동 빌드합니다.
+
+workflows:
+  android-release:
+    name: Tangle Android (Google Play .aab)
+    max_build_duration: 30
+    instance_type: linux_x2
+    environment:
+      java: 21
+      node: 24.15.0
+      groups:
+        # Codemagic > Environment variables에서 android_signing 그룹을 만들고
+        # CM_KEYSTORE, CM_KEYSTORE_PASSWORD, CM_KEY_ALIAS, CM_KEY_PASSWORD 를 등록하세요.
+        - android_signing
+      vars:
+        PACKAGE_NAME: "kr.tangle.app"
+    scripts:
+      - name: Install mobile dependencies and sync Android
+        script: |
+          cd mobile
+          npm ci || npm install
+          npx cap sync android
+      - name: Configure Android release signing (when keystore is provided)
+        script: |
+          if [ -n "${CM_KEYSTORE:-}" ]; then
+            echo "$CM_KEYSTORE" | base64 --decode > mobile/android/app/upload-keystore.jks
+            cat <<EOF > mobile/android/key.properties
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyPassword=$CM_KEY_PASSWORD
+          keyAlias=$CM_KEY_ALIAS
+          storeFile=upload-keystore.jks
+          EOF
+          fi
+      - name: Build Android App Bundle (.aab)
+        script: |
+          cd mobile/android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+    artifacts:
+      - mobile/android/app/build/outputs/bundle/release/*.aab
+      - mobile/android/app/build/outputs/mapping/release/mapping.txt
+    publishing:
+      email:
+        recipients:
+          - hwaranguk@gmail.com
+        notify:
+          success: true
+          failure: true
+
+  ios-release:
+    name: Tangle iOS (App Store / TestFlight .ipa)
+    max_build_duration: 45
+    instance_type: mac_mini_m2
+    integrations:
+      # Codemagic > Teams > Integrations 에서 App Store Connect API 키를 연결한 뒤 이름을 맞추세요.
+      app_store_connect: TangleAppStoreConnect
+    environment:
+      node: 24.15.0
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: kr.tangle.app
+      vars:
+        XCODE_WORKSPACE: "mobile/ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+        BUNDLE_ID: "kr.tangle.app"
+    scripts:
+      - name: Install mobile dependencies and sync iOS
+        script: |
+          cd mobile
+          npm ci || npm install
+          npx cap sync ios
+      - name: Install CocoaPods
+        script: |
+          cd mobile/ios/App
+          pod install
+      - name: Apply Xcode code signing
+        script: |
+          xcode-project use-profiles --project mobile/ios/App/App.xcodeproj
+      - name: Increment build number and archive .ipa
+        script: |
+          cd mobile/ios/App
+          agvtool new-version -all $BUILD_NUMBER
+          xcode-project build-ipa \
+            --workspace "$CM_BUILD_DIR/$XCODE_WORKSPACE" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      email:
+        recipients:
+          - hwaranguk@gmail.com
+        notify:
+          success: true
+          failure: true
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false

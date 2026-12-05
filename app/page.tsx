@@ -9,8 +9,7 @@ import { useEffect, useState } from "react";
 import { supabase, isSupabaseConfigured } from "../lib/supabaseClient";
 import type { SupportedLanguage } from "../lib/i18n";
 import { displayCategoryName, treatmentCategories } from "../lib/siteContent";
-import { categoryImages } from "../lib/카테고리이미지";
-import { clinicGroups, clinicRecommendations } from "../lib/서울경험추천";
+import HomeExplore from "./components/홈탐색";
 import { globalGuideCopy } from "../lib/글로벌가이드";
 import { useLanguage } from "./components/LanguageProvider";
 
@@ -19,250 +18,58 @@ import { departments } from "../lib/진료분류";
 const homeContent: Record<
   SupportedLanguage,
   {
-    brand: string;
     heroEyebrow: string;
     heroTitle: string[];
     heroBody: string;
-    primaryCta: string;
     secondaryCta: string;
-    helper: string;
-    imageAlt: string;
-    metrics: { label: string; value: string; body: string }[];
-    decisionEyebrow: string;
-    decisionTitle: string;
-    decisionBody: string;
-    steps: { label: string; title: string; body: string }[];
-    audiences: { title: string; body: string; href: string; cta: string; tone: "yellow" | "violet" | "porcelain" }[];
     categoryEyebrow: string;
     categoryTitle: string[];
-    categoryBody: string;
-    clinicEyebrow: string;
-    clinicTitle: string[];
-    clinicBody: string;
-    clinicBenefits: string[];
   }
 > = {
   ko: {
-    brand: "탱글 tangle",
-    heroEyebrow: "광고 없는 병원 추천",
+    heroEyebrow: "광고 없는 병원 정보",
     heroTitle: ["병원 가기 전,", "탱글에서 먼저", "확인하세요."],
     heroBody:
-      "수년간 쌓인 내돈내산 경험을 바탕으로 엄선한 병원 화이트리스트를 공개합니다. 병원이 공개한 최신 시술가를 같은 조건끼리 비교해 상담 전에 비용을 가늠할 수 있어요.",
-    primaryCta: "추천 병원 보기",
+      "광고 없이 선별한 피부·성형·치과 병원 정보와 서울 병원의 규격별 공개 시술 가격을 한눈에 비교하세요.",
     secondaryCta: "시술 가격 비교하기",
-    helper: "",
-    imageAlt: "카메라로 얼굴을 업로드하고 고민 부위를 표시한 뒤 병원에게만 공개하는 탱글 기능 안내",
-    metrics: [
-      { label: "추천 병원", value: `${clinicRecommendations.length}개 분야`, body: "검증된 경험 후기와 직접 다녀 본 곳으로 고른 피부·성형·치과" },
-      { label: "조건을 맞춘 가격 비교", value: "78개 규격", body: "샷수, 용량, 회차, 패키지를 구분한 참고가" },
-      { label: "나에게 맞는 후보 탐색", value: "5개 질문", body: "고민·예산·나이대·목표·회복 기간으로 정리" },
-    ],
-    decisionEyebrow: "decision board",
-    decisionTitle: "상담 전에, 내 기준부터 정리해요",
-    decisionBody: "추천 목록을 살펴보고 가격과 조건을 비교해 궁금한 점을 준비하세요.",
-    steps: [
-      { label: "01", title: "정보 입력", body: "고민, 예산, 나이대, 원하는 결과, 회복 가능 시간을 짧게 입력합니다." },
-      { label: "02", title: "조건별 후보 탐색", body: "입력한 조건을 바탕으로 비교할 시술 후보와 등록 가격대를 좁혀줍니다." },
-      { label: "03", title: "견적 요청", body: "병원이 바로 이해할 수 있는 요청서로 바꿔 반복 상담을 줄입니다." },
-      { label: "04", title: "병원 역제안", body: "병원은 고객에게 맞는 시술 조합과 예약 안내를 제안합니다." },
-    ],
-    audiences: [
-      {
-        title: "시술이 처음인 고객",
-        body: "시술명을 몰라도 고민과 예산에서 시작해 필요한 정보와 병원 제안을 받을 수 있습니다.",
-        href: "/recommend",
-        cta: "추천 받아보기",
-        tone: "yellow",
-      },
-      {
-        title: "고객을 선별하고 싶은 병원",
-        body: "상담 전에 고객의 고민, 예산, 지역, 원하는 결과를 먼저 확인하고 맞는 고객에게만 제안합니다.",
-        href: "/hospital",
-        cta: "요청 보드 보기",
-        tone: "violet",
-      },
-      {
-        title: "한국 시술을 찾는 해외 고객",
-        body: "영어, 중국어, 일본어, 태국어 상담 흐름으로 글로벌 환자 연결까지 확장합니다.",
-        href: "/request",
-        cta: "견적 요청하기",
-        tone: "porcelain",
-      },
-    ],
-    categoryEyebrow: "category index",
-    categoryTitle: ["시술 카테고리", "한눈에 보기"],
-    categoryBody: "",
-    clinicEyebrow: "clinic side",
-    clinicTitle: ["좋은 상담의 시작은", "서로를 이해하는 정보에서."],
-    clinicBody:
-      "탱글은 상담 전 고객의 고민과 예산을 구조화해 병원의 반복 상담을 줄이고, 관심 고객에게 맞춤 제안을 보내는 새로운 유입 채널이 됩니다.",
-    clinicBenefits: ["상담 전 고객 고민과 예산을 먼저 확인", "핏이 맞는 고객에게만 시술 조합 제안", "국내외 신규 고객 유입과 재방문 관리"],
+    categoryEyebrow: "시술 가격",
+    categoryTitle: ["상담 전에, 가격부터"],
   },
   en: {
-    brand: "Tangle: smarter beauty care",
-    heroEyebrow: "beauty connect infrastructure",
-    heroTitle: ["Find the treatment", "information you need", "and get clinic offers"],
+    heroEyebrow: "AD-FREE KOREA CLINIC GUIDE",
+    heroTitle: ["Compare Korean clinics", "and published prices", "before you book"],
     heroBody:
-      "Tangle connects treatment research, personalized recommendations, quote requests, and clinic proposals in one flow, reducing decision fatigue for consumers and repeated consultation work for clinics.",
-    primaryCta: "Start matching",
-    secondaryCta: "Request quote",
-    helper: "From research and recommendations to quote requests and clinic offers.",
-    imageAlt: "Tangle feature preview showing face upload, concern marking, and clinic-only sharing.",
-    metrics: [
-      { label: "Personal match", value: "5 steps", body: "Concern, budget, age range, goal, and downtime" },
-      { label: "Treatment categories", value: `${treatmentCategories.length}`, body: "From lifting to hair removal and anti-aging care" },
-      { label: "Clinic connection", value: "Offers", body: "Compare reasons, plans, and booking guidance" },
-    ],
-    decisionEyebrow: "decision board",
-    decisionTitle: "New to treatments? Start with confidence.",
-    decisionBody: "Tangle helps you move toward the clinic options that actually fit your needs.",
-    steps: [
-      { label: "01", title: "Enter details", body: "Share your concern, budget, age range, desired result, and available recovery time." },
-      { label: "02", title: "Find candidates", body: "Your inputs narrow down suitable treatment candidates and price ranges." },
-      { label: "03", title: "Request quote", body: "Tangle turns your needs into a clear request clinics can understand quickly." },
-      { label: "04", title: "Clinic offers", body: "Clinics suggest treatment combinations and booking guidance that fit your case." },
-    ],
-    audiences: [
-      {
-        title: "First-time clients",
-        body: "Start from your concern and budget even if you do not know treatment names.",
-        href: "/recommend",
-        cta: "Get matched",
-        tone: "yellow",
-      },
-      {
-        title: "Clinics seeking fit",
-        body: "Review concerns, budget, location, and goals before sending a tailored offer.",
-        href: "/hospital",
-        cta: "View requests",
-        tone: "violet",
-      },
-      {
-        title: "Global clients in Korea",
-        body: "English, Chinese, Japanese, and Thai flows help connect international patients.",
-        href: "/request",
-        cta: "Request quote",
-        tone: "porcelain",
-      },
-    ],
-    categoryEyebrow: "category index",
+      "Tangle organizes ad-free skin, plastic surgery, and dental clinic information, published procedure prices by specification, and AI consultation tools for international patients.",
+    secondaryCta: "Compare prices",
+    categoryEyebrow: "Price index",
     categoryTitle: ["Treatment categories", "at a glance"],
-    categoryBody: "We organize treatments around how people actually search: lifting, boosters, Botox, pigment lasers, pores/scars, and hair removal.",
-    clinicEyebrow: "clinic side",
-    clinicTitle: ["A large beauty market,", "with better trust and repeat visits."],
-    clinicBody:
-      "Tangle structures client concerns and budgets before consultation, reducing repeated explanations and creating a better acquisition channel.",
-    clinicBenefits: ["Check concerns and budget before consultation", "Send offers only to clients who fit", "Grow domestic and international repeat visits"],
   },
   zh: {
-    brand: "Tangle：更聪明的美容管理",
-    heroEyebrow: "beauty connect infrastructure",
-    heroTitle: ["找到真正需要的", "项目信息", "并获得医院提案"],
-    heroBody: "Tangle 将项目信息、个性化推荐、报价请求和医院反向提案整合到一个流程中，减少用户选择疲劳，也减少医院重复咨询时间。",
-    primaryCta: "开始推荐",
-    secondaryCta: "申请报价",
-    helper: "从信息搜索、推荐、报价请求到医院提案，一次连接。",
-    imageAlt: "Tangle 功能预览：上传面部照片、标记关注部位，并仅向医院公开。",
-    metrics: [
-      { label: "个性化推荐", value: "5步", body: "烦恼、预算、年龄段、目标、恢复时间" },
-      { label: "项目类别", value: `${treatmentCategories.length}个`, body: "从提升、脱毛到抗老管理" },
-      { label: "医院连接", value: "反向提案", body: "比较推荐理由、项目组合和预约说明" },
-    ],
-    decisionEyebrow: "decision board",
-    decisionTitle: "第一次做项目也可以安心开始",
-    decisionBody: "Tangle 基于你的需求，帮助你连接更合适的医院选择。",
-    steps: [
-      { label: "01", title: "填写信息", body: "简单输入烦恼、预算、年龄段、想要的效果和可接受恢复时间。" },
-      { label: "02", title: "条件筛选", body: "根据输入条件缩小适合的项目候选和价格范围。" },
-      { label: "03", title: "申请报价", body: "把需求整理成医院容易理解的请求，减少重复咨询。" },
-      { label: "04", title: "医院提案", body: "医院提供适合你的项目组合和预约说明。" },
-    ],
-    audiences: [
-      { title: "第一次做项目的用户", body: "即使不知道项目名称，也可以从烦恼和预算开始获得推荐。", href: "/recommend", cta: "获取推荐", tone: "yellow" },
-      { title: "想筛选客户的医院", body: "咨询前先确认用户烦恼、预算、地区和目标，再发送合适提案。", href: "/hospital", cta: "查看请求", tone: "violet" },
-      { title: "寻找韩国项目的海外用户", body: "支持英语、中文、日语、泰语咨询流程，扩展全球患者连接。", href: "/request", cta: "申请报价", tone: "porcelain" },
-    ],
-    categoryEyebrow: "category index",
+    heroEyebrow: "无广告韩国医院指南",
+    heroTitle: ["预约韩国医院前", "先查公开价格与", "可靠诊疗信息"],
+    heroBody:
+      "Tangle 整理无广告的皮肤科、整形外科与牙科医院信息、按规格分类的公开项目价格，以及支持多语言的 AI 咨询工具。",
+    secondaryCta: "查看价格表",
+    categoryEyebrow: "项目类别",
     categoryTitle: ["项目类别", "一目了然"],
-    categoryBody: "按照用户真实搜索方式整理：提升、皮肤水光/再生、肉毒、色素/激光、毛孔/痘疤、脱毛等。",
-    clinicEyebrow: "clinic side",
-    clinicTitle: ["大型美容市场，", "用信任连接国内外消费者并提升复诊。"],
-    clinicBody: "Tangle 在咨询前结构化用户烦恼和预算，减少医院重复沟通，并成为新的获客渠道。",
-    clinicBenefits: ["咨询前先确认用户烦恼和预算", "只向匹配的用户发送项目组合", "扩大国内外新客和复诊管理"],
   },
   ja: {
-    brand: "Tangle：美容ケアをもっと賢く",
-    heroEyebrow: "beauty connect infrastructure",
-    heroTitle: ["必要な施術情報を", "整理して", "クリニック提案まで"],
+    heroEyebrow: "広告なしの韓国クリニックガイド",
+    heroTitle: ["韓国のクリニック予約前に", "公開価格と情報を", "まとめて確認"],
     heroBody:
-      "Tangle は施術情報、個別推薦、見積依頼、クリニックからの提案を一つの流れでつなぎ、ユーザーの迷いとクリニックの相談負担を減らします。",
-    primaryCta: "推薦を始める",
-    secondaryCta: "見積依頼",
-    helper: "情報探索、推薦、見積依頼、クリニック提案までつなげます。",
-    imageAlt: "顔写真をアップロードし、悩みの部位を示してクリニックに共有するTangle機能の案内。",
-    metrics: [
-      { label: "個別推薦", value: "5段階", body: "悩み、予算、年齢層、目的、ダウンタイム基準" },
-      { label: "施術カテゴリ", value: `${treatmentCategories.length}個`, body: "リフトアップから脱毛、アンチエイジング管理まで" },
-      { label: "クリニック連携", value: "提案", body: "理由、施術組み合わせ、予約案内を比較" },
-    ],
-    decisionEyebrow: "decision board",
-    decisionTitle: "初めての施術でも安心して始められます",
-    decisionBody: "Tangle が必要な情報を整理し、合うクリニック選びをサポートします。",
-    steps: [
-      { label: "01", title: "情報入力", body: "悩み、予算、年齢層、希望する結果、回復可能時間を簡単に入力します。" },
-      { label: "02", title: "条件で絞り込み", body: "入力条件に基づいて施術候補と価格帯を絞ります。" },
-      { label: "03", title: "見積依頼", body: "クリニックが理解しやすい依頼内容に変換します。" },
-      { label: "04", title: "クリニック提案", body: "クリニックが施術プランと予約案内を提案します。" },
-    ],
-    audiences: [
-      { title: "初めて施術を受ける方", body: "施術名を知らなくても、悩みと予算から必要な情報を受け取れます。", href: "/recommend", cta: "推薦を見る", tone: "yellow" },
-      { title: "相性の良い顧客を探すクリニック", body: "相談前に悩み、予算、地域、目的を確認して提案できます。", href: "/hospital", cta: "依頼を見る", tone: "violet" },
-      { title: "韓国施術を探す海外顧客", body: "英語、中国語、日本語、タイ語の相談導線で海外患者にも対応します。", href: "/request", cta: "見積依頼", tone: "porcelain" },
-    ],
-    categoryEyebrow: "category index",
+      "Tangle は広告なしの皮膚科・美容整形・歯科情報、規格別の公開施術価格、多言語対応のAI相談ツールをひとつにまとめています。",
+    secondaryCta: "価格を比較",
+    categoryEyebrow: "施術カテゴリ",
     categoryTitle: ["施術カテゴリ", "一覧で確認"],
-    categoryBody: "リフトアップ、スキンブースター、ボトックス、色素/レーザー、毛穴/傷跡、脱毛など、実際の検索基準で整理しました。",
-    clinicEyebrow: "clinic side",
-    clinicTitle: ["大きな美容市場で、", "信頼と再来院を生み出しましょう。"],
-    clinicBody: "Tangle は相談前に顧客の悩みと予算を構造化し、繰り返し相談を減らす新しい流入チャネルになります。",
-    clinicBenefits: ["相談前に悩みと予算を確認", "相性の良い顧客にだけ提案", "国内外の新規顧客と再来院を管理"],
   },
   th: {
-    brand: "Tangle: ดูแลความงามอย่างชาญฉลาด",
-    heroEyebrow: "beauty connect infrastructure",
-    heroTitle: ["ค้นหาข้อมูลหัตถการ", "ที่เหมาะกับคุณ", "พร้อมรับข้อเสนอจากคลินิก"],
+    heroEyebrow: "คู่มือคลินิกเกาหลีไร้โฆษณา",
+    heroTitle: ["เทียบข้อมูลคลินิก", "และราคาเปิดเผย", "ก่อนนัดปรึกษาในเกาหลี"],
     heroBody:
-      "Tangle รวมการค้นหาข้อมูล คำแนะนำเฉพาะบุคคล การขอราคา และข้อเสนอจากคลินิกไว้ในขั้นตอนเดียว ช่วยลดความลังเลของลูกค้าและลดเวลาปรึกษาซ้ำของคลินิก",
-    primaryCta: "เริ่มแนะนำ",
-    secondaryCta: "ขอใบเสนอราคา",
-    helper: "ตั้งแต่ค้นหาข้อมูล แนะนำ ขอราคา ไปจนถึงข้อเสนอจากคลินิก",
-    imageAlt: "ตัวอย่างฟีเจอร์ Tangle สำหรับอัปโหลดใบหน้า ทำเครื่องหมายจุดกังวล และแชร์ให้คลินิกเท่านั้น",
-    metrics: [
-      { label: "แนะนำเฉพาะบุคคล", value: "5 ขั้น", body: "ปัญหา งบประมาณ ช่วงอายุ เป้าหมาย และเวลาพักฟื้น" },
-      { label: "หมวดหัตถการ", value: `${treatmentCategories.length}`, body: "ตั้งแต่ยกกระชับ กำจัดขน ถึงดูแลชะลอวัย" },
-      { label: "เชื่อมต่อคลินิก", value: "ข้อเสนอ", body: "เทียบเหตุผล แผนหัตถการ และคำแนะนำการจอง" },
-    ],
-    decisionEyebrow: "decision board",
-    decisionTitle: "เริ่มได้อย่างมั่นใจ แม้เป็นครั้งแรก",
-    decisionBody: "Tangle ช่วยจัดข้อมูลที่จำเป็นและพาคุณไปหาตัวเลือกคลินิกที่เหมาะกว่า",
-    steps: [
-      { label: "01", title: "กรอกข้อมูล", body: "ระบุปัญหา งบประมาณ ช่วงอายุ ผลลัพธ์ที่ต้องการ และเวลาพักฟื้นที่รับได้" },
-      { label: "02", title: "ค้นหาตามเงื่อนไข", body: "ระบบช่วยคัดหัตถการและช่วงราคาที่เหมาะกับเงื่อนไขของคุณ" },
-      { label: "03", title: "ขอราคา", body: "เปลี่ยนความต้องการให้เป็นคำขอที่คลินิกเข้าใจง่าย" },
-      { label: "04", title: "ข้อเสนอคลินิก", body: "คลินิกเสนอชุดหัตถการและแนวทางการจองที่เหมาะกับคุณ" },
-    ],
-    audiences: [
-      { title: "ลูกค้าที่ทำครั้งแรก", body: "แม้ไม่รู้ชื่อหัตถการ ก็เริ่มจากปัญหาและงบประมาณได้", href: "/recommend", cta: "รับคำแนะนำ", tone: "yellow" },
-      { title: "คลินิกที่ต้องการลูกค้าที่ใช่", body: "ตรวจปัญหา งบ พื้นที่ และเป้าหมายก่อนส่งข้อเสนอ", href: "/hospital", cta: "ดูคำขอ", tone: "violet" },
-      { title: "ลูกค้าต่างชาติที่สนใจเกาหลี", body: "รองรับการปรึกษาภาษาอังกฤษ จีน ญี่ปุ่น และไทย", href: "/request", cta: "ขอราคา", tone: "porcelain" },
-    ],
-    categoryEyebrow: "category index",
+      "Tangle รวมข้อมูลคลินิกผิวหนัง ศัลยกรรม และทันตกรรมแบบไม่มีโฆษณา เปรียบเทียบราคาหัตถการตามสเปก พร้อมเครื่องมือ AI ช่วยเตรียมปรึกษาหลายภาษา",
+    secondaryCta: "เปรียบเทียบราคา",
+    categoryEyebrow: "หมวดหัตถการ",
     categoryTitle: ["หมวดหัตถการ", "ดูได้ในที่เดียว"],
-    categoryBody: "จัดตามสิ่งที่ผู้ใช้ค้นหาจริง เช่น ยกกระชับ สกินบูสเตอร์ โบท็อกซ์ เลเซอร์สีผิว รูขุมขน/รอยแผล และกำจัดขน",
-    clinicEyebrow: "clinic side",
-    clinicTitle: ["ตลาดความงามขนาดใหญ่", "สร้างความเชื่อใจและการกลับมาใช้บริการ"],
-    clinicBody: "Tangle จัดโครงสร้างปัญหาและงบประมาณก่อนปรึกษา ช่วยลดการตอบซ้ำและสร้างช่องทางลูกค้าใหม่",
-    clinicBenefits: ["ตรวจปัญหาและงบก่อนปรึกษา", "ส่งข้อเสนอให้ลูกค้าที่เหมาะจริง", "เพิ่มลูกค้าใหม่และการกลับมาใช้บริการทั้งในและต่างประเทศ"],
   },
 };
 
@@ -368,11 +175,6 @@ export default function Home() {
     await supabase.auth.signOut();
   };
 
-  const groupChips: Record<string, string[]> = {
-    skin: ["리쥬란", "입술필러", "써마지", "여드름 흉터"],
-    surgery: ["눈", "코재수술", "가슴", "모발이식"],
-    dental: ["임플란트", "치아미백", "치아교정"],
-  };
   const ko = language === "ko";
   // 견적 기능을 켜기 전까지는 로그인 버튼을 숨깁니다(앱스토어: 쓸 곳 없는 로그인·애플 로그인·계정 삭제 요건).
   const loginEnabled = process.env.NEXT_PUBLIC_LOGIN_ENABLED === "true";
@@ -392,6 +194,7 @@ export default function Home() {
       <main>
         {authNotice && <p role="status" className="shell mt-4 rounded-2xl bg-white p-4 text-sm">{authNotice}</p>}
 
+        {ko ? <HomeExplore /> : (
         <section className="shell grid items-center gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pb-24 lg:pt-20">
           <div>
             <p className="eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />{content.heroEyebrow}</p>
@@ -401,16 +204,11 @@ export default function Home() {
               ))}
             </h1>
             <p className="mt-6 max-w-[520px] text-[16px] leading-8 text-[var(--color-muted)] sm:text-[17px]">{content.heroBody}</p>
-            {ko && (
-              <p className="mt-3 max-w-[520px] text-[15px] leading-7 text-[var(--color-muted)]">
-                광고성·가짜 후기는 제외합니다. 의심되는 후기는 <Link href="/ai#review" className="font-semibold text-[var(--brand)] underline underline-offset-4">탱글 AI</Link>로 광고 신호를 한 번 더 확인할 수 있어요.
-              </p>
-            )}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href={ko ? "/clinics" : "/global"} className="action-primary">{ko ? content.primaryCta : t("nav.global")}<Arrow /></Link>
-              <Link href="/prices" className="action-secondary">{ko ? content.secondaryCta : t("nav.prices")}</Link>
+              <Link href="/global" className="action-primary">{t("nav.global")}<Arrow /></Link>
+              <Link href="/prices" className="action-secondary">{t("nav.prices")}</Link>
             </div>
-            <p className="cta-note">{ko ? <><span>무료</span><span>가입 없이 바로</span><span>광고비 0원</span></> : <><span>Free</span><span>No sign-up</span><span>No paid rankings</span></>}</p>
+            <p className="cta-note"><span>Free</span><span>No sign-up</span><span>No paid rankings</span></p>
           </div>
 
           <div className="mx-auto w-full max-w-[440px] lg:max-w-[560px]">
@@ -420,34 +218,6 @@ export default function Home() {
           </div>
         </section>
 
-        {ko && (
-          <section className="shell pb-16 lg:pb-24" aria-labelledby="find-title">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <p className="eyebrow">추천 병원</p>
-                <h2 id="find-title" className="type-section mt-3">무엇을 찾으세요?</h2>
-              </div>
-              <Link href="/clinics" className="text-[14px] font-semibold text-[var(--brand)] underline-offset-4 hover:underline">전체 보기 →</Link>
-            </div>
-            <div className="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-5">
-              {clinicGroups.map((group) => {
-                const count = clinicRecommendations.filter((item) => group.categories.includes(item.category)).length;
-                return (
-                  <article key={group.id} className="group overflow-hidden rounded-[24px] border border-[var(--color-silver-mist)] bg-white">
-                    <Link href={`/clinics?category=${group.id}`} className="relative block overflow-hidden">
-                      <Image src={categoryImages[group.id].src} alt="" width={1086} height={1448} quality={85} sizes="(min-width: 1360px) 430px, (min-width: 640px) 33vw, 100vw" style={{ objectPosition: categoryImages[group.id].focus }} className="aspect-[4/3] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] sm:aspect-[4/5]" />
-                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-5 pb-4 pt-16 text-white">
-                        <span className="flex items-baseline justify-between"><span className="text-[26px] font-bold">{group.label}</span><span className="text-[13px] opacity-90">{count}개 분야 →</span></span>
-                      </span>
-                    </Link>
-                    <div className="flex flex-wrap gap-1.5 p-4">
-                      {groupChips[group.id].map((chip) => <Link key={chip} href={`/clinics?category=${group.id}&q=${encodeURIComponent(chip)}`} className="rounded-full bg-[var(--cream)] px-3 py-1.5 text-[13px] text-[var(--color-carbon)] hover:bg-[var(--sand)]">{chip}</Link>)}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
         )}
 
         {ko && (
@@ -457,10 +227,10 @@ export default function Home() {
                 <Image src="/images/story.webp" alt="" width={1086} height={1303} quality={85} sizes="(min-width: 1024px) 520px, (min-width: 600px) 560px, 100vw" className="aspect-[4/3] h-auto w-full object-cover object-[50%_22%] lg:aspect-[5/6]" />
               </div>
               <div>
-                <p className="eyebrow">탱글이 고르는 방법</p>
-                <h2 id="how-title" className="type-section mt-3">만들어진 후기가 아니라,<br />내돈내산 경험과 성공한 사람들의 선택을 모아서.</h2>
+                <p className="eyebrow">탱글의 정보 기준</p>
+                <h2 id="how-title" className="type-section mt-3">광고 없이 선별한<br />병원 정보와 상담 기준.</h2>
                 <p className="mt-6 max-w-lg text-[15px] leading-7 text-[var(--color-muted)]">
-                  어떤 곳을 골랐고 실제로 받아 보니 어땠는지 기록합니다. 새로 추천할 곳을 찾거나 안전·진료 관련 문제가 확인되면 목록을 수정합니다.
+                  광고비나 협찬 없이 정리한 분야별 병원 정보와 상담 체크포인트를 한곳에서 확인하세요. 관심 있는 항목을 저장해 두고, 방문 전 진료 조건을 꼼꼼히 비교할 수 있습니다.
                 </p>
               </div>
             </div>
@@ -473,7 +243,7 @@ export default function Home() {
               <div>
                 <p className="eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />검증 병원</p>
                 <h2 id="verified-band-title" className="type-section mt-3">자격과 이력을 서류로 확인한 원장님</h2>
-                <p className="mt-3 max-w-[620px] text-[15px] leading-7 text-[var(--color-muted)]">의사면허·정상적인 의대 졸업·범죄 경력·의료사고·행정처분·수술실 CCTV까지. 모두 통과한 곳만 올리고, 광고비로는 살 수 없어요.</p>
+                <p className="mt-3 max-w-[620px] text-[15px] leading-7 text-[var(--color-muted)]">의사면허·의대 학위·범죄 경력·의료사고·행정처분·수술실 CCTV까지 8가지 기준을 서류로 확인합니다. 광고비로는 등록할 수 없습니다.</p>
               </div>
               <span className="action-primary shrink-0">검증 기준 보기<Arrow /></span>
             </Link>
@@ -485,7 +255,7 @@ export default function Home() {
             <div>
               <p className="eyebrow"><span className="rounded-md bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-bold text-white">AI</span>TANGLE AI</p>
               <h2 id="ai-title" className="type-section mt-3">{ko ? "광고 없이 데이터로 답하는 탱글 AI" : "Tangle AI, built on ad-free data"}</h2>
-              <p className="mt-3 max-w-[620px] text-[15px] leading-7 text-[var(--color-muted)]">{ko ? "탱글 추천 메모와 시술 가격을 바탕으로 답해요. 상담 질문을 준비하거나 후기 속 광고 신호를 확인할 수 있어요." : "Ask about Tangle's clinic notes and prices, prepare consultation questions, or check reviews for advertising signals."}</p>
+              <p className="mt-3 max-w-[620px] text-[15px] leading-7 text-[var(--color-muted)]">{ko ? "탱글의 병원 정보와 공개 시술 가격 데이터를 바탕으로 상담 질문지 작성, 후기 점검, 병원 번역을 도와드립니다." : "Ask about Tangle's clinic directory and published prices, prepare consultation questions, or check reviews for advertising signals."}</p>
             </div>
             <Link href="/ai" className="text-[14px] font-semibold text-[var(--brand)] underline-offset-4 hover:underline">{ko ? "AI 도구 전체 →" : "All AI tools →"}</Link>
           </div>
@@ -497,7 +267,7 @@ export default function Home() {
             </button>
             {[
               ["02", "/ai#questions", ko ? "AI 상담 질문지" : "AI question sheet", ko ? "내 상황에 맞는 상담 질문을 만들어요." : "Questions to bring to your consultation."],
-              ["03", "/ai#review", ko ? "AI 가짜 후기 필터" : "Fake-review filter", ko ? "광고 글·AI·보정 사진을 걸러 줘요." : "Spot sponsored text and AI or retouched photos."],
+              ["03", "/ai#review", ko ? "AI 가짜 후기 필터" : "Fake-review filter", ko ? "후기의 광고 표현과 사진의 편집 흔적을 살펴요." : "Spot sponsored text and AI or retouched photos."],
               ["04", "/ai#translate", ko ? "AI 병원 번역" : "AI clinic interpreter", ko ? "외국인 환자가 직원과 바로 대화해요." : "Show Korean sentences to clinic staff."],
             ].map(([num, href, title, body]) => (
               <Link key={href} href={href} className="rounded-[22px] border border-[var(--color-silver-mist)] bg-white p-5 hover:shadow-[0_10px_30px_rgba(23,58,49,0.08)]">

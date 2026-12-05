@@ -11,7 +11,7 @@ export default function NotFound() {
         <p className="mt-4 text-[15px] leading-7 text-[var(--color-muted)]">주소가 바뀌었거나 사라진 페이지예요. 아래에서 다시 찾아보세요.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-2">
           <Link href="/" className="action-primary">홈으로</Link>
-          <Link href="/clinics" className="action-secondary">추천 병원</Link>
+          <Link href="/clinics" className="action-secondary">병원 탐색</Link>
           <Link href="/prices" className="action-secondary">시술 가격</Link>
         </div>
       </section>

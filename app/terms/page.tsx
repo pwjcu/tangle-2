@@ -12,7 +12,7 @@ const EFFECTIVE = "2026년 11월 29일";
 const articles: { title: string; body: string[] }[] = [
   { title: "제1조 (목적)", body: ["이 약관은 탱글(이하 \"탱글\")이 제공하는 병원·시술 정보 서비스와 탱글 AI(이하 \"서비스\")의 이용 조건과 절차를 정합니다."] },
   { title: "제2조 (서비스 내용)", body: [
-    "탱글은 운영진 경험과 검증된 후기로 고른 추천 병원, 병원이 공개한 시술 가격, 서류로 확인한 검증 병원, 탱글 AI(상담 도우미·상담 질문지·가짜 후기 필터·병원 번역)를 무료로 제공합니다.",
+    "탱글은 광고 없이 선별한 병원 정보, 의료기관이 공개한 시술 가격, 서류 확인을 거친 검증 병원 정보, 탱글 AI(상담 도우미·상담 질문지·가짜 후기 필터·병원 번역)를 무료로 제공합니다.",
     "탱글은 병원으로부터 광고비나 환자 소개 수수료를 받지 않습니다.",
   ] },
   { title: "제3조 (의료 정보에 관한 안내)", body: [
@@ -50,7 +50,7 @@ export default function TermsPage() {
               {article.body.map((line) => <p key={line} className="mt-2 text-[15px] leading-7 text-[#4d5c52]">{line}</p>)}
             </section>
           ))}
-          <p className="text-[14px] text-[var(--color-muted)]">시행일: {EFFECTIVE} · 운영: 탱글 (대표 전치욱)</p>
+          <p className="text-[14px] text-[var(--color-muted)]">시행일: {EFFECTIVE} · 운영: 탱글 (대표 전치욱) · 문의: hwaranguk@gmail.com</p>
         </div>
       </article>
     </main>
