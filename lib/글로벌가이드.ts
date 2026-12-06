@@ -10,10 +10,10 @@ export const globalGuideCopy = {
   metaTitle: { ko: "외국인 환자 안내", en: "Global patient guide", zh: "外国患者就诊指南", ja: "外国人患者ガイド", th: "คู่มือผู้ป่วยต่างชาติ" },
   eyebrow: { ko: "GLOBAL PATIENTS · 한국 병원 방문 안내", en: "GLOBAL PATIENTS · VISITING A CLINIC IN KOREA", zh: "GLOBAL PATIENTS · 韩国医院就诊指南", ja: "GLOBAL PATIENTS · 韓国クリニック受診ガイド", th: "GLOBAL PATIENTS · คู่มือไปคลินิกในเกาหลี" },
   title: {
-    ko: "한국 병원 방문,\n나에게 맞는 준비만.",
-    en: "Visiting a Korean clinic?\nOnly what you need.",
-    zh: "来韩国看诊？\n只准备你需要的。",
-    ja: "韓国のクリニックへ。\nあなたに必要な準備だけ。",
+    ko: "한국 병원 방문,\n나에게 맞는 준비만",
+    en: "Visiting a Korean clinic?\nOnly what you need",
+    zh: "来韩国看诊？\n只准备你需要的",
+    ja: "韓国のクリニックへ。\nあなたに必要な準備だけ",
     th: "ไปคลินิกที่เกาหลี?\nเตรียมเฉพาะที่คุณต้องใช้",
   },
   intro: {

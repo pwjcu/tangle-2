@@ -55,9 +55,10 @@ export default function RootLayout({
             <div className="flex flex-wrap items-center justify-between gap-5 border-t border-[var(--color-silver-mist)] pt-6">
               <TangleLogo size="sm" />
               <nav aria-label="서비스 바로가기" className="flex flex-wrap gap-x-5 gap-y-3">
-                <Link href="/clinics?category=skin">피부</Link>
-                <Link href="/clinics?category=surgery">성형</Link>
+                <Link href="/clinics?category=skin">피부과</Link>
+                <Link href="/clinics?category=surgery">성형외과</Link>
                 <Link href="/clinics?category=dental">치과</Link>
+                <Link href="/university">대학병원</Link>
                 <Link href="/verified">검증 병원</Link>
                 <Link href="/specialists">지역별 명의</Link>
                 <Link href="/prices">시술 가격</Link>
@@ -65,7 +66,7 @@ export default function RootLayout({
                 <Link href="/global">Global patients</Link>
                 <Link href="/recommend">조건별 추천</Link>
                 <Link href="/booking">상담 준비</Link>
-                {quoteEnabled && <Link href="/request">견적 요청</Link>}
+                <Link href="/request">병원 역제안</Link>
                 {quoteEnabled && <Link href="/hospital">병원 센터</Link>}
                 {quoteEnabled && <Link href="/my">내 요청</Link>}
               </nav>

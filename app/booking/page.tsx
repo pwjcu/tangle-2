@@ -19,7 +19,7 @@ export default function BookingPage() {
     
     <section className="mt-8 rounded-[32px] bg-[#183e34] p-6 text-white sm:p-10">
       <p className="text-xs tracking-widest text-[#c5e2d2]">BEFORE YOUR CONSULTATION</p>
-      <h1 className="mt-5 text-4xl font-semibold leading-tight sm:text-5xl">{ko ? "상담 예약 전, 차근차근." : "Prepare your clinic consultation."}</h1>
+      <h1 className="mt-5 text-4xl font-semibold leading-tight sm:text-5xl">{ko ? "상담 예약 전, 차근차근" : "Prepare your clinic consultation"}</h1>
       <p className="mt-6 max-w-2xl text-sm leading-7 text-[#d4e4dc]">{ko ? "관심 병원 후보를 정리하고, 같은 규격의 공개 가격을 비교한 뒤, 진료실에서 물어볼 핵심 질문까지 한 번에 준비하세요." : "Shortlist clinics, compare equivalent specifications and prices, and prepare the right questions before your consultation."}</p>
     </section>
     <section className="mt-6 grid gap-4 md:grid-cols-3" aria-label={ko ? "상담 준비 순서" : "Consultation steps"}>

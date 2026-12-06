@@ -28,7 +28,7 @@ const homeContent: Record<
 > = {
   ko: {
     heroEyebrow: "광고 없는 병원 정보",
-    heroTitle: ["병원 가기 전,", "탱글에서 먼저", "확인하세요."],
+    heroTitle: ["병원 가기 전,", "탱글에서 먼저", "확인하세요"],
     heroBody:
       "광고 없이 선별한 피부·성형·치과 병원 정보와 서울 병원의 규격별 공개 시술 가격을 한눈에 비교하세요.",
     secondaryCta: "시술 가격 비교하기",
@@ -228,7 +228,7 @@ export default function Home() {
               </div>
               <div>
                 <p className="eyebrow">탱글의 정보 기준</p>
-                <h2 id="how-title" className="type-section mt-3">광고 없이 선별한<br />병원 정보와 상담 기준.</h2>
+                <h2 id="how-title" className="type-section mt-3">광고 없이 선별한<br />병원 정보와 상담 기준</h2>
                 <p className="mt-6 max-w-lg text-[15px] leading-7 text-[var(--color-muted)]">
                   광고비나 협찬 없이 정리한 분야별 병원 정보와 상담 체크포인트를 한곳에서 확인하세요. 관심 있는 항목을 저장해 두고, 방문 전 진료 조건을 꼼꼼히 비교할 수 있습니다.
                 </p>
@@ -288,7 +288,7 @@ export default function Home() {
               <Link href="/global" className="mt-8 inline-flex rounded-full bg-white px-6 py-3 text-[15px] font-semibold text-[var(--brand)] hover:opacity-90">{t("nav.global")} →</Link>
             </div>
             <div className="mx-auto w-full max-w-[560px] overflow-hidden rounded-[24px] lg:max-w-none">
-              <Image src="/images/외국인-방문안내.webp" alt="" width={1440} height={1080} quality={85} sizes="(min-width: 1024px) 520px, (min-width: 600px) 560px, 100vw" className="aspect-[4/3] h-auto w-full object-cover" />
+              <Image src="/images/국제진료센터-방문준비.webp" alt="" width={1440} height={1080} quality={85} sizes="(min-width: 1024px) 520px, (min-width: 600px) 560px, 100vw" className="aspect-[4/3] h-auto w-full object-cover" />
             </div>
           </div>
         </section>

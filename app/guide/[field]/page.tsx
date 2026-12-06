@@ -7,8 +7,8 @@ import { guides } from "@/lib/분야별상담가이드";
 import { categoryImages } from "@/lib/카테고리이미지";
 
 type Props = { params: Promise<{ field: string }> };
-function guideFor(field: string) {
-  if (field === "skin" || field === "dental" || field === "surgery") return guides[field];
+function guideField(field: string) {
+  if (field === "skin" || field === "dental" || field === "surgery") return field;
   notFound();
 }
 export function generateStaticParams() {
@@ -16,12 +16,12 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Props) {
   const { field } = await params;
-  const guide = guideFor(field);
+  const guide = guides[guideField(field)];
   return { title: guide.label + " 상담 가이드", description: guide.intro, alternates: { canonical: "/guide/" + field } };
 }
 export default async function Guide({ params }: Props) {
-  const { field } = await params;
-  const guide = guideFor(field);
+  const field = guideField((await params).field);
+  const guide = guides[field];
   return <><SiteHeader /><main className="shell max-w-3xl space-y-6 py-8 pb-24">
     <header className="overflow-hidden rounded-3xl bg-[var(--brand-soft)]">
       <Image src={categoryImages[field].src} width={960} height={400} alt="" priority className="h-48 w-full object-cover sm:h-64" style={{objectPosition:categoryImages[field].focus}}/>

@@ -24,7 +24,7 @@ export default function VerifiedPage() {
 
       <section className="shell pb-10 pt-10 sm:pt-16" aria-labelledby="verified-title">
         <p className="eyebrow mb-5"><span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />검증 병원</p>
-        <h1 id="verified-title" className="type-title">자격과 이력을<br /><span className="text-[var(--brand)]">서류로 확인한 원장님.</span></h1>
+        <h1 id="verified-title" className="type-title">자격과 이력을<br /><span className="text-[var(--brand)]">서류로 확인한 원장님</span></h1>
         <p className="mt-6 max-w-2xl text-[16px] leading-8 text-[var(--color-muted)]">
           후기나 광고가 아니라 의료진이 직접 제출한 공식 서류로 확인합니다. 8가지 기준을 모두 통과한 병원만 등록하며 1년마다 재검증합니다.
         </p>

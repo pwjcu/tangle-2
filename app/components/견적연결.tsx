@@ -48,6 +48,6 @@ export function QuoteConnectionNotice({ enabled, checked, english = false }: { e
   if (!checked) return <p role="status" className="rounded-2xl bg-white p-4 text-sm">{english ? "Checking availability…" : "이용 가능 상태를 확인하고 있어요."}</p>;
   if (enabled) return null;
   return <p role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7">
-    {english ? "Quote delivery is not available yet. You can still prepare consultation notes and browse Seoul recommendations." : "견적 전송은 아직 준비 중이에요. 상담 메모 작성과 서울 추천 정보 탐색은 계속 이용할 수 있습니다."}
+    {english ? "Clinic delivery is coming later. On the request page, you can prepare and copy notes for a consultation." : "병원으로 요청서를 보내는 기능은 준비 중이에요. 요청서 화면에서 상담 메모를 작성하고 복사할 수 있어요."}
   </p>;
 }

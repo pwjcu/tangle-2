@@ -1,6 +1,6 @@
-/** 피부·성형·치과 카드 사진과 크롭 위치. */
-export const categoryImages: Record<string, { src: string; focus: string }> = {
-  skin: { src: "/images/피부-스튜디오.webp", focus: "50% 46%" },
-  surgery: { src: "/images/에이딩-성형-스튜디오.webp", focus: "50% 42%" },
-  dental: { src: "/images/치과-스튜디오.webp", focus: "50% 49%" },
+export const categoryImages = {
+  skin: { src: "/images/피부확대진찰.webp", focus: "49% 46%" },
+  surgery: { src: "/images/성형옆선상담.webp", focus: "50% 44%" },
+  dental: { src: "/images/치과보철상담.webp", focus: "50% 52%" },
+  university: { src: "/images/대학병원로비.webp", focus: "50% 52%" },
 };

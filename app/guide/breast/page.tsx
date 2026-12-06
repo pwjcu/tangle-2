@@ -38,7 +38,7 @@ export default function BreastGuidePage() {
 
       <section className="shell pb-10 pt-10 sm:pt-16" aria-labelledby="guide-title">
         <p className="mb-5 flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#4a705d]"><span className="h-2 w-2 rounded-full bg-[#6b9277]" /> <Link href="/clinics?category=surgery" className="underline underline-offset-4">성형</Link> · 가슴</p>
-        <h1 id="guide-title" className="text-[2.2rem] font-semibold !leading-[1.18] text-[#243f33] sm:text-[3.4rem]">가슴성형 상담 전,<br /><span className="text-[#75947a]">핵심 기준부터 정리하세요.</span></h1>
+        <h1 id="guide-title" className="text-[2.2rem] font-semibold !leading-[1.18] text-[#243f33] sm:text-[3.4rem]">가슴성형 상담 전,<br /><span className="text-[#75947a]">핵심 기준부터 정리하세요</span></h1>
         <p className="mt-6 max-w-2xl text-[16px] leading-8 text-[#4f5f55] sm:text-[17px]"><strong className="text-[#243f33]">{breastGuideSummary}</strong></p>
         <div className="mt-6 flex flex-wrap items-center gap-2 text-xs font-medium text-[#53665b]">
           <span className="rounded-full border border-[#d4e1d5] bg-white px-3 py-2">보형물 5종 비교</span>

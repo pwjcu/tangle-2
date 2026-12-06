@@ -78,10 +78,10 @@ export const clinicConsultationChecks: Record<string, string> = {
 export const clinicCategoryLabels: Record<ClinicCategory, string> = {
   skin: "피부", surgery: "성형", body: "체형·경락", dental: "치과",
 };
-/** 화면에서는 피부(피부 시술 + 체형·경락)와 성형 두 갈래로 크게 나눕니다. */
-export const clinicGroups: readonly { id: ClinicCategory; label: string; detail: string; categories: readonly ClinicCategory[] }[] = [
-  { id: "skin", label: "피부", detail: "주사·리프팅·레이저·관리", categories: ["skin", "body"] },
-  { id: "surgery", label: "성형", detail: "눈·코·윤곽·가슴·거상·모발이식", categories: ["surgery"] },
+/** 진료과별 탐색에 쓰는 분류. 피부과 목록에는 체형·경락 기록도 포함합니다. */
+export const clinicGroups: readonly { id: Exclude<ClinicCategory, "body">; label: string; detail: string; categories: readonly ClinicCategory[] }[] = [
+  { id: "skin", label: "피부과", detail: "주사·리프팅·레이저·관리", categories: ["skin", "body"] },
+  { id: "surgery", label: "성형외과", detail: "눈·코·윤곽·가슴·거상·모발이식", categories: ["surgery"] },
   { id: "dental", label: "치과", detail: "임플란트·교정·미백·일반 진료", categories: ["dental"] },
 ];
 

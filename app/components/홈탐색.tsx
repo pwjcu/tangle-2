@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { clinicGroups, clinicRecommendations } from "@/lib/서울경험추천";
-import { categoryImages } from "@/lib/카테고리이미지";
+import HospitalCategories from "./병원분야카드";
 import Arrow from "./화살표";
 
 export default function HomeExplore() {
@@ -13,8 +12,8 @@ export default function HomeExplore() {
         </div>
         <div className="explore-copy">
           <p>서울 시술 가격 가이드</p>
-          <h1 id="explore-title">병원 가기 전,<br />가격부터 살펴봐요.</h1>
-          <span>병원이 공개한 가격을 같은 규격끼리.</span>
+          <h1 id="explore-title">병원 가기 전,<br />가격부터 살펴봐요</h1>
+          <span>같은 용량과 횟수로 비교해요</span>
         </div>
       </section>
       <div className="explore-tools">
@@ -29,14 +28,7 @@ export default function HomeExplore() {
       </div>
       <section className="explore-directory" aria-labelledby="find-title">
         <div className="explore-heading"><h2 id="find-title">분야별 병원 찾기</h2><Link href="/clinics">전체 보기 <Arrow /></Link></div>
-        <div className="explore-groups">
-          {clinicGroups.map(group => (
-            <Link key={group.id} href={`/clinics?category=${group.id}`}>
-              <div className="explore-thumb"><Image src={categoryImages[group.id].src} alt="" fill sizes="(min-width: 1200px) 390px, 30vw" style={{objectPosition: categoryImages[group.id].focus}} /></div>
-              <strong>{group.label}</strong><small>{clinicRecommendations.filter(item => group.categories.includes(item.category)).length}개 분야</small>
-            </Link>
-          ))}
-        </div>
+        <HospitalCategories />
       </section>
       <nav aria-label="분야별 상담 가이드 및 명의" className="mt-5 flex flex-wrap gap-2">
         {[["skin", "피부시술"], ["dental", "치과"], ["surgery", "성형"]].map(([field, label]) => (
@@ -44,7 +36,10 @@ export default function HomeExplore() {
         ))}
         <Link className="rounded-full border border-[var(--color-line)] bg-white px-4 py-3 text-sm font-semibold hover:border-[var(--brand)]" href="/specialists">지역별 명의 →</Link>
       </nav>
-      <Link href="/ai#questions" className="explore-note"><span><strong>상담 질문지 만들기</strong><small>진료실에서 물어볼 내용을 미리 챙겨요.</small></span><Arrow /></Link>
+      <div className="home-actions">
+        <Link href="/request" className="explore-note offers-note"><span><strong>병원 역제안</strong><small>내가 원하는 지역과 예산으로 요청서 쓰기</small></span><Arrow /></Link>
+        <Link href="/ai#questions" className="explore-note"><span><strong>상담 질문지 만들기</strong><small>진료실에서 물어볼 내용을 미리 챙겨요.</small></span><Arrow /></Link>
+      </div>
     </div>
   );
 }

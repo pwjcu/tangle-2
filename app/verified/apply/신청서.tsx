@@ -60,12 +60,12 @@ export default function VerifiedApplyForm({ kakaoUrl }: { kakaoUrl: string | nul
           <p className="eyebrow mb-5"><span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />검증 신청</p>
           {result.kind === "saved" ? (
             <>
-              <h1 className="type-section">신청을 받았어요.</h1>
+              <h1 className="type-section">신청을 받았어요</h1>
               <p className="mt-4 text-[16px] leading-8 text-[var(--color-muted)]">영업일 기준 5일 안에 적어 주신 연락처로 서류 제출 방법을 안내드릴게요.</p>
             </>
           ) : (
             <>
-              <h1 className="type-section">마지막 한 단계만 남았어요.</h1>
+              <h1 className="type-section">마지막 한 단계만 남았어요</h1>
               <p className="mt-4 text-[16px] leading-8 text-[var(--color-muted)]">아래 신청 내용을 복사해 탱글 카카오톡 채널로 보내 주세요. 받는 즉시 서류 제출 방법을 안내드릴게요.</p>
               <pre className="mt-6 whitespace-pre-wrap rounded-[20px] bg-white p-5 text-[14px] leading-7 text-[var(--color-carbon)]">{result.text}</pre>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -87,7 +87,7 @@ export default function VerifiedApplyForm({ kakaoUrl }: { kakaoUrl: string | nul
       <SiteHeader />
       <section className="shell max-w-3xl pb-8 pt-10 sm:pt-14">
         <p className="eyebrow mb-5"><span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />원장님 검증 신청</p>
-        <h1 className="type-section">당당하게 검증받으세요.</h1>
+        <h1 className="type-section">당당하게 검증받으세요</h1>
         <p className="mt-4 text-[16px] leading-8 text-[var(--color-muted)]">검증은 무료이고, 광고비로 살 수 없어요. 신청 후 서류를 받아 하나씩 확인하고, 모든 기준을 통과하면 검증 병원에 올려 드려요.</p>
       </section>
 

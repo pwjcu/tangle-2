@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import { categoryImages } from "../../lib/카테고리이미지";
+import HospitalCategories from "../components/병원분야카드";
 import Link from "next/link";
 import SiteHeader from "../components/사이트헤더";
 import LinkChip from "../components/링크칩";
@@ -11,7 +10,6 @@ import {
   clinicCategoryLabels,
   clinicConsultationChecks,
   clinicConsultationLabel,
-  clinicGroups,
   clinicRecommendationMeta,
   clinicRecommendations,
   clinicStatusLabels,
@@ -161,29 +159,14 @@ export default function ClinicRecommendationsList() {
 
       <section className="shell clinic-intro" aria-labelledby="clinic-title">
         <h1 id="clinic-title">병원 탐색</h1>
-        <p>피부·성형·치과 분야별 참고 병원과 상담 포인트를 확인하세요.</p>
+        <p>진료받고 싶은 분야를 고르세요. 대학병원은 지역과 진료 분야로 찾을 수 있어요.</p>
         <details>
           <summary>선정 기준 안내</summary>
           <p>{clinicRecommendationMeta.trust_note} 목록 등록을 위한 광고비는 받지 않습니다. 의료진 소속과 진료 가능 여부는 방문 전에 병원에 확인해 주세요.</p>
         </details>
       </section>
       <section className="shell" aria-labelledby="search-heading">
-        <div className="mb-4 grid grid-cols-3 gap-2 sm:gap-4" role="group" aria-label="피부·성형·치과 선택">
-          {clinicGroups.map((group) => {
-            const active = category === group.id;
-            const count = clinicRecommendations.filter((item) => group.categories.includes(item.category)).length;
-            return <button key={group.id} type="button" aria-pressed={active} onClick={() => updateFilters({ category: active ? "all" : group.id })} className={`group overflow-hidden rounded-[20px] border text-left sm:rounded-[24px] ${active ? "border-[var(--brand)] ring-2 ring-[var(--brand)]" : "border-[var(--color-silver-mist)] hover:border-[var(--brand)]"} bg-white`}>
-              <span className="relative block overflow-hidden">
-                <Image src={categoryImages[group.id].src} alt="" width={1086} height={1448} quality={85} sizes="(min-width: 1360px) 430px, 33vw" style={{ objectPosition: categoryImages[group.id].focus }} className="aspect-square h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] sm:aspect-[16/10]" />
-                {active && <span className="absolute right-2 top-2 rounded-full bg-[var(--brand)] px-2 py-0.5 text-[10px] font-semibold text-white">선택됨</span>}
-              </span>
-              <span className="block p-3 sm:p-5">
-                <span className="flex items-baseline justify-between gap-2"><span className="text-lg font-bold text-[var(--color-carbon)] sm:text-2xl">{group.label}</span><span className="text-xs text-[var(--color-muted)] sm:text-sm">{count}개</span></span>
-                <span className="mt-1 hidden text-sm leading-5 text-[var(--color-muted)] sm:block">{group.detail}</span>
-              </span>
-            </button>;
-          })}
-        </div>
+        <div className="mb-5"><HospitalCategories selected={category} onSelect={id => updateFilters({ category: category === id ? "all" : id })} /></div>
         <div className="rounded-[24px] border border-[var(--color-silver-mist)] bg-white p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="search-heading" className="text-lg font-semibold !leading-snug text-[#304a3a]">시술명, 병원명 또는 원장님 이름 검색</h2>
@@ -214,7 +197,7 @@ export default function ClinicRecommendationsList() {
 
         {filtered.length === 0 ? (
           <div className="rounded-[28px] border border-dashed border-[#cfdcc9] bg-white/60 px-6 py-16 text-center">
-            <h3 className="text-xl font-semibold !leading-snug text-[#42573f]">조건에 맞는 항목이 없습니다.</h3>
+            <h3 className="text-xl font-semibold !leading-snug text-[#42573f]">조건에 맞는 항목이 없습니다</h3>
             <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#71806b]">{savedOnly ? "관심 있는 항목의 저장 버튼을 눌러 나만의 목록을 만들어 보세요." : "시술명이나 이름을 짧게 입력하거나 필터를 초기화해 보세요. 등록되지 않은 정보는 임의로 추천하지 않습니다."}</p>
             <button type="button" onClick={() => router.replace(pathname, { scroll: false })} className="mt-6 rounded-full bg-[var(--brand)] px-6 py-3 text-sm font-semibold text-white">전체 {clinicRecommendations.length}개 항목 보기</button>
           </div>

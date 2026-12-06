@@ -216,12 +216,12 @@ export default function RequestPage() {
   return <main className="shell py-8">
     <nav className="mb-8 flex items-center justify-between gap-4" aria-label={english ? "Request navigation" : "요청 메뉴"}>
       <Link href="/" className="ghost-link">탱글</Link>
-      <Link href="/my" className="action-secondary">{english ? "My requests" : "내 견적함"}</Link>
+      <Link href="/my" className="action-secondary">{english ? "My offers" : "받은 제안함"}</Link>
     </nav>
     <section className="rounded-[32px] bg-white p-6 sm:p-9">
-      <p className="eyebrow">{english ? "CONSULTATION NOTES" : "상담 준비"}</p>
-      <h1 className="type-section mt-4">{english ? "Organize your consultation" : "원하는 변화를 정리해 보세요"}</h1>
-      <p className="mt-4 type-copy">{english ? "Compare your budget, goals, recovery time, and questions before contacting a clinic." : "예산과 고민, 회복에 쓸 수 있는 시간을 정리해 두면 병원 상담과 제안 비교가 쉬워져요."}</p>
+      <p className="eyebrow">{english ? "CLINIC OFFERS" : "상담 준비"}</p>
+      <h1 className="type-section mt-4">{english ? "Request clinic offers" : "병원 역제안 요청서"}</h1>
+      <p className="mt-4 type-copy">{english ? "Compare your budget, goals, recovery time, and questions before contacting a clinic." : "원하는 시술과 예산을 먼저 적어 두세요. 병원이 보낸 시술 계획과 비용은 받은 제안함에서 비교할 수 있어요."}</p>
       <div className="mt-6"><QuoteConnectionNotice {...connection} english={english} /></div>
     </section>
     <div className="mt-5 grid gap-5 lg:grid-cols-[1.2fr_.8fr]">

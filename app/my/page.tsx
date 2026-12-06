@@ -76,7 +76,7 @@ const myCopy: Record<SupportedLanguage, MyPageCopy> = {
     continueCta: "이 제안으로 상담 이어가기",
     alerts: {
       loadFail: "제안 데이터를 불러오지 못했습니다.",
-      noHistory: "등록된 요청 이력이 없습니다.",
+      noHistory: "등록된 요청 이력이 없습니다",
       selected: (hospitalName) => `'${hospitalName}' 제안을 선택했습니다. 실제 예약 연결 단계는 다음 리팩토링에서 이어집니다.`,
     },
   },
@@ -98,7 +98,7 @@ const myCopy: Record<SupportedLanguage, MyPageCopy> = {
     continueCta: "Continue consultation with this offer",
     alerts: {
       loadFail: "Could not load offer data.",
-      noHistory: "No request history was found.",
+      noHistory: "No request history was found",
       selected: (hospitalName) => `Selected the offer from '${hospitalName}'. The real booking connection step will follow in the next refactor.`,
     },
   },
@@ -120,7 +120,7 @@ const myCopy: Record<SupportedLanguage, MyPageCopy> = {
     continueCta: "用此提案继续咨询",
     alerts: {
       loadFail: "无法加载提案数据。",
-      noHistory: "没有找到已登记的请求记录。",
+      noHistory: "没有找到已登记的请求记录",
       selected: (hospitalName) => `已选择 '${hospitalName}' 的提案。实际预约连接步骤将在下一次重构中继续。`,
     },
   },
@@ -142,7 +142,7 @@ const myCopy: Record<SupportedLanguage, MyPageCopy> = {
     continueCta: "この提案で相談を続ける",
     alerts: {
       loadFail: "提案データを読み込めませんでした。",
-      noHistory: "登録された依頼履歴がありません。",
+      noHistory: "登録された依頼履歴がありません",
       selected: (hospitalName) => `'${hospitalName}' の提案を選択しました。実際の予約連携は次のリファクタリングで続きます。`,
     },
   },

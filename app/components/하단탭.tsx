@@ -6,6 +6,7 @@ import { useLanguage } from "./LanguageProvider";
 import { isActive, tabLinks, type TabIcon } from "./메뉴";
 
 const paths: Record<TabIcon, React.ReactNode> = {
+  offers: <><path d="M4 6h14l-3-3M20 18H6l3 3M18 6l-3 3M6 18l3-3" /></>,
   specialist: <><circle cx="12" cy="7" r="3.2" /><path d="M4 21v-2a8 8 0 0 1 16 0v2M9 12l3 4 3-4" /></>,
   home: <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-9.5Z" />,
   clinic: <><path d="M5 21V8l7-4 7 4v13" /><path d="M12 10v6M9 13h6" /></>,
@@ -23,7 +24,7 @@ export default function BottomTabs() {
   return (
     <nav aria-label={language === "ko" ? "하단 메뉴" : "Bottom menu"}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e2ddd4] bg-[var(--cream)] pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(23,58,49,0.05)] md:hidden print:hidden">
-      <ul className="mx-auto grid h-16 max-w-lg grid-cols-5">
+      <ul className={`mx-auto grid h-16 max-w-lg ${tabs.length === 6 ? "grid-cols-6" : "grid-cols-5"}`}>
         {tabs.map((tab) => {
           const active = isActive(pathname, tab.match);
           return (
