@@ -59,7 +59,7 @@ export default function DataStorySection() {
         {/* 1. 신뢰의 간극: 시중 후기 수 vs 믿을 수 있는 1% */}
         <div>
           <p className="eyebrow">DATA REALITY</p>
-          <h2 id="story-trust-title" className="mt-4 max-w-3xl text-[1.9rem] font-bold leading-[1.18] tracking-[-0.04em] text-[var(--color-carbon)] sm:text-[2.8rem] lg:text-[3.25rem]">
+          <h2 id="story-trust-title" className="scroll-mt-24 mt-4 max-w-3xl text-[1.9rem] font-bold leading-[1.18] tracking-[-0.04em] text-[var(--color-carbon)] sm:text-[2.8rem] lg:text-[3.25rem]">
             수많은 병원 후기 속에서<br />
             <span className="text-[var(--brand)]">정말 믿을 수 있는 정보</span>는 얼마나 될까요.
           </h2>
@@ -114,7 +114,7 @@ export default function DataStorySection() {
             <div
               role="tablist"
               aria-label="진료 분야별 비용 비교 예시"
-              className="glass-pill inline-flex w-fit items-center gap-1 p-1.5"
+              className="glass-pill inline-flex w-fit items-center gap-1 rounded-full p-1.5"
             >
               {scenarios.map((item) => {
                 const active = item.id === selected;

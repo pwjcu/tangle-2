@@ -41,7 +41,7 @@ export default function LiquidGlassPrism({ className = "" }: { className?: strin
         const width = Math.max(container.clientWidth, 240);
         const height = Math.max(container.clientHeight, 240);
         const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
-        camera.position.set(0, 0, 5.4);
+        camera.position.set(0, 0, 7.1);
 
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(width, height, false);
@@ -71,20 +71,20 @@ export default function LiquidGlassPrism({ className = "" }: { className?: strin
         const group = new THREE.Group();
         scene.add(group);
 
-        // 외곽 리퀴드 글라스 링 (투명 굴절)
-        const outerGeo = new THREE.TorusKnotGeometry(1.12, 0.36, 160, 32, 2, 3);
+        // 외곽 리퀴드 글라스 링 (투명 굴절 — 캔버스 내 넉넉한 여백으로 클리핑 방지)
+        const outerGeo = new THREE.TorusKnotGeometry(1.02, 0.29, 160, 32, 2, 3);
         const outerMat = new THREE.MeshPhysicalMaterial({
-          color: 0xeaf4ef,
-          roughness: 0.09,
-          metalness: 0.04,
-          transmission: 0.88,
-          thickness: 1.35,
-          ior: 1.44,
+          color: 0xdcebe4,
+          roughness: 0.08,
+          metalness: 0.06,
+          transmission: 0.86,
+          thickness: 1.45,
+          ior: 1.45,
           clearcoat: 1,
-          clearcoatRoughness: 0.06,
-          iridescence: 0.32,
-          iridescenceIOR: 1.3,
-          reflectivity: 0.9,
+          clearcoatRoughness: 0.05,
+          iridescence: 0.36,
+          iridescenceIOR: 1.32,
+          reflectivity: 0.92,
         });
         const outerMesh = new THREE.Mesh(outerGeo, outerMat);
         group.add(outerMesh);
