@@ -1,5 +1,5 @@
 /* 탱글 서비스 워커: 인터넷이 끊겼을 때 안내 화면을 보여 줍니다. 페이지 내용은 캐시하지 않아 항상 최신 정보를 봅니다. */
-const CACHE = "tangle-offline-v1";
+const CACHE = "tangle-offline-v2";
 const OFFLINE_URL = "/offline.html";
 
 self.addEventListener("install", (event) => {

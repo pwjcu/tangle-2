@@ -29,10 +29,21 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "탱글 Tangle",
     title: "탱글 | 광고 없는 병원 정보와 시술 가격",
-    description: "광고 없는 피부·성형·치과 병원 정보와 서울 병원의 규격별 공개 시술 가격.",
+    description: "광고 없는 피부·성형·치과 병원 정보와 규격별 공개 시술 가격",
     locale: "ko_KR",
+    images: [
+      {
+        url: "/og-tangle-v2.jpg",
+        width: 1200,
+        height: 630,
+        alt: "탱글 — 병원 가기 전, 숫자와 기준부터",
+      },
+    ],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-tangle-v2.jpg"],
+  },
 };
 
 // 견적·로그인 기능은 준비가 끝나기 전까지 숨깁니다.

@@ -30,6 +30,14 @@ export const metadata: Metadata = {
     description:
       "서울 병원 공개 가격을 조건별로 비교하고 원문까지 확인하세요.",
     type: "website",
+    images: [
+      {
+        url: "/og-tangle-v2.jpg",
+        width: 1200,
+        height: 630,
+        alt: "탱글 — 병원 가기 전, 숫자와 기준부터",
+      },
+    ],
   },
 };
 

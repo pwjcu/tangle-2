@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import Arrow from "./화살표";
+import { TangleMark } from "./탱글로고";
 
 type PreviewItem = {
   id: string;
@@ -128,9 +129,9 @@ export default function LiquidPreviewCard() {
           <div className="relative">
             {/* 상단 상태바 */}
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--mint)]">
-                <span className="h-2 w-2 rounded-full bg-[#00c4b4]" />
-                서울 공개 시술가 비교
+              <span className="inline-flex items-center gap-2 text-[12.5px] font-bold text-[var(--color-carbon)]">
+                <TangleMark size={20} />
+                공개 시술가 비교
               </span>
               <span className="rounded-full bg-[var(--sand)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-muted)]">
                 광고비 0원
