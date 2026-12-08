@@ -35,7 +35,7 @@ export default function SiteHeader({ right }: { right?: React.ReactNode }) {
 
   return (
     <>
-    <header className="sticky top-0 z-40 border-b border-[var(--color-silver-mist)] bg-[var(--cream)]/95 backdrop-blur-sm">
+    <header className="glass-bar sticky top-0 z-40">
       <div className="shell flex h-16 items-center justify-between gap-3">
         <TangleLogo />
         <nav aria-label="주 메뉴" className="hidden items-center gap-1 lg:flex">
@@ -45,7 +45,7 @@ export default function SiteHeader({ right }: { right?: React.ReactNode }) {
           <LanguageSwitcher compactLight />
           {right}
           <button type="button" onClick={toggle} aria-expanded={open} aria-controls="site-menu" aria-label={open ? (key === "ko" ? "메뉴 닫기" : "Close menu") : (key === "ko" ? "전체 메뉴" : "Menu")}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-silver-mist)] bg-white text-[var(--color-carbon)] lg:hidden">
+            className="glass-pill flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-carbon)] lg:hidden">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
               {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h10" />}
             </svg>

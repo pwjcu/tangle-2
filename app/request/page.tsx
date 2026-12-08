@@ -8,6 +8,7 @@ import type { SupportedLanguage } from "../../lib/i18n";
 import { commonUi, localizeCategoryName } from "../../lib/localizedUi";
 import { treatmentCategories } from "../../lib/siteContent";
 import { useLanguage } from "../components/LanguageProvider";
+import { GlassCheckbox, GlassSelect } from "../components/UI위젯";
 
 const requestCopy: Record<
   SupportedLanguage,
@@ -230,12 +231,18 @@ export default function RequestPage() {
           {connection.userId ? <p className="text-sm">{english ? "Request account" : "요청 계정"}: {connection.email || (english ? "Email missing" : "이메일 없음")}</p> : <button type="button" onClick={() => void login()} className="action-secondary">{english ? "Log in with Kakao" : "초안을 유지하고 카카오 로그인"}</button>}
         </div>}
         <fieldset disabled={loading} className="grid gap-6 sm:grid-cols-2">
-          <label className="space-y-2"><span className="text-sm font-semibold">{english ? copy.labels.category : "시술 카테고리"}</span>
-            <select name="category" value={formData.category} onChange={handleChange} className="field" required>
-              {treatmentCategories.map((category) => <option key={category.name} value={category.name}>{localizeCategoryName(category.name, language)}</option>)}
-              <option value="기타">{copy.labels.other}</option>
-            </select>
-          </label>
+          <div className="space-y-2"><span className="block text-sm font-semibold">{english ? copy.labels.category : "시술 카테고리"}</span>
+            <GlassSelect
+              value={formData.category}
+              onChange={(value) => setFormData((previous) => ({ ...previous, category: value }))}
+              ariaLabel={english ? copy.labels.category : "시술 카테고리"}
+              className="w-full [&>button]:w-full [&>button]:rounded-[18px]"
+              options={[
+                ...treatmentCategories.map((category) => ({ value: category.name, label: localizeCategoryName(category.name, language) })),
+                { value: "기타", label: copy.labels.other },
+              ]}
+            />
+          </div>
           <label className="space-y-2"><span className="text-sm font-semibold">{english ? copy.labels.budget : "예산 상한 (만원)"}</span>
             <input type="number" name="budget" value={formData.budget} onChange={handleChange} min="0.1" max="100000" step="0.1" inputMode="decimal" required className="field" placeholder="예: 120" />
           </label>
@@ -248,9 +255,11 @@ export default function RequestPage() {
           </label>
         </fieldset>
         <p className="mt-3 text-sm leading-6 text-[var(--color-muted)]">{english ? "Include only what is needed for a first consultation. Do not enter phone numbers or identity documents here." : "첫 상담에 필요한 고민만 적어 주세요. 전화번호나 신분증 정보는 입력하지 않아도 됩니다."}</p>
-        {connection.enabled && <label className="mt-5 flex items-start gap-3 text-sm leading-6"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required className="mt-1" />
-          <span>{english ? "I agree to share these consultation notes with approved partner clinics for quote proposals." : "견적 제안을 받기 위해 이 상담 내용을 승인된 병원 계정에 공유하는 데 동의합니다."}</span>
-        </label>}
+        {connection.enabled && (
+          <GlassCheckbox checked={consent} onChange={setConsent} required className="mt-5 text-sm leading-6">
+            <span>{english ? "I agree to share these consultation notes with approved partner clinics for quote proposals." : "견적 제안을 받기 위해 이 상담 내용을 승인된 병원 계정에 공유하는 데 동의합니다."}</span>
+          </GlassCheckbox>
+        )}
         {(error || connection.error) && <p role="alert" className="mt-4 text-sm text-red-700">{error || connection.error}</p>}
         {message && <p role="status" className="mt-4 text-sm text-emerald-800">{message}</p>}
         <div className="mt-6 flex flex-wrap gap-3">

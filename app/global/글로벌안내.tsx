@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "../components/사이트헤더";
+import { GlassCheckbox } from "../components/UI위젯";
 import { useEffect, useState } from "react";
 import { useLanguage } from "../components/LanguageProvider";
 import { globalGuideCopy as copy, globalGuideSections, staffPhrases, tipsFor, type VisitPlan, type VisitStay } from "@/lib/글로벌가이드";
@@ -99,10 +100,13 @@ export default function GlobalGuide() {
                   const isChecked = checked.includes(id);
                   return (
                     <li key={id}>
-                      <label className="flex cursor-pointer gap-3 rounded-xl px-2 py-2 text-[14px] leading-6 text-[#3f5138] hover:bg-[#f6f9f3]">
-                        <input type="checkbox" checked={isChecked} onChange={() => setChecked(toggle(checked, id))} className="mt-1 h-4 w-4 shrink-0 accent-[var(--brand)]" />
+                      <GlassCheckbox
+                        checked={isChecked}
+                        onChange={() => setChecked(toggle(checked, id))}
+                        className="rounded-xl px-2 py-2 text-[14px] leading-6 text-[#3f5138] hover:bg-[#f6f9f3]"
+                      >
                         <span className={isChecked ? "text-[#9aa595] line-through" : ""}>{L(tip.text)}</span>
-                      </label>
+                      </GlassCheckbox>
                     </li>
                   );
                 })}

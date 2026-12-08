@@ -4,6 +4,7 @@ import HospitalCategories from "../components/병원분야카드";
 import Link from "next/link";
 import SiteHeader from "../components/사이트헤더";
 import LinkChip from "../components/링크칩";
+import { GlassDisclosure, GlassSelect } from "../components/UI위젯";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -160,10 +161,13 @@ export default function ClinicRecommendationsList() {
       <section className="shell clinic-intro" aria-labelledby="clinic-title">
         <h1 id="clinic-title">병원 탐색</h1>
         <p>진료받고 싶은 분야를 고르세요. 대학병원은 지역과 진료 분야로 찾을 수 있어요.</p>
-        <details>
-          <summary>선정 기준 안내</summary>
+        <GlassDisclosure
+          summary={<span className="text-[13.5px] font-semibold text-[var(--brand)]">선정 기준 안내</span>}
+          className="mt-2 max-w-2xl rounded-2xl border border-[var(--hairline)] bg-white/75 px-4 py-1"
+          contentClassName="pb-3 text-[13.5px] leading-6 text-[var(--color-muted)]"
+        >
           <p>{clinicRecommendationMeta.trust_note} 목록 등록을 위한 광고비는 받지 않습니다. 의료진 소속과 진료 가능 여부는 방문 전에 병원에 확인해 주세요.</p>
-        </details>
+        </GlassDisclosure>
       </section>
       <section className="shell" aria-labelledby="search-heading">
         <div className="mb-5"><HospitalCategories selected={category} onSelect={id => updateFilters({ category: category === id ? "all" : id })} /></div>
@@ -178,11 +182,17 @@ export default function ClinicRecommendationsList() {
             <button className="rounded-2xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0f2b24]" type="submit">검색</button>
           </form>
           <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#edf0e9] pt-4">
-            <label htmlFor="clinic-status" className="text-xs font-medium text-[#6c7968]">정보 상태</label>
-            <select id="clinic-status" value={status} onChange={(event) => updateFilters({ status: event.target.value })} className="rounded-lg border border-[#e0e6db] bg-white px-3 py-2 text-[16px] text-[#4c604d]">
-              <option value="all">모든 상태</option>
-              {Object.entries(uiStatusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-            </select>
+            <span className="text-xs font-medium text-[#6c7968]">정보 상태</span>
+            <GlassSelect
+              value={status}
+              onChange={(value) => updateFilters({ status: value })}
+              ariaLabel="정보 상태 필터"
+              compact
+              options={[
+                { value: "all", label: "모든 상태" },
+                ...Object.entries(uiStatusLabels).map(([value, label]) => ({ value, label })),
+              ]}
+            />
             <button type="button" aria-pressed={firsthandOnly} onClick={() => updateFilters({ firsthand: firsthandOnly ? null : "1" })} className={`rounded-full border px-3 py-2 text-sm ${firsthandOnly ? "border-[#c98f55] bg-[#fff1e2] text-[#7a4a1c]" : "border-[#e0e6db] text-[#647160]"}`}>상세 기록만</button>
             <button type="button" aria-pressed={savedOnly} onClick={() => updateFilters({ saved: savedOnly ? null : "1" })} className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-sm ${savedOnly ? "border-[#78987a] bg-[#eff5e8] text-[var(--brand)]" : "border-[#e0e6db] text-[#647160]"}`}><BookmarkIcon filled={savedOnly} /> 저장한 항목 <span>{savedIds.length}</span></button>
             {(query || category !== "all" || status !== "all" || savedOnly || firsthandOnly || focusedId) && <button type="button" onClick={() => router.replace(pathname, { scroll: false })} className="ml-auto rounded-lg px-3 py-2 text-xs font-semibold text-[#6c7968] underline underline-offset-4">필터 초기화</button>}

@@ -7,6 +7,7 @@ import { getPublicPriceGroups, getPublicPriceNames, getPublicPriceTreatment, pub
 import { getStandardPricesForTreatment, getStandardPriceTreatmentNames } from "@/lib/시술표준가격";
 import SiteHeader from "../../components/사이트헤더";
 import ShareButton from "../../components/공유버튼";
+import { GlassDisclosure } from "../../components/UI위젯";
 import {
   EVIDENCE_KIND_LABELS,
   SOURCE_TYPE_LABELS,
@@ -321,9 +322,12 @@ export default async function PriceTreatmentPage({ params }: PageProps) {
         </>}
 
         {hasLegacyData && (
-          <details open={current ? undefined : true} className="rounded-2xl border border-[var(--color-silver-mist)] bg-white p-4 sm:p-6">
-            <summary className="cursor-pointer font-semibold text-[var(--brand)]">이전 가격 자료</summary>
-            <div className="mt-6 grid min-w-0 gap-8">
+          <GlassDisclosure
+            defaultOpen={!current}
+            summary={<span className="font-semibold text-[var(--brand)]">이전 가격 자료</span>}
+            className="rounded-2xl border border-[var(--hairline)] bg-white p-4 sm:p-6"
+            contentClassName="mt-6 grid min-w-0 gap-8"
+          >
         {standardPrices.length > 0 ? (
           <section aria-labelledby="standard-prices-title" style={{ display: "grid", gap: "16px", minWidth: 0 }}>
             <h2 id="standard-prices-title" className="type-section" style={{ margin: 0, fontSize: "22px" }}>
@@ -376,8 +380,7 @@ export default async function PriceTreatmentPage({ params }: PageProps) {
         ) : null}
 
             {entry || rows.length > 0 ? <PriceIndexNote /> : null}
-            </div>
-          </details>
+          </GlassDisclosure>
         )}
 
         <section
@@ -401,7 +404,7 @@ export default async function PriceTreatmentPage({ params }: PageProps) {
                 : "부가세·추가 비용·적용 조건을 미리 정리해 두면 상담 시 비교가 훨씬 수월합니다."}
           </p>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-            <Link href={dental ? "/clinics?category=dental" : quoteEnabled ? requestHref : "/ai#questions"} className="action-primary" style={{ textDecoration: "none" }}>
+            <Link href={dental ? "/clinics?category=dental" : quoteEnabled ? requestHref : `/ai?treatment=${encodeURIComponent(name)}#questions`} className="action-primary" style={{ textDecoration: "none" }}>
               {dental ? "치과 목록 보기" : quoteEnabled ? "이 시술로 견적 요청하기" : "상담 질문지 만들기"}
             </Link>
             <Link href="/prices" className="ghost-link">

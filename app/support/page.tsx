@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "../components/사이트헤더";
+import { GlassDisclosure } from "../components/UI위젯";
 
 export const metadata: Metadata = {
   title: "고객지원",
@@ -32,14 +33,16 @@ export default function SupportPage() {
           </div>
         </div>
         <h2 className="mt-12 text-[18px] font-bold">자주 묻는 질문</h2>
-        <div className="mt-4 divide-y divide-[var(--color-silver-mist)] border-y border-[var(--color-silver-mist)]">
+        <div className="mt-4 divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
           {faqs.map((faq) => (
-            <details key={faq.q} className="group py-4">
-              <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold">
-                {faq.q}<span aria-hidden="true" className="text-[var(--color-muted)] transition group-open:rotate-45">+</span>
-              </summary>
-              <p className="mt-2 text-[15px] leading-7 text-[var(--color-muted)]">{faq.a}</p>
-            </details>
+            <GlassDisclosure
+              key={faq.q}
+              summary={<span className="text-[16px] font-semibold text-[var(--color-carbon)]">{faq.q}</span>}
+              className="py-2"
+              contentClassName="pb-4 pt-1 text-[15px] leading-7 text-[var(--color-muted)]"
+            >
+              <p>{faq.a}</p>
+            </GlassDisclosure>
           ))}
         </div>
         <p className="mt-8 flex flex-wrap gap-4 text-[14px]">

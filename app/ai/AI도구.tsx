@@ -162,7 +162,10 @@ export default function AITools() {
 type ToolProps = { L: (text: Text) => string; language: string };
 
 function QuestionTool({ L, language }: ToolProps) {
-  const [treatment, setTreatment] = useState("");
+  const [treatment, setTreatment] = useState(() => {
+    if (typeof window === "undefined") return "";
+    return new URLSearchParams(window.location.search).get("treatment")?.slice(0, 80) ?? "";
+  });
   const [concern, setConcern] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");

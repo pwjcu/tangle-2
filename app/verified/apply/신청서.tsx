@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import SiteHeader from "../../components/사이트헤더";
+import { GlassCheckbox } from "../../components/UI위젯";
 import { consentText, declarationItems, requiredDocuments } from "@/lib/검증신청";
 
 import Arrow from "../../components/화살표";
@@ -141,10 +142,13 @@ export default function VerifiedApplyForm({ kakaoUrl }: { kakaoUrl: string | nul
           <ul className="mt-5 space-y-3">
             {items.map((item) => (
               <li key={item.id}>
-                <label className="flex min-h-[44px] cursor-pointer gap-3 py-1 text-[15px] leading-6">
-                  <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]" checked={Boolean(checked[item.id])} onChange={(event) => setChecked({ ...checked, [item.id]: event.target.checked })} />
+                <GlassCheckbox
+                  checked={Boolean(checked[item.id])}
+                  onChange={(value) => setChecked({ ...checked, [item.id]: value })}
+                  className="py-1 text-[15px] leading-6"
+                >
                   {item.text}
-                </label>
+                </GlassCheckbox>
               </li>
             ))}
           </ul>
@@ -159,10 +163,9 @@ export default function VerifiedApplyForm({ kakaoUrl }: { kakaoUrl: string | nul
           <p className="mt-3 text-[13px] text-[var(--color-muted)]">서류는 이 화면에서 올리지 않아요. 신청 후 안전한 방법으로 따로 받아요.</p>
         </section>
 
-        <label className="flex min-h-[44px] cursor-pointer gap-3 text-[13px] leading-6 text-[var(--color-muted)]">
-          <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
+        <GlassCheckbox checked={consent} onChange={setConsent} className="text-[13px] leading-6 text-[var(--color-muted)]">
           <span><strong className="text-[var(--color-carbon)]">[필수] 개인정보 수집·이용 동의</strong> — {consentText}</span>
-        </label>
+        </GlassCheckbox>
 
         {error && <p role="alert" className="text-[14px] font-semibold text-[var(--accent)]">{error}</p>}
         <div className="flex gap-2">

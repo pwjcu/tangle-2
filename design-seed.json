@@ -1,0 +1,79 @@
+{
+  "name": "Tangle Design Seed",
+  "version": "2.0.0",
+  "updatedAt": "2026-12-08",
+  "philosophy": {
+    "principles": [
+      "Minimalism & Simplism: Every element, border, and gap must justify its existence by visual clarity or user task speed.",
+      "Liquid Glass Tactility: Translucent refraction over clean light canvases with hairline specular rims, never muddy or low-contrast.",
+      "Typographic Clarity: Strong scale contrast, tabular numerals for all numbers/prices/counters, keep-all Korean line breaks, minimum 12px readable labels.",
+      "Zero Native Browser Widgets: Never expose raw OS <select>, browser checkboxes, radios, or unstyled <details> disclosure triangles.",
+      "Zero AI Slop: No generic purple/indigo neon gradients, no emoji bullets, no decorative 01/02/03 filler cards, no boxes nested inside boxes.",
+      "Editorial Honesty: Market-scale comparisons and cost simulations are transparently labeled as illustrative models; no exaggerated medical guarantees."
+    ],
+    "references": [
+      "Hwahae Global (kinetic data storytelling & minimalist white-space editorial rhythm)",
+      "Apple Human Interface Guidelines — Liquid Glass (translucent floating chrome, specular edge, 5-tab bar, 44px touch targets)",
+      "Toss Design System (TDS — one-task-per-screen clarity, conversational-yet-crisp Korean hierarchy, immediate numeric legibility)",
+      "Karrot SEED Design (warm semantic tokens, restrained surface elevation, clear action hierarchy)"
+    ]
+  },
+  "tokens": {
+    "color": {
+      "canvas": "#f7f6f2",
+      "surface": "#ffffff",
+      "surfaceSubtle": "#f1efe9",
+      "brand": "#173a31",
+      "brandDeep": "#0e2720",
+      "brandSoft": "#e6efe9",
+      "accent": "#e8624f",
+      "accentSoft": "#fcebe7",
+      "ink": "#131715",
+      "inkSecondary": "#4d5751",
+      "inkTertiary": "#68736c",
+      "hairline": "rgba(19, 23, 21, 0.09)",
+      "glassBg": "rgba(255, 255, 255, 0.72)",
+      "glassBgStrong": "rgba(255, 255, 255, 0.84)",
+      "glassBorder": "rgba(255, 255, 255, 0.72)",
+      "glassDarkBg": "rgba(17, 42, 35, 0.76)",
+      "glassDarkBorder": "rgba(255, 255, 255, 0.16)"
+    },
+    "typography": {
+      "fontFamily": "\"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", sans-serif",
+      "display": { "size": "clamp(2.25rem, 5vw, 4rem)", "lineHeight": 1.1, "letterSpacing": "-0.045em", "weight": 750 },
+      "section": { "size": "clamp(1.625rem, 3.2vw, 2.75rem)", "lineHeight": 1.18, "letterSpacing": "-0.04em", "weight": 700 },
+      "metric": { "size": "clamp(2.25rem, 5.4vw, 4.25rem)", "lineHeight": 1.04, "letterSpacing": "-0.045em", "weight": 800, "fontVariantNumeric": "tabular-nums" },
+      "title": { "size": "1.25rem", "lineHeight": 1.32, "letterSpacing": "-0.025em", "weight": 700 },
+      "body": { "size": "1rem", "lineHeight": 1.65, "letterSpacing": "-0.015em", "weight": 450 },
+      "caption": { "size": "0.8125rem", "lineHeight": 1.5, "letterSpacing": "-0.01em", "weight": 500 }
+    },
+    "radius": {
+      "pill": "9999px",
+      "card": "24px",
+      "panel": "30px",
+      "control": "14px"
+    },
+    "motion": {
+      "easeOutExpo": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "counterDurationMs": 1550,
+      "transitionFast": "180ms",
+      "transitionMedium": "320ms",
+      "reducedMotionPolicy": "Instant final values; disable 3D animation loop and parallax"
+    },
+    "layout": {
+      "maxWidth": "1240px",
+      "touchTargetMinPx": 44,
+      "mobileBottomTabs": 5,
+      "sectionGap": "clamp(64px, 9vw, 124px)"
+    }
+  },
+  "bannedPatterns": [
+    "Raw native <select>, unstyled <input type='checkbox'>, unstyled <details> disclosure arrows",
+    "Decorative numbered filler cards (01/02/03) with no progressive workflow meaning",
+    "Nested bordered boxes (card inside card inside bordered container)",
+    "Generic purple/blue/cyan AI-slop gradients or glowing neon shadows",
+    "Personal blog anecdotes ('상담 10곳', '내돈내산', '지인 추천') in official UI",
+    "Links pointing to disabled/coming-soon pages (/request when QUOTE_WORKFLOW_ENABLED=false)",
+    "External links without target='_blank' rel='noopener noreferrer' (traps Capacitor WebView)"
+  ]
+}

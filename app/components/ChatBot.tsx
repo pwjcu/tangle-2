@@ -67,7 +67,7 @@ export default function ChatBot() {
     }
   };
 
-  return <div className="fixed bottom-[calc(76px+env(safe-area-inset-bottom))] right-4 z-50 md:bottom-6 md:right-6 print:hidden">
+  return <div className="fixed bottom-[calc(86px+env(safe-area-inset-bottom))] right-4 z-50 md:bottom-6 md:right-6 print:hidden">
     {isOpen && <section id="tangle-chat" aria-label={title} className="mb-3 flex h-[min(36rem,calc(100dvh-7rem))] w-[min(25rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-[var(--color-silver-mist)] bg-white shadow-2xl">
       <div className="flex shrink-0 items-center justify-between bg-[#183e34] px-5 py-4 text-white">
         <div><p className="text-[10px] tracking-widest text-white/60">TANGLE AI</p><h2 className="mt-1 text-base font-semibold">{title}</h2></div>

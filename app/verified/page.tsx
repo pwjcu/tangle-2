@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "../components/사이트헤더";
 import LinkChip from "../components/링크칩";
+import { GlassDisclosure } from "../components/UI위젯";
 import { needsReverification, verificationCriteria, verificationSteps, verifiedClinics } from "@/lib/검증병원";
 import { partnerLinkLabels } from "@/lib/협업병원";
 
@@ -50,10 +51,13 @@ export default function VerifiedPage() {
               <p className="flex items-center gap-2 text-[12px] font-bold text-[var(--accent)]"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand)]"><CheckIcon /></span>{String(index + 1).padStart(2, "0")}</p>
               <h3 className="mt-3 text-[17px] font-bold text-[var(--color-carbon)]">{criterion.title}</h3>
               <p className="mt-2 text-[15px] leading-6 text-[#4d5c52]">{criterion.detail}</p>
-              <details className="group mt-3 border-t border-[var(--color-silver-mist)] pt-2">
-                <summary className="flex min-h-[40px] cursor-pointer list-none items-center justify-between text-[13px] font-semibold text-[var(--brand)]">확인 방법<span aria-hidden="true" className="transition group-open:rotate-180">⌄</span></summary>
-                <p className="pb-1 text-[13px] leading-6 text-[#4d5c52]">{criterion.proof}</p>
-              </details>
+              <GlassDisclosure
+                summary={<span className="text-[13px] font-semibold text-[var(--brand)]">확인 방법</span>}
+                className="mt-3 border-t border-[var(--hairline)] pt-2"
+                contentClassName="pb-1 text-[13px] leading-6 text-[#4d5c52]"
+              >
+                <p>{criterion.proof}</p>
+              </GlassDisclosure>
             </li>
           ))}
         </ul>

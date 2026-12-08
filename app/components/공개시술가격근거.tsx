@@ -6,6 +6,7 @@ import {
   taxLabels,
   type PublicPriceGroup,
 } from "@/lib/공개시술가격";
+import { GlassDisclosure } from "./UI위젯";
 
 const dateLabel = (date: string) => date.replaceAll("-", ".");
 
@@ -45,9 +46,12 @@ export default function PublicPriceEvidence({ groups }: { groups: PublicPriceGro
                 <span className="text-xs text-[var(--color-muted)]">{group.taxKnown ? "세금 반영" : "VAT 표기 없음"} · {group.samples.length}곳</span>
               </div>
               {group.medianWon !== null && <p className="mt-1 text-sm text-[var(--color-muted)]">중위 {formatWon(group.medianWon)} · 범위 {formatPublicPriceRange(group)}</p>}
-              <details className="mt-2 text-sm">
-                <summary className="cursor-pointer font-semibold text-[var(--brand)]">병원별 가격과 원문</summary>
-                <ul className="mt-3 divide-y divide-[var(--color-silver-mist)] rounded-xl bg-[var(--cream)] px-4">
+              <GlassDisclosure
+                summary={<span className="text-sm font-semibold text-[var(--brand)]">병원별 가격과 원문</span>}
+                className="mt-2"
+                contentClassName="mt-2"
+              >
+                <ul className="divide-y divide-[var(--color-silver-mist)] rounded-xl bg-[var(--cream)] px-4">
                   {group.samples.map((sample) => (
                     <li key={sample.clinic} className="py-3">
                       <div className="flex flex-wrap justify-between gap-1">
@@ -62,7 +66,7 @@ export default function PublicPriceEvidence({ groups }: { groups: PublicPriceGro
                     </li>
                   ))}
                 </ul>
-              </details>
+              </GlassDisclosure>
             </div>
             );
           })}

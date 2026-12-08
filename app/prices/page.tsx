@@ -8,6 +8,7 @@ import { PublicPriceMethod } from "../components/공개시술가격근거";
 import { getPublicPriceSummaries, publicPriceDate, publicPriceSnapshot } from "@/lib/공개시술가격";
 import { standardTreatmentPrices } from "@/lib/시술표준가격";
 import SiteHeader from "../components/사이트헤더";
+import { GlassDisclosure } from "../components/UI위젯";
 import {
   categoryLabel,
   formatDateKo,
@@ -98,9 +99,12 @@ export default async function PricesPage() {
         </section>
         <Suspense fallback={null}><PublicPriceList items={getPublicPriceSummaries()} /></Suspense>
         <PublicPriceMethod />
-        <details id="price-archive" className="scroll-mt-24 rounded-2xl border border-[var(--color-silver-mist)] bg-white p-4 sm:p-6">
-          <summary className="cursor-pointer font-semibold text-[var(--brand)]">이전 가격 자료 보기</summary>
-          <div className="mt-6 grid min-w-0 gap-8">
+        <GlassDisclosure
+          id="price-archive"
+          summary={<span className="font-semibold text-[var(--brand)]">이전 가격 자료 보기</span>}
+          className="scroll-mt-24 rounded-2xl border border-[var(--hairline)] bg-white p-4 sm:p-6"
+          contentClassName="mt-6 grid min-w-0 gap-8"
+        >
         <section aria-labelledby="standard-prices-title" style={{ display: "grid", gap: "20px" }}>
           <div>
             <h2 id="standard-prices-title" className="type-section" style={{ margin: "0 0 12px" }}>
@@ -212,8 +216,7 @@ export default async function PricesPage() {
         )}
 
           <PriceIndexNote />
-          </div>
-        </details>
+        </GlassDisclosure>
 
         <section
           style={{

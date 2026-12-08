@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { inspectPhoto, type PhotoCheck } from "@/lib/사진검사";
+import { GlassCheckbox } from "../components/UI위젯";
 
 type Text = Record<string, string>;
 type AIResult = { ai_generated: number; retouched: number; verdict: string; signals: string[] };
@@ -97,9 +98,9 @@ export default function PhotoTool({ L, language }: { L: (text: Text) => string; 
               {check.signals.map((signal) => <li key={signal.text} className="flex gap-2.5 text-[14px] leading-6"><span aria-hidden="true" className={`mt-2 h-2 w-2 shrink-0 rounded-full ${levelColor[signal.level]}`} />{signal.text}</li>)}
             </ul>
             <div className="mt-6 border-t border-[var(--color-silver-mist)] pt-5">
-              <label className="flex cursor-pointer gap-2.5 text-[13px] leading-6 text-[var(--color-muted)]">
-                <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[var(--brand)]" checked={consent} onChange={(event) => setConsent(event.target.checked)} />{L(t.consent)}
-              </label>
+              <GlassCheckbox checked={consent} onChange={setConsent} className="text-[13px] leading-6 text-[var(--color-muted)]">
+                {L(t.consent)}
+              </GlassCheckbox>
               <button type="button" disabled={!consent || loading} onClick={() => void askAI()} className="action-secondary mt-3 disabled:opacity-40">{loading ? "…" : `✦ ${L(t.deeper)}`}</button>
               {aiError && <p role="alert" className="mt-3 text-[13px] text-[var(--accent)]">{aiError}</p>}
               {ai && (
