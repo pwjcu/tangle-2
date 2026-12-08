@@ -48,7 +48,10 @@ export default function VerifiedPage() {
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {verificationCriteria.map((criterion, index) => (
             <li key={criterion.id} className="rounded-[22px] border border-[var(--color-silver-mist)] bg-white p-5">
-              <p className="flex items-center gap-2 text-[12px] font-bold text-[var(--accent)]"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand)]"><CheckIcon /></span>{String(index + 1).padStart(2, "0")}</p>
+              <div className="flex items-center justify-between gap-2">
+                <p className="flex items-center gap-2 text-[12px] font-bold text-[var(--mint-text)]"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--brand)]"><CheckIcon /></span>{String(index + 1).padStart(2, "0")}</p>
+                <span className="rounded-full bg-[var(--cream)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--color-muted)]">{criterion.basis}</span>
+              </div>
               <h3 className="mt-3 text-[17px] font-bold text-[var(--color-carbon)]">{criterion.title}</h3>
               <p className="mt-2 text-[15px] leading-6 text-[var(--color-muted)]">{criterion.detail}</p>
               <GlassDisclosure

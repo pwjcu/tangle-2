@@ -6,6 +6,7 @@ import StandardPriceTable, { StandardPriceNotice } from "../../components/시술
 import { getPublicPriceGroups, getPublicPriceNames, getPublicPriceTreatment, publicPriceDate } from "@/lib/공개시술가격";
 import { getStandardPricesForTreatment, getStandardPriceTreatmentNames } from "@/lib/시술표준가격";
 import SiteHeader from "../../components/사이트헤더";
+import RequestDraftLink from "../../components/요청초안버튼";
 import ShareButton from "../../components/공유버튼";
 import { GlassDisclosure } from "../../components/UI위젯";
 import {
@@ -241,11 +242,11 @@ export default async function PriceTreatmentPage({ params }: PageProps) {
     (row) => row.evidence_kind === "package" || row.evidence_kind === "addon" || row.evidence_kind === "unlimited",
   );
   const quoteEnabled = process.env.QUOTE_WORKFLOW_ENABLED === "true";
-  const requestHref = `/request?category=${encodeURIComponent(
-    requestCategoryFor(current?.category ?? entry?.category ?? standardPrices[0]?.category ?? rows[0]?.category ?? null),
-  )}&budget=${current ? "" : entry?.median_price ?? ""}&symptom=${encodeURIComponent(
-    `${name} 시술에 관심이 있습니다. 가격 지수를 보고 문의합니다.`,
-  )}`;
+  const requestDraft = {
+    category: requestCategoryFor(current?.category ?? entry?.category ?? standardPrices[0]?.category ?? rows[0]?.category ?? null),
+    budget: current ? "" : String(entry?.median_price ?? ""),
+    symptom: `${name} 시술에 관심이 있습니다. 가격 지수를 보고 문의합니다.`,
+  };
 
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://tangle.kr").replace(/\/$/, "");
   const breadcrumbJsonLd = {
@@ -421,9 +422,15 @@ export default async function PriceTreatmentPage({ params }: PageProps) {
                 : "부가세·추가 비용·적용 조건을 미리 정리해 두면 상담 시 비교가 훨씬 수월합니다."}
           </p>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-            <Link href={dental ? "/clinics?category=dental" : quoteEnabled ? requestHref : `/ai?treatment=${encodeURIComponent(name)}#questions`} className="action-primary" style={{ textDecoration: "none" }}>
-              {dental ? "치과 목록 보기" : quoteEnabled ? "이 시술로 견적 요청하기" : "상담 질문지 만들기"}
-            </Link>
+            {!dental && quoteEnabled ? (
+              <RequestDraftLink draft={requestDraft} className="action-primary">
+                이 시술로 견적 요청하기
+              </RequestDraftLink>
+            ) : (
+              <Link href={dental ? "/clinics?category=dental" : `/ai?treatment=${encodeURIComponent(name)}#questions`} className="action-primary" style={{ textDecoration: "none" }}>
+                {dental ? "치과 목록 보기" : "상담 질문지 만들기"}
+              </Link>
+            )}
             <Link href="/prices" className="ghost-link">
               다른 시술 가격 보기
             </Link>

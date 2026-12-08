@@ -7,6 +7,7 @@ import { commonUi, formatPrice, localizeCategoryName } from "../../lib/localized
 import { useLanguage } from "../components/LanguageProvider";
 
 import SiteHeader from "../components/사이트헤더";
+import RequestDraftLink from "../components/요청초안버튼";
 type QuestionKey = "concern" | "budget" | "age" | "goal" | "downtime";
 
 interface Option {
@@ -471,18 +472,6 @@ const initialAnswers: Record<QuestionKey, string> = {
   downtime: "",
 };
 
-function getRequestHref(result: RecommendationResult, answers: Record<QuestionKey, string>) {
-  const params = new URLSearchParams({
-    category: result.requestCategory,
-    budget: answers.budget,
-    concern: answers.concern,
-    symptom: result.requestSummary,
-    recommended: result.items.map((item) => item.name).join(", "),
-  });
-
-  return `/request?${params.toString()}`;
-}
-
 export default function RecommendPage() {
   const { language } = useLanguage();
   const copy = recommendCopy[language];
@@ -690,9 +679,19 @@ export default function RecommendPage() {
                     </p>
                     <p className="mt-3 text-xs leading-6 text-[var(--color-muted)]">{language === "ko" ? "등록 가격 범위 중간값의 합계입니다. 실제 견적·시술 필요성은 상담에서 확인해 주세요." : "Sum of catalog range midpoints. Confirm actual quotes and suitability during consultation."}</p>
                     {result.totalPriceRange && <p className="mt-2 text-sm">{formatPrice(result.totalPriceRange.min, language)} ~ {formatPrice(result.totalPriceRange.max, language)}</p>}
-                    <Link href={getRequestHref(result, answers)} className="action-primary mt-8 w-full">
+                    <RequestDraftLink
+                      draft={{
+                        category: result.requestCategory,
+                        budget: answers.budget,
+                        symptom: [
+                          result.requestSummary,
+                          result.items.length ? `추천 후보: ${result.items.map((item) => item.name).join(", ")}` : "",
+                        ].filter(Boolean).join("\n"),
+                      }}
+                      className="action-primary mt-8 w-full"
+                    >
                       {copy.requestCta}
-                    </Link>
+                    </RequestDraftLink>
                   </div>
                 </div>
 

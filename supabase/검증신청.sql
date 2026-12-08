@@ -17,12 +17,15 @@ create table if not exists public.verification_applications (
   declarations jsonb not null,
   disclosure text check (disclosure is null or char_length(disclosure) <= 1000),
   consent boolean not null check (consent),
-  status text not null default 'received' check (status in ('received', 'reviewing', 'approved', 'rejected'))
+  status text not null default 'received' check (status in ('received', 'reviewing', 'approved', 'rejected')),
+  reviewed_at timestamptz
 );
 
 alter table public.verification_applications enable row level security;
 
+-- 기본적으로 공개 INSERT 권한을 닫아 두고, VERIFIED_APPLY_ENABLED=true 운영 시에만 허용합니다.
 revoke all on public.verification_applications from anon, authenticated;
+-- (접수 활성화 시 아래 grant + policy 실행, 비활성화 시 revoke insert로 DB 계층도 동일하게 차단)
 grant insert on public.verification_applications to anon, authenticated;
 
 drop policy if exists "anyone can submit an application" on public.verification_applications;
@@ -30,7 +33,7 @@ create policy "anyone can submit an application"
   on public.verification_applications
   for insert
   to anon, authenticated
-  with check (status = 'received' and consent);
+  with check (status = 'received' and consent and reviewed_at is null);
 
--- 보유 기간: 심사 종료 후 1년. 아래 쿼리를 주기적으로 실행해 지난 신청서를 지웁니다.
--- delete from public.verification_applications where created_at < now() - interval '1 year 3 months' and status in ('approved', 'rejected');
+-- 보유 기간: 심사 완료일(reviewed_at)로부터 1년. 아래 쿼리를 주기적으로 실행해 파기합니다.
+-- delete from public.verification_applications where reviewed_at is not null and reviewed_at < now() - interval '1 year' and status in ('approved', 'rejected');

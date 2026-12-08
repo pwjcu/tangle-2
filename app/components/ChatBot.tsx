@@ -4,11 +4,13 @@ import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useLanguage } from "./LanguageProvider";
 import { OPEN_CHAT_EVENT } from "./AI열기";
+import { OpenAIConsentBox, useOpenAIConsent } from "./AI동의";
 
 type Message = { role: "user" | "guide"; text: string; ai?: boolean };
 
 export default function ChatBot() {
   const { language, t } = useLanguage();
+  const { consented, setConsented } = useOpenAIConsent();
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
@@ -53,7 +55,7 @@ export default function ChatBot() {
     try {
       const response = await fetch("/api/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, language, history: messages.slice(-6) }), signal: controller.signal,
+        body: JSON.stringify({ message, language, history: messages.slice(-6), aiConsent: consented }), signal: controller.signal,
       });
       const data = await response.json();
       if (!response.ok || typeof data.reply !== "string") throw new Error("Search unavailable");
@@ -95,12 +97,15 @@ export default function ChatBot() {
         {failedQuery && <div role="alert" className="rounded-2xl bg-amber-50 p-3 text-sm"><p>{t("chat.error")}</p><button onClick={() => void send(failedQuery)} className="mt-2 font-semibold underline">{ko ? "다시 시도" : "Retry"}</button></div>}
       </div>
       <div className="shrink-0 border-t border-[var(--hairline)] p-3">
-        <div className="mb-3 flex gap-4 text-xs font-semibold"><Link href="/clinics" onClick={() => setIsOpen(false)}>{ko ? "병원 탐색" : "Clinics"} ↗</Link><Link href="/prices" onClick={() => setIsOpen(false)}>{ko ? "가격표" : "Prices"} ↗</Link><Link href="/ai" onClick={() => setIsOpen(false)}>{ko ? "AI 도구" : "AI tools"} ↗</Link></div>
+        <div className="mb-2.5">
+          <OpenAIConsentBox checked={consented} onChange={setConsented} ko={ko} compact />
+        </div>
+        <div className="mb-2.5 flex gap-4 text-xs font-semibold"><Link href="/clinics" onClick={() => setIsOpen(false)}>{ko ? "병원 탐색" : "Clinics"} ↗</Link><Link href="/prices" onClick={() => setIsOpen(false)}>{ko ? "가격표" : "Prices"} ↗</Link><Link href="/ai" onClick={() => setIsOpen(false)}>{ko ? "AI 도구" : "AI tools"} ↗</Link></div>
         <form onSubmit={(event) => { event.preventDefault(); void send(); }} className="flex gap-2">
           <input ref={inputRef} aria-label={ko ? "질문 입력" : "Your question"} value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && event.nativeEvent.isComposing) event.preventDefault(); }} maxLength={2000} placeholder={ko ? "예: 코 재수술 상담 어디서 받을까요?" : "Ask Tangle AI"} className="field min-w-0 flex-1 !rounded-xl !py-2.5 !text-[16px]" />
           <button type="submit" disabled={loading || !input.trim()} aria-label={t("chat.send")} className="rounded-xl bg-[#111315] px-4 text-white disabled:opacity-40">↑</button>
         </form>
-        <p className="mt-2 text-[10px] leading-5 text-[var(--color-muted)]">{ko ? "참고용 안내이며 의학적 진단을 대신하지 않아요. 질문은 답변을 위해 OpenAI로 전송되고 저장하지 않습니다." : "Reference only, not medical advice. Questions are sent to OpenAI to answer and are not stored."}</p>
+        <p className="mt-2 text-[10px] leading-5 text-[var(--color-muted)]">{ko ? "참고용 안내이며 의학적 진단을 대신하지 않아요." : "Reference only, not medical diagnosis or advice."}</p>
       </div>
     </section>}
     <button ref={toggleRef} type="button" aria-label={isOpen ? t("chat.close") : title} aria-expanded={isOpen} aria-controls="tangle-chat" onClick={() => setIsOpen(!isOpen)} className="ml-auto flex h-12 items-center gap-2 rounded-full bg-[#111315] px-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_-8px_rgba(17,19,21,0.45)] hover:bg-[#262b30] md:h-14 md:px-5"><span aria-hidden="true" className="rounded-md bg-[#00c4b4] px-1.5 py-0.5 text-[10px] font-bold text-[#111315]">AI</span><span className="hidden md:inline">{ko ? "탱글 AI 상담" : "Ask Tangle AI"}</span></button>

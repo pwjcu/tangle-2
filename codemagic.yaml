@@ -20,7 +20,7 @@ workflows:
       - name: Install mobile dependencies and sync Android
         script: |
           cd mobile
-          npm ci || npm install
+          npm ci
           npx cap sync android
       - name: Configure Android release signing (required for Play Store release)
         script: |
@@ -74,7 +74,7 @@ workflows:
       - name: Install mobile dependencies and sync iOS
         script: |
           cd mobile
-          npm ci || npm install
+          npm ci
           npx cap sync ios
       - name: Install CocoaPods
         script: |

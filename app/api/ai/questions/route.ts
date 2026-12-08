@@ -20,7 +20,8 @@ export async function POST(req: Request) {
     const language = normalizeConsultLanguage(body.language);
     const treatment = readConsultText(body.treatment, "시술·수술 이름", 80);
     const concern = typeof body.concern === "string" ? body.concern.trim().slice(0, 600) : "";
-    const limited = aiRateLimited(req);
+    const aiOptOut = body.aiConsent === false;
+    const limited = aiOptOut || aiRateLimited(req);
     const treatments = limited ? [] : await loadConsultTreatments();
     const data = treatments.find((item) => treatment.includes(item.name) || item.name.includes(treatment));
     const fallback = localQuestionSheet(treatment, language, data);

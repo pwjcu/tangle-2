@@ -8,6 +8,7 @@ import { PublicPriceMethod } from "../components/공개시술가격근거";
 import { getPublicPriceSummaries, publicPriceDate, publicPriceSnapshot } from "@/lib/공개시술가격";
 import { standardTreatmentPrices } from "@/lib/시술표준가격";
 import SiteHeader from "../components/사이트헤더";
+import PricePageHeading from "./가격표헤더";
 import { GlassDisclosure } from "../components/UI위젯";
 import {
   categoryLabel,
@@ -97,8 +98,7 @@ export default async function PricesPage() {
 
       <div className="shell price-page">
         <section className="price-intro">
-          <h1>가격표</h1>
-          <p>같은 제품·용량·샷 수로 병원 공개 가격을 비교하세요.</p>
+          <PricePageHeading />
           <div className="price-dateline">
             <span>병원 {publicPriceSnapshot.clinicCount}곳 · 공개 가격 {publicPriceSnapshot.observationCount}건</span>
             <time dateTime={publicPriceDate}>{publicPriceDate.replaceAll("-", ".")} 최근 갱신</time>

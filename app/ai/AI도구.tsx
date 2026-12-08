@@ -7,6 +7,7 @@ import { useLanguage } from "../components/LanguageProvider";
 import { openTangleChat } from "../components/AI열기";
 import PhotoTool from "./사진검사도구";
 import Arrow from "../components/화살표";
+import { OpenAIConsentBox, useOpenAIConsent } from "../components/AI동의";
 import type { QuestionSheet, ReviewCheck } from "@/lib/AI도구";
 
 type Tool = "questions" | "review" | "translate";
@@ -159,6 +160,7 @@ export default function AITools() {
 type ToolProps = { L: (text: Text) => string; language: string };
 
 function QuestionTool({ L, language }: ToolProps) {
+  const { consented, setConsented } = useOpenAIConsent();
   const [treatment, setTreatment] = useState(() => {
     if (typeof window === "undefined") return "";
     return new URLSearchParams(window.location.search).get("treatment")?.slice(0, 80) ?? "";
@@ -172,7 +174,7 @@ function QuestionTool({ L, language }: ToolProps) {
     if (!treatment.trim() || loading) return;
     setLoading(true); setError("");
     try {
-      const { ok, data } = await post<{ sheet?: QuestionSheet; source?: string; error?: string }>("/api/ai/questions", { treatment, concern, language });
+      const { ok, data } = await post<{ sheet?: QuestionSheet; source?: string; error?: string }>("/api/ai/questions", { treatment, concern, language, aiConsent: consented });
       if (!ok || !data.sheet) throw new Error(data.error);
       setResult({ sheet: data.sheet, ai: data.source === "ai" });
     } catch (err) {
@@ -190,6 +192,7 @@ function QuestionTool({ L, language }: ToolProps) {
         <label className="grid gap-2 text-[14px] font-semibold">{L(copy.concern)}
           <textarea value={concern} onChange={(event) => setConcern(event.target.value)} maxLength={600} rows={3} placeholder={L(copy.concernPh)} className="field" />
         </label>
+        <OpenAIConsentBox checked={consented} onChange={setConsented} ko={language === "ko"} />
         <button type="submit" disabled={loading || !treatment.trim()} className="action-primary w-full sm:w-auto disabled:opacity-50">{loading ? <><span aria-hidden="true" className="cta-spinner" />{L(copy.loading)}</> : <>{L(copy.make)}<Arrow /></>}</button>
       </form>
       {error && <p role="alert" className="mt-4 text-[14px] text-[var(--signal)]">{error}</p>}
@@ -232,6 +235,7 @@ function QuestionTool({ L, language }: ToolProps) {
 }
 
 function ReviewTool({ L, language }: ToolProps) {
+  const { consented, setConsented } = useOpenAIConsent();
   const [mode, setMode] = useState<"text" | "photo">("text");
   const [text, setText] = useState("");
   const [loading, setLoading] = useState(false);
@@ -242,7 +246,7 @@ function ReviewTool({ L, language }: ToolProps) {
     if (!text.trim() || loading) return;
     setLoading(true); setError("");
     try {
-      const { ok, data } = await post<{ result?: ReviewCheck; source?: string; error?: string }>("/api/ai/review-check", { text, language });
+      const { ok, data } = await post<{ result?: ReviewCheck; source?: string; error?: string }>("/api/ai/review-check", { text, language, aiConsent: consented });
       if (!ok || !data.result) throw new Error(data.error);
       setResult({ check: data.result, ai: data.source === "ai" });
     } catch (err) {
@@ -268,6 +272,7 @@ function ReviewTool({ L, language }: ToolProps) {
           <textarea value={text} onChange={(event) => setText(event.target.value)} maxLength={3000} rows={7} placeholder={L(copy.reviewPh)} className="field" required />
         </label>
         <p className="-mt-2 text-right text-[12px] text-[var(--color-muted)]">{text.length} / 3000</p>
+        <OpenAIConsentBox checked={consented} onChange={setConsented} ko={language === "ko"} />
         <button type="submit" disabled={loading || !text.trim()} className="action-primary w-full sm:w-auto disabled:opacity-50">{loading ? <><span aria-hidden="true" className="cta-spinner" />{L(copy.loading)}</> : <>{L(copy.check)}<Arrow /></>}</button>
       </form>
       {error && <p role="alert" className="mt-4 text-[14px] text-[var(--signal)]">{error}</p>}
@@ -299,18 +304,21 @@ function ReviewTool({ L, language }: ToolProps) {
 }
 
 function TranslateTool({ L, language }: ToolProps) {
+  const { consented, setConsented } = useOpenAIConsent();
   const [direction, setDirection] = useState<"toKorean" | "fromKorean">("toKorean");
+  const [foreignLang, setForeignLang] = useState<"en" | "zh" | "ja" | "th">("en");
   const [text, setText] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<{ translated: string; check: string } | null>(null);
   const [big, setBig] = useState(false);
+  const targetLang = language === "ko" ? foreignLang : language;
 
   const submit = async () => {
-    if (!text.trim() || loading) return;
+    if (!text.trim() || loading || !consented) return;
     setLoading(true); setError(""); setResult(null);
     try {
-      const { ok, status, data } = await post<{ translated?: string; check?: string; error?: string }>("/api/ai/translate", { text, language, direction });
+      const { ok, status, data } = await post<{ translated?: string; check?: string; error?: string }>("/api/ai/translate", { text, language: targetLang, direction, aiConsent: consented });
       if (status === 503) { setError(L(copy.unavailable)); return; }
       if (!ok || !data.translated) throw new Error(data.error);
       setResult({ translated: data.translated, check: data.check ?? "" });
@@ -330,17 +338,28 @@ function TranslateTool({ L, language }: ToolProps) {
   return (
     <div>
       <h2 className="text-[22px] font-bold">{L(copy.translate)}</h2>
-      <div className="mt-5 inline-flex rounded-full border border-[var(--color-silver-mist)] p-1" role="group">
-        {(["toKorean", "fromKorean"] as const).map((value) => (
-          <button key={value} type="button" aria-pressed={direction === value} onClick={() => { setDirection(value); setResult(null); }}
-            className={`rounded-full px-4 py-2 text-[14px] font-semibold ${direction === value ? "bg-[var(--brand)] text-white" : "text-[var(--color-muted)]"}`}>{L(copy[value])}</button>
-        ))}
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <div className="inline-flex rounded-full border border-[var(--color-silver-mist)] p-1" role="group">
+          {(["toKorean", "fromKorean"] as const).map((value) => (
+            <button key={value} type="button" aria-pressed={direction === value} onClick={() => { setDirection(value); setResult(null); }}
+              className={`rounded-full px-4 py-2 text-[14px] font-semibold ${direction === value ? "bg-[var(--brand)] text-white" : "text-[var(--color-muted)]"}`}>{L(copy[value])}</button>
+          ))}
+        </div>
+        {language === "ko" && (
+          <div className="inline-flex rounded-full border border-[var(--color-silver-mist)] p-1" role="group" aria-label="번역 언어 선택">
+            {([["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["th", "ไทย"]] as const).map(([code, label]) => (
+              <button key={code} type="button" aria-pressed={foreignLang === code} onClick={() => { setForeignLang(code); setResult(null); }}
+                className={`rounded-full px-3 py-1.5 text-[12.5px] font-semibold ${foreignLang === code ? "bg-[var(--brand-soft)] text-[var(--mint-text)]" : "text-[var(--color-muted)]"}`}>{label}</button>
+            ))}
+          </div>
+        )}
       </div>
       <form className="mt-4 grid gap-4" onSubmit={(event) => { event.preventDefault(); void submit(); }}>
         <label className="grid gap-2 text-[14px] font-semibold">{L(copy.translateText)}
           <textarea value={text} onChange={(event) => setText(event.target.value)} maxLength={600} rows={4} placeholder={direction === "toKorean" ? L(copy.translatePh) : "예: 수술 후 3일 동안 세안하지 마세요."} className="field" required />
         </label>
-        <button type="submit" disabled={loading || !text.trim()} className="action-primary w-full sm:w-auto disabled:opacity-50">{loading ? <><span aria-hidden="true" className="cta-spinner" />{L(copy.loading)}</> : <>{L(copy.translateBtn)}<Arrow /></>}</button>
+        <OpenAIConsentBox checked={consented} onChange={setConsented} ko={language === "ko"} requireForAction />
+        <button type="submit" disabled={loading || !text.trim() || !consented} className="action-primary w-full sm:w-auto disabled:opacity-50">{loading ? <><span aria-hidden="true" className="cta-spinner" />{L(copy.loading)}</> : <>{L(copy.translateBtn)}<Arrow /></>}</button>
       </form>
       {error && <p role="alert" className="mt-4 text-[14px] text-[var(--signal)]">{error} {error === L(copy.unavailable) && <Link href="/global" className="font-semibold underline">/global</Link>}</p>}
       {result && (

@@ -68,7 +68,7 @@ export default function DataStorySection() {
 
           <div className="mt-12 grid gap-10 border-t border-[var(--hairline)] pt-10 md:grid-cols-[1.15fr_0.85fr] md:items-end lg:gap-16">
             <div>
-              <p className="text-[13px] font-semibold text-[var(--color-muted)]">시중에 쌓인 온라인 병원·시술 후기 (추산)</p>
+              <p className="text-[13px] font-semibold text-[var(--color-muted)]">온라인에 쌓인 병원·시술 후기 (예시 규모)</p>
               <p className="mt-3 text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-none tracking-[-0.045em] text-[var(--color-carbon)]">
                 <AnimatedCounter value={1200000} suffix="+건" duration={1700} />
               </p>
@@ -160,8 +160,8 @@ export default function DataStorySection() {
 
             <div className="glass-surface flex flex-col justify-between rounded-[28px] p-6 sm:p-7">
               <div>
-                <p className="text-[13px] font-semibold text-[var(--mint)]">기대 절감 효과</p>
-                <p className="mt-2 text-[clamp(2.2rem,4.5vw,3.6rem)] font-extrabold leading-none tracking-[-0.045em] text-[var(--mint)]">
+                <p className="text-[13px] font-semibold text-[var(--mint-text)]">기대 절감 효과</p>
+                <p className="mt-2 text-[clamp(2.2rem,4.5vw,3.6rem)] font-extrabold leading-none tracking-[-0.045em] text-[var(--mint-text)]">
                   <AnimatedCounter value={current.savingRate} prefix="약 " suffix="%" duration={950} />
                 </p>
                 <p className="mt-3 text-[15px] font-bold text-[var(--color-carbon)]">
@@ -180,7 +180,7 @@ export default function DataStorySection() {
         {/* 3. 시간·헛걸음 절감 & 오진료 예방 */}
         <div className="grid gap-10 border-t border-[var(--hairline)] pt-16 sm:pt-20 md:grid-cols-2 lg:gap-20">
           <div>
-            <p className="text-[13px] font-semibold text-[var(--mint)]">시간과 헛걸음 절감</p>
+            <p className="text-[13px] font-semibold text-[var(--mint-text)]">시간과 헛걸음 절감 · 예시</p>
             <p className="mt-3 flex items-baseline gap-3 text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-none tracking-[-0.04em] text-[var(--color-carbon)]">
               <span className="text-[#8d96a0] line-through decoration-2">18시간</span>
               <span aria-hidden="true" className="text-[0.65em] text-[var(--mint)]">→</span>
@@ -195,7 +195,7 @@ export default function DataStorySection() {
           </div>
 
           <div className="border-t border-[var(--hairline)] pt-10 md:border-l md:border-t-0 md:pl-12 md:pt-0 lg:pl-16">
-            <p className="text-[13px] font-semibold text-[var(--mint)]">오진료·과잉진료 예방</p>
+            <p className="text-[13px] font-semibold text-[var(--mint-text)]">오진료·과잉진료 예방</p>
             <p className="mt-3 text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-none tracking-[-0.04em] text-[var(--color-carbon)]">
               <AnimatedCounter value={8} suffix="가지 서류 검증" duration={1150} />
             </p>

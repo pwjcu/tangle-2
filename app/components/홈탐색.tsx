@@ -61,12 +61,31 @@ export default function HomeExplore() {
               <Link
                 key={term}
                 href={{ pathname: "/prices", query: { q: term } }}
-                className="glass-pill inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[13px] font-medium text-[var(--color-carbon)] hover:border-[var(--mint)] hover:text-[var(--mint)]"
+                className="glass-pill inline-flex min-h-[36px] items-center rounded-full px-3.5 text-[13px] font-medium text-[var(--color-carbon)] hover:border-[var(--mint)] hover:text-[var(--mint-text)]"
               >
                 {term}
               </Link>
             ))}
           </div>
+
+          {/* 모바일 첫 화면 4개 진료과 바로가기 */}
+          <nav aria-label="진료과 빠른 이동" className="mt-4 grid grid-cols-4 gap-2 lg:hidden">
+            {clinicGroups.map((group) => (
+              <Link
+                key={group.id}
+                href={`/clinics?category=${group.id}`}
+                className="flex min-h-[44px] items-center justify-center rounded-2xl border border-[var(--hairline)] bg-white px-2 text-[13px] font-bold text-[var(--color-carbon)] transition hover:border-[var(--mint)] hover:text-[var(--mint-text)]"
+              >
+                {group.label}
+              </Link>
+            ))}
+            <Link
+              href="/university"
+              className="flex min-h-[44px] items-center justify-center rounded-2xl border border-[var(--hairline)] bg-white px-2 text-[13px] font-bold text-[var(--color-carbon)] transition hover:border-[var(--mint)] hover:text-[var(--mint-text)]"
+            >
+              대학병원
+            </Link>
+          </nav>
         </div>
 
         {/* 인터랙티브 3D 리퀴드 글라스 프리뷰 카드 스택 */}
@@ -81,7 +100,7 @@ export default function HomeExplore() {
           <h2 id="find-title" className="text-[1.2rem] font-bold tracking-[-0.03em] text-[var(--color-carbon)] sm:text-[1.45rem]">
             분야별 병원 탐색
           </h2>
-          <Link href="/clinics" className="inline-flex min-h-[44px] items-center gap-1 text-[14px] font-semibold text-[var(--mint)]">
+          <Link href="/clinics" className="inline-flex min-h-[44px] items-center gap-1 text-[14px] font-semibold text-[var(--mint-text)]">
             전체 보기<Arrow />
           </Link>
         </div>

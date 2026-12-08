@@ -5,9 +5,9 @@ import type { CriterionId } from "./검증병원";
 export const declarationItems: { id: CriterionId; text: string; surgeryOnly?: boolean }[] = [
   { id: "license", text: "대한민국 의사면허가 유효하고, 표시한 전문의 자격이 사실입니다." },
   { id: "education", text: "정상 절차로 의대에 입학·졸업했고, 입시비리로 입학·학위가 취소·처분된 적이 없습니다." },
-  { id: "criminal", text: "형사처벌 받은 범죄 경력이 없으며, 범죄경력회보서를 직접 발급해 제출할 수 있습니다." },
-  { id: "malpractice", text: "의료사고로 형사처벌·면허정지를 받은 적이 없고, 진행 중인 분쟁은 아래에 숨김없이 적었습니다." },
-  { id: "sanction", text: "대리수술·불법 광고·면허 정지 등 행정처분 이력이 없습니다." },
+  { id: "criminal", text: "의료법 등 관련 법령 위반으로 면허 취소·정지 등 중대 처분을 받은 이력이 없음을 사실대로 신고합니다." },
+  { id: "malpractice", text: "의료사고로 면허정지 처분을 받은 이력이 없으며, 진행 중인 분쟁은 아래에 숨김없이 적었습니다." },
+  { id: "sanction", text: "대리수술·불법 광고·면허 정지 등 공개 행정처분 이력이 없습니다." },
   { id: "cctv", text: "수술실에 CCTV를 설치·운영하며, 환자가 요청하면 촬영합니다.", surgeryOnly: true },
   { id: "direct", text: "상담한 원장이 직접 진료하며, 대리수술을 하지 않습니다." },
 ];
@@ -15,10 +15,9 @@ export const declarationItems: { id: CriterionId; text: string; surgeryOnly?: bo
 export const requiredDocuments = [
   "의사면허증·전문의 자격증 사본",
   "의대 졸업증명서(또는 학위증명서)",
-  "범죄경력회보서 (원장님 본인 발급)",
   "의료기관 개설신고증 사본",
   "수술실 CCTV 설치 사진·운영 안내문 (수술하는 경우)",
-  "의료사고·분쟁 자기신고서 (탱글 양식)",
+  "의료사고·분쟁 및 진료 원칙 자기신고서 (탱글 양식)",
 ];
 
 export const consentText =

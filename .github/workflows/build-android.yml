@@ -31,7 +31,7 @@ jobs:
       - name: Install mobile dependencies & sync Capacitor Android
         working-directory: mobile
         run: |
-          npm ci || npm install
+          npm ci
           npx cap sync android
 
       - name: Configure release signing (optional secrets)

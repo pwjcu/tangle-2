@@ -9,6 +9,7 @@ import { localizeCategoryName } from "../../lib/localizedUi";
 import { treatmentCategories } from "../../lib/siteContent";
 import { useLanguage } from "../components/LanguageProvider";
 import { GlassCheckbox, GlassSelect } from "../components/UI위젯";
+import { consumeConsultationDraft } from "../../lib/상담초안전달";
 
 const requestCopy: Record<
   SupportedLanguage,
@@ -169,12 +170,21 @@ export default function RequestPage() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const category = params.get("category");
-    const next = { ...initialForm,
-      category: category && [...treatmentCategories.map((item) => item.name), "기타"].includes(category) ? category : initialForm.category,
-      budget: (params.get("budget") || "").slice(0, 10),
-      symptom: (params.get("symptom") || params.get("recommended") || "").slice(0, 2000),
-    };
+    const validCategories = [...treatmentCategories.map((item) => item.name), "기타"];
+    const next = { ...initialForm };
+    const handoff = consumeConsultationDraft();
+    if (handoff) {
+      if (handoff.category && validCategories.includes(handoff.category)) next.category = handoff.category;
+      if (handoff.budget) next.budget = handoff.budget.slice(0, 10);
+      if (handoff.symptom) next.symptom = handoff.symptom.slice(0, 2000);
+    } else {
+      const category = params.get("category");
+      if (category && validCategories.includes(category)) next.category = category;
+      if (params.get("budget")) next.budget = (params.get("budget") || "").slice(0, 10);
+      if (params.get("symptom") || params.get("recommended")) {
+        next.symptom = (params.get("symptom") || params.get("recommended") || "").slice(0, 2000);
+      }
+    }
     try {
       const stored = sessionStorage.getItem(draftKey);
       sessionStorage.removeItem(draftKey);
@@ -184,8 +194,9 @@ export default function RequestPage() {
           Object.keys(initialForm).every((key) => typeof draft.form[key] === "string")) Object.assign(next, draft.form);
       }
     } catch { /* Storage is optional; the form still works. */ }
-    // Query prefill is read only after hydration; personal concern text is then removed from the address bar.
-    window.history.replaceState(null, "", "/request" + (params.has("auth_error") ? "?auth_error=1" : ""));
+    if (window.location.search) {
+      window.history.replaceState(null, "", "/request" + (params.has("auth_error") ? "?auth_error=1" : ""));
+    }
     queueMicrotask(() => setFormData(next));
   }, []);
 

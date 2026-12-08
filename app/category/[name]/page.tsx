@@ -9,6 +9,7 @@ import { getLocalTreatmentsByCategory } from "../../../lib/localTreatments";
 import type { SupportedLanguage } from "../../../lib/i18n";
 import { commonUi, formatPriceRange, localizeCategoryName } from "../../../lib/localizedUi";
 import { useLanguage } from "../../components/LanguageProvider";
+import { saveConsultationDraft } from "../../../lib/상담초안전달";
 
 import SiteHeader from "../../components/사이트헤더";
 interface Treatment {
@@ -261,16 +262,19 @@ export default function CategoryPage() {
             <div className="p-12 text-center text-[14px] text-[var(--color-muted)]">{copy.emptyList}</div>
           ) : (
             <div className="grid lg:grid-cols-2">
-              {list.map((item) => {
-                const requestHref = `/request?${new URLSearchParams({
-                  category: item.category,
-                  budget: String(Math.round((item.price_min + item.price_max) / 2)),
-                  symptom: copy.requestSymptom(item.name),
-                }).toString()}`;
-
-                return (
+              {list.map((item) => (
                   <Link
-                    href={item.isLocalSeed ? requestHref : `/treatment/${item.id}`}
+                    href={item.isLocalSeed ? "/request" : `/treatment/${item.id}`}
+                    onClick={
+                      item.isLocalSeed
+                        ? () =>
+                            saveConsultationDraft({
+                              category: item.category,
+                              budget: String(Math.round((item.price_min + item.price_max) / 2)),
+                              symptom: copy.requestSymptom(item.name),
+                            })
+                        : undefined
+                    }
                     key={item.id}
                     className="group flex min-h-[320px] flex-col justify-between border-b border-[var(--color-line)] p-5 hover:bg-[var(--color-carbon)] hover:text-[var(--color-ghost-white)] sm:p-7 lg:border-r lg:even:border-r-0"
                   >
@@ -312,8 +316,7 @@ export default function CategoryPage() {
                       </div>
                     </div>
                   </Link>
-                );
-              })}
+              ))}
             </div>
           )}
         </section>

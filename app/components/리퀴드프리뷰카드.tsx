@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { getPublicPriceGroups, formatWon } from "@/lib/공개시술가격";
 import Arrow from "./화살표";
 import { TangleMark } from "./탱글로고";
 
@@ -14,31 +15,35 @@ type PreviewItem = {
   href: string;
 };
 
+function buildPreview(
+  id: string,
+  tab: string,
+  treatmentName: string,
+  variantMatch: string,
+  kind: "regular" | "event",
+  specLabel: string,
+  fallbackPrice: string,
+): PreviewItem {
+  const group = getPublicPriceGroups(treatmentName).find(
+    (g) => g.variant === variantMatch && g.kind === kind && g.taxKnown && g.averageWon !== null,
+  );
+  const kindLabel = kind === "event" ? "이벤트 평균" : "일반가 평균";
+  return {
+    id,
+    tab,
+    spec: specLabel,
+    price: group?.averageWon ? formatWon(group.averageWon) : fallbackPrice,
+    basis: group
+      ? `서울 공개 ${kindLabel} · VAT 포함 · ${group.samples.length}곳 원문 확인`
+      : `서울 공개 ${kindLabel} · VAT 포함`,
+    href: `/prices/${encodeURIComponent(treatmentName)}`,
+  };
+}
+
 const previews: PreviewItem[] = [
-  {
-    id: "thermage",
-    tab: "써마지 600샷",
-    spec: "써마지 FLX · 600샷",
-    price: "2,279,750원",
-    basis: "서울 공개 이벤트 평균 · VAT 포함 · 4곳 원문 확인",
-    href: "/prices/%EC%8D%A8%EB%A7%88%EC%A7%80",
-  },
-  {
-    id: "rejuran",
-    tab: "리쥬란 2cc",
-    spec: "리쥬란 힐러 · 2cc",
-    price: "255,933원",
-    basis: "서울 공개 이벤트 평균 · VAT 포함 · 3곳 원문 확인",
-    href: "/prices/%EB%A6%AC%EC%A5%AC%EB%9E%80",
-  },
-  {
-    id: "ultherapy",
-    tab: "울쎄라 300샷",
-    spec: "울쎄라피 프라임 · 300샷",
-    price: "1,471,250원",
-    basis: "서울 공개 일반가 평균 · VAT 포함 · 4곳 원문 확인",
-    href: "/prices/%EC%9A%B8%EC%8E%84%EB%9D%BC%ED%94%BC%20%ED%94%84%EB%9D%BC%EC%9E%84",
-  },
+  buildPreview("thermage", "써마지 600샷", "써마지", "FLX 600샷", "event", "써마지 FLX · 600샷", "2,279,750원"),
+  buildPreview("rejuran", "리쥬란 2cc", "리쥬란", "힐러 2cc", "regular", "리쥬란 힐러 · 2cc", "298,100원"),
+  buildPreview("ultherapy", "울쎄라 300샷", "울쎄라피 프라임", "300샷", "regular", "울쎄라피 프라임 · 300샷", "1,471,250원"),
 ];
 
 /**
@@ -178,7 +183,7 @@ export default function LiquidPreviewCard() {
                 "의사면허·학위·CCTV 8가지 서류 검증",
               ].map((line) => (
                 <li key={line} className="flex items-center gap-2.5">
-                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--mint)]">
+                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-[var(--mint-text)]">
                     <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M5 12.5 9.5 17 19 7.5" />
                     </svg>

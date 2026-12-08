@@ -29,17 +29,48 @@ export function GlassSelect({
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [focusedIndex, setFocusedIndex] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const listId = useId();
-  const current = options.find((opt) => opt.value === value) ?? options[0];
+  const currentIndex = Math.max(0, options.findIndex((opt) => opt.value === value));
+  const current = options[currentIndex] ?? options[0];
+
+  const closeMenu = (restoreFocus = false) => {
+    setOpen(false);
+    if (restoreFocus) {
+      requestAnimationFrame(() => triggerRef.current?.focus());
+    }
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    optionRefs.current[focusedIndex]?.focus();
+  }, [open, focusedIndex]);
 
   useEffect(() => {
     if (!open) return;
     const onOutside = (event: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) closeMenu(false);
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu(true);
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        setFocusedIndex((prev) => (prev + 1) % options.length);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        setFocusedIndex((prev) => (prev - 1 + options.length) % options.length);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        setFocusedIndex(0);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        setFocusedIndex(options.length - 1);
+      }
     };
     window.addEventListener("mousedown", onOutside);
     window.addEventListener("keydown", onKey);
@@ -47,7 +78,7 @@ export function GlassSelect({
       window.removeEventListener("mousedown", onOutside);
       window.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, options.length]);
 
   const triggerTone = dark
     ? "border-white/20 bg-white/10 text-white hover:bg-white/15"
@@ -56,12 +87,26 @@ export function GlassSelect({
   return (
     <div ref={rootRef} className={`relative inline-block ${className}`}>
       <button
+        ref={triggerRef}
         type="button"
         aria-label={ariaLabel}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={() => {
+          if (open) closeMenu(false);
+          else {
+            setFocusedIndex(currentIndex);
+            setOpen(true);
+          }
+        }}
+        onKeyDown={(event) => {
+          if (!open && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+            event.preventDefault();
+            setFocusedIndex(currentIndex);
+            setOpen(true);
+          }
+        }}
         className={`inline-flex items-center justify-between gap-2 rounded-full border transition-all ${
           compact ? "min-h-[38px] px-3 py-1.5 text-[12.5px] font-semibold" : "min-h-[44px] px-4 py-2 text-[14px] font-semibold"
         } ${triggerTone}`}
@@ -95,15 +140,16 @@ export function GlassSelect({
             align === "right" ? "right-0" : "left-0"
           }`}
         >
-          {options.map((opt) => {
+          {options.map((opt, index) => {
             const active = opt.value === value;
             return (
               <li key={opt.value} role="option" aria-selected={active}>
                 <button
+                  ref={(el) => { optionRefs.current[index] = el; }}
                   type="button"
                   onClick={() => {
                     onChange(opt.value);
-                    setOpen(false);
+                    closeMenu(true);
                   }}
                   className={`flex min-h-[40px] w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-[13.5px] font-medium transition ${
                     active

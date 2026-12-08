@@ -13,7 +13,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
       background: #ffffff;
       color: #111315;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -68,7 +68,19 @@
     </div>
     <h1>인터넷 연결을 확인해 주세요</h1>
     <p>네트워크 연결이 불안정하여 탱글 화면을 불러오지 못했습니다. 연결 상태를 확인한 뒤 다시 시도해 주세요.</p>
-    <button type="button" onclick="window.location.href='https://tangle.kr/?source=app'">다시 시도</button>
+    <button type="button" onclick="retryLoad()">다시 시도</button>
   </main>
+  <script>
+    function hideNativeSplash() {
+      try { window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SplashScreen && window.Capacitor.Plugins.SplashScreen.hide({ fadeOutDuration: 200 }); } catch (e) {}
+    }
+    function retryLoad() {
+      if (window.history.length > 1) { window.history.back(); }
+      else { window.location.href = "https://www.tangle.kr/?source=app"; }
+    }
+    document.addEventListener("DOMContentLoaded", hideNativeSplash);
+    window.addEventListener("load", hideNativeSplash);
+    hideNativeSplash();
+  </script>
 </body>
 </html>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import SiteHeader from "../components/사이트헤더";
 import LinkChip from "../components/링크칩";
 import { GlassDisclosure, GlassSelect } from "../components/UI위젯";
+import { useLanguage } from "../components/LanguageProvider";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -82,7 +83,17 @@ function BookmarkIcon({ filled = false }: { filled?: boolean }) {
 
 const uiStatusLabels: Record<string, string> = { experience: "추천", confirm: "확인 중", insufficient: "준비 중", withheld: "공개 예정" };
 
+const clinicHeaderCopy = {
+  ko: { title: "병원 탐색", desc: "진료받고 싶은 분야를 고르세요. 대학병원은 지역과 진료 분야로 찾을 수 있어요." },
+  en: { title: "Clinic Directory", desc: "Browse ad-free skin, plastic surgery, and dental clinics in Korea. Original notes are in Korean." },
+  zh: { title: "医院目录", desc: "浏览无广告的韩国皮肤科、整形外科与牙科参考医院。部分原始记录为韩语。" },
+  ja: { title: "クリニック一覧", desc: "広告なしの韓国皮膚科・美容整形・歯科の参考クリニックを探せます。原文は韓国語です。" },
+  th: { title: "รายชื่อคลินิก", desc: "ดูรายชื่อคลินิกผิวหนัง ศัลยกรรม และทันตกรรมในเกาหลีแบบไม่มีโฆษณา ข้อมูลต้นฉบับเป็นภาษาเกาหลี" },
+} as const;
+
 export default function ClinicRecommendationsList() {
+  const { language } = useLanguage();
+  const headerCopy = clinicHeaderCopy[language];
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -159,8 +170,8 @@ export default function ClinicRecommendationsList() {
       <SiteHeader />
 
       <section className="shell clinic-intro" aria-labelledby="clinic-title">
-        <h1 id="clinic-title">병원 탐색</h1>
-        <p>진료받고 싶은 분야를 고르세요. 대학병원은 지역과 진료 분야로 찾을 수 있어요.</p>
+        <h1 id="clinic-title">{headerCopy.title}</h1>
+        <p>{headerCopy.desc}</p>
         <GlassDisclosure
           summary={<span className="text-[13.5px] font-semibold text-[var(--brand)]">선정 기준 안내</span>}
           className="mt-2 max-w-2xl rounded-2xl border border-[var(--hairline)] bg-white/75 px-4 py-1"

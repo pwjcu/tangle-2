@@ -9,6 +9,7 @@ import { commonUi, formatPriceRange, localizeCategoryName } from "../../../lib/l
 import { getStandardPricesForTreatment } from "../../../lib/시술표준가격";
 import { localTreatments } from "../../../lib/localTreatments";
 import { useLanguage } from "../../components/LanguageProvider";
+import { saveConsultationDraft } from "../../../lib/상담초안전달";
 import StandardPriceTable, { StandardPriceNotice } from "../../components/시술표준가격";
 
 import SiteHeader from "../../components/사이트헤더";
@@ -174,11 +175,11 @@ export default function TreatmentDetailPage() {
     return <div className="p-10 text-center text-[var(--color-muted)]"><p>{copy.loadFail}</p><Link href="/prices" className="action-secondary mt-5">{copy.priceIndexCta}</Link></div>;
   }
 
-  const requestHref = `/request?${new URLSearchParams({
+  const requestDraft = {
     category: treatment.category,
     budget: String(Math.round((treatment.price_min + treatment.price_max) / 2)),
     symptom: copy.requestSymptom(treatment.name),
-  }).toString()}`;
+  };
   const standardPrices = getStandardPricesForTreatment(treatment.name);
 
   return (
@@ -238,7 +239,11 @@ export default function TreatmentDetailPage() {
                   {copy.nextStepText}
                 </p>
               </div>
-              <Link href={requestHref} className="action-primary mt-8 w-full">
+              <Link
+                href="/request"
+                onClick={() => saveConsultationDraft(requestDraft)}
+                className="action-primary mt-8 w-full"
+              >
                 {ui.requestQuote}
               </Link>
               <Link

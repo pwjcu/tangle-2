@@ -170,7 +170,12 @@ assert.ok(!prices.findPublicPriceAnswer("리쥬란 아이 1cc 가격").includes(
  assert.ok((await accepted.json()).text.includes("테스트의원"));
  assert.equal((await apply(new Request("http://localhost/api/verified-apply", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(base) }))).status, 403, "출처 없는 신청 거부");
  const verified = require(path.join(root, "lib/검증병원.ts"));
+ const verifiedApply = require(path.join(root, "lib/검증신청.ts"));
  assert.ok(!JSON.stringify(verified.verificationCriteria).match(/국적|화교|혈통/), "국적·출신은 검증 기준이 아님");
+ assert.ok(!verifiedApply.requiredDocuments.some((doc) => doc.includes("범죄경력회보서")), "범죄경력회보서 요구 금지");
+ assert.ok(verified.verificationCriteria.every((item) => typeof item.basis === "string" && item.basis.length > 0), "검증 근거 구분 표기 필수");
+ assert.equal((await route("ai/translate").POST(request({ text: "hello", language: "en", direction: "toKorean", aiConsent: false }))).status, 400, "번역은 외부 AI 동의 필수");
+ assert.ok((await route("chat").POST(request({ message: "리쥬란", aiConsent: false }))).headers.get("cache-control")?.includes("no-store"), "AI 응답 캐시 금지");
 }
 const imageRequest = request({ image: "PRIVATE_IMAGE_NOT_TO_BE_READ" });
 assert.equal((await route("image-consult").POST(imageRequest)).status, 503);
