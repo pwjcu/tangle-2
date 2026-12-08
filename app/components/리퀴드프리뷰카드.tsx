@@ -79,7 +79,7 @@ export default function LiquidPreviewCard() {
       onPointerLeave={resetTilt}
       onPointerCancel={resetTilt}
       style={{ perspective: "1100px", touchAction: "pan-y" }}
-      className="relative mx-auto w-full max-w-[430px] select-none py-6 sm:py-8"
+      className="relative mx-auto w-full max-w-[430px] select-none overflow-x-clip px-1 py-6 sm:overflow-visible sm:px-0 sm:py-8"
       aria-label="탱글 규격별 가격 비교 및 광고 필터 미리보기"
     >
       {/* 은은한 투명 아쿠아 민트 오라 */}
@@ -148,7 +148,7 @@ export default function LiquidPreviewCard() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveId(item.id)}
-                    className={`min-h-[34px] flex-1 rounded-full px-2.5 text-[12px] font-semibold transition ${
+                    className={`min-h-[34px] flex-1 whitespace-nowrap rounded-full px-2 text-[11.5px] font-semibold transition sm:px-2.5 sm:text-[12px] ${
                       active
                         ? "bg-[var(--brand)] text-white shadow-[0_6px_14px_-6px_rgba(17,19,21,0.5)]"
                         : "bg-[var(--cream)] text-[var(--color-muted)] hover:text-[var(--color-carbon)]"

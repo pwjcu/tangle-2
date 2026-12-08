@@ -60,9 +60,10 @@ export default function DataStorySection() {
         {/* 1. 신뢰의 간극: 시중 후기 수 vs 믿을 수 있는 1% */}
         <div>
           <p className="eyebrow">DATA REALITY</p>
-          <h2 id="story-trust-title" className="scroll-mt-24 mt-4 max-w-3xl text-[1.9rem] font-extrabold leading-[1.2] tracking-[-0.04em] text-[var(--color-carbon)] sm:text-[2.75rem] lg:text-[3.2rem]">
+          <h2 id="story-trust-title" className="scroll-mt-24 mt-4 max-w-4xl text-[1.85rem] font-extrabold leading-[1.2] tracking-[-0.04em] text-[var(--color-carbon)] sm:text-[2.75rem] lg:text-[3.2rem]">
             수많은 병원 후기 속에서<br />
-            <span className="text-[var(--mint)]">정말 믿을 수 있는 정보</span>는 얼마나 될까요 ?
+            <span className="text-[var(--mint)]">정말 믿을 수 있는 정보</span>는 얼마나{" "}
+            <span className="whitespace-nowrap">될까요&nbsp;?</span>
           </h2>
 
           <div className="mt-12 grid gap-10 border-t border-[var(--hairline)] pt-10 md:grid-cols-[1.15fr_0.85fr] md:items-end lg:gap-16">
