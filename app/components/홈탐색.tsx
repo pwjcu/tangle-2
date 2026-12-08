@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { clinicGroups, clinicRecommendations } from "@/lib/서울경험추천";
+import { clinicGroups } from "@/lib/서울경험추천";
 import LiquidPreviewCard from "./리퀴드프리뷰카드";
 import Arrow from "./화살표";
 
@@ -90,29 +90,26 @@ export default function HomeExplore() {
         </div>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {clinicGroups.map((group) => {
-            const count = clinicRecommendations.filter((item) => group.categories.includes(item.category)).length;
-            return (
-              <Link
-                key={group.id}
-                href={`/clinics?category=${group.id}`}
-                className="glass-surface group flex items-center justify-between rounded-[22px] px-5 py-5 transition hover:-translate-y-0.5 hover:border-[var(--mint)]/50"
-              >
-                <div>
-                  <p className="text-[19px] font-bold tracking-[-0.03em] text-[var(--color-carbon)] group-hover:text-[var(--mint)]">
-                    {group.label}
-                  </p>
-                  <p className="mt-1 text-[13px] text-[var(--color-muted)]">{group.detail}</p>
-                </div>
-                <span className="tabular-nums rounded-full bg-[var(--brand-soft)] px-3 py-1 text-[12px] font-semibold text-[#007a6e]">
-                  {count}개
-                </span>
-              </Link>
-            );
-          })}
+          {clinicGroups.map((group) => (
+            <Link
+              key={group.id}
+              href={`/clinics?category=${group.id}`}
+              className="glass-surface group flex items-center justify-between gap-3 rounded-[22px] px-5 py-5 transition hover:-translate-y-0.5 hover:border-[var(--mint)]/50"
+            >
+              <div>
+                <p className="text-[19px] font-bold tracking-[-0.03em] text-[var(--color-carbon)] group-hover:text-[var(--mint)]">
+                  {group.label}
+                </p>
+                <p className="mt-1 text-[13px] text-[var(--color-muted)]">{group.detail}</p>
+              </div>
+              <span className="shrink-0 text-[var(--color-muted-light)] transition group-hover:text-[var(--mint)]">
+                <Arrow />
+              </span>
+            </Link>
+          ))}
           <Link
             href="/university"
-            className="glass-surface group flex items-center justify-between rounded-[22px] px-5 py-5 transition hover:-translate-y-0.5 hover:border-[var(--mint)]/50"
+            className="glass-surface group flex items-center justify-between gap-3 rounded-[22px] px-5 py-5 transition hover:-translate-y-0.5 hover:border-[var(--mint)]/50"
           >
             <div>
               <p className="text-[19px] font-bold tracking-[-0.03em] text-[var(--color-carbon)] group-hover:text-[var(--mint)]">
@@ -120,8 +117,8 @@ export default function HomeExplore() {
               </p>
               <p className="mt-1 text-[13px] text-[var(--color-muted)]">수도권·비수도권 공식 안내</p>
             </div>
-            <span className="rounded-full bg-[var(--brand-soft)] px-3 py-1 text-[12px] font-semibold text-[#007a6e]">
-              17곳
+            <span className="shrink-0 text-[var(--color-muted-light)] transition group-hover:text-[var(--mint)]">
+              <Arrow />
             </span>
           </Link>
         </div>
@@ -130,7 +127,6 @@ export default function HomeExplore() {
           {[
             ["/guide/skin", "피부시술 가이드"],
             ["/guide/surgery", "성형 상담 가이드"],
-            ["/guide/breast", "가슴성형 가이드"],
             ["/guide/dental", "치과 상담 가이드"],
             ["/specialists", "지역별 명의"],
           ].map(([href, label]) => (

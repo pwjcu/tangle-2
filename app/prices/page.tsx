@@ -21,12 +21,12 @@ import {
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: "서울 시술 가격표 — 규격별 공개 가격 비교",
+  title: "가격표 — 규격별 공개 가격 비교",
   description:
     "서울 병원이 공개한 시술 가격을 샷 수·용량·회차별로 비교하세요. 일반가, 이벤트가, 평균, 세금과 병원 원문을 확인할 수 있어요.",
   alternates: { canonical: "/prices" },
   openGraph: {
-    title: "탱글 | 서울 시술 가격표",
+    title: "탱글 | 가격표",
     description:
       "서울 병원 공개 가격을 조건별로 비교하고 원문까지 확인하세요.",
     type: "website",
@@ -89,7 +89,7 @@ export default async function PricesPage() {
 
       <div className="shell price-page">
         <section className="price-intro">
-          <h1>서울 시술 가격표</h1>
+          <h1>가격표</h1>
           <p>같은 제품·용량·샷 수로 병원 공개 가격을 비교하세요.</p>
           <div className="price-dateline">
             <span>병원 {publicPriceSnapshot.clinicCount}곳 · 공개 가격 {publicPriceSnapshot.observationCount}건</span>

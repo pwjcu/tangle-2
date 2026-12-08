@@ -94,7 +94,7 @@
       "treatments": ["실리프팅", "압토스", "필러"],
       "aliases": ["실 리프팅", "미엘르인", "킴 카다시안"],
       "status": "experience",
-      "providers": [{"clinic": "페이스플러스", "doctors": ["박정근"], "location_hint": null, "note": null}, {"clinic": "창피부과", "doctors": ["김창식"], "location_hint": null, "note": null}, {"clinic": "미엘르인청담", "doctors": ["정재윤"], "location_hint": "청담", "note": "리프팅 특화 의원. 2025년 방한한 킴 카다시안이 방문한 곳으로 보도됐어요."}],
+      "providers": [{"clinic": "페이스플러스성형외과", "doctors": ["박정근"], "location_hint": "신논현역", "note": "대표원장 · 압토스 실리프팅·안면윤곽", "address": "서울 강남구 강남대로 480 보라티알빌딩 4층", "links": [{"kind": "phone", "url": "tel:+8225418500"}]}, {"clinic": "창피부과", "doctors": ["김창식"], "location_hint": null, "note": null}, {"clinic": "미엘르인청담", "doctors": ["정재윤"], "location_hint": "청담", "note": "리프팅 특화 의원. 2025년 방한한 킴 카다시안이 방문한 곳으로 보도됐어요."}],
       "note": null,
       "source_text": "실리프팅 (압토스 포함), 필러 : 페이스플러스 박정근 님 , 창피부과 김창식 님 / 운영진 추천 (2026-11-29): 실리프팅 — 미엘르인청담(킴 카다시안 방문 병원)"
     },
@@ -138,8 +138,8 @@
       "id": "facial-contouring", "category": "surgery", "title": "윤곽", "summary": "광대·턱 윤곽 수술로 추천받은 원장님들이에요.",
       "treatments": ["윤곽"],
       "aliases": ["윤곽 성형"],
-      "status": "confirm",
-      "providers": [{"clinic": "에이비성형외과", "doctors": ["안승현"], "location_hint": "강남역", "note": "대표원장 · 코·윤곽", "address": "서울 서초구 서초대로77길 17 2~4층", "links": [{"kind": "phone", "url": "tel:+8225121288"}]}, {"clinic": null, "doctors": ["박정근"], "location_hint": null, "note": null}],
+      "status": "experience",
+      "providers": [{"clinic": "에이비성형외과", "doctors": ["안승현"], "location_hint": "강남역", "note": "대표원장 · 코·윤곽", "address": "서울 서초구 서초대로77길 17 2~4층", "links": [{"kind": "phone", "url": "tel:+8225121288"}]}, {"clinic": "페이스플러스성형외과", "doctors": ["박정근"], "location_hint": "신논현역", "note": "대표원장 · 안면윤곽·압토스 실리프팅", "address": "서울 강남구 강남대로 480 보라티알빌딩 4층", "links": [{"kind": "phone", "url": "tel:+8225418500"}]}],
       "note": null,
       "source_text": "윤곽 : 안승현 님, 박정근 님"
     },
@@ -307,7 +307,7 @@
       "source_text": "외국인 환자 비중 약 70%, 글로벌·국내 환자 만족도 높음 — 데이뷰의원(강남·명동), 세라미크의원(강남·명동) (링크·원장·대표 시술은 공식 사이트로 보충)"
     },
     {
-      "id": "skin-doctors-top", "category": "skin", "title": "피부과 진료·관리 의료진", "summary": "꾸준한 피부과 진료와 관리로 참고할 수 있는 의료진이에요.",
+      "id": "skin-doctors-top", "category": "skin", "title": "피부과 진료·관리 의료진", "summary": "꾸준한 피부과 진료와 시술 관리로 참고할 수 있는 의료진이에요.",
       "treatments": ["피부과", "피부 관리", "스킨보톡스"],
       "aliases": ["피부과 원장", "TOP5", "대구 피부과"],
       "status": "experience",
