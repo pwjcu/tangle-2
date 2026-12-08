@@ -148,7 +148,7 @@ export default function ClinicRecommendationsList() {
       await navigator.clipboard.writeText(url.href);
       setMessage("링크를 복사했습니다. 개인 저장 목록은 공유 링크에 포함되지 않습니다.");
     } catch (error) {
-      if (error instanceof Error && error.name === "AbortError") return;
+      if (error instanceof Error && (error.name === "AbortError" || /cancel/i.test(error.message))) return;
       setShareFallback(url.href);
       setMessage("자동 공유를 사용할 수 없습니다. 아래 링크를 선택해 복사해 주세요.");
     }
@@ -262,12 +262,12 @@ export default function ClinicRecommendationsList() {
           </div>
         )}
       </section>
-      <footer className="shell mt-10">
+      <div className="shell mt-10">
         <div className="flex flex-wrap items-start justify-between gap-5 border-t border-[var(--hairline)] pt-7 text-xs leading-6 text-[var(--color-muted)]">
           <p className="max-w-2xl">{clinicRecommendationMeta.notice}</p>
           <Link href="/prices" className="font-semibold text-[var(--mint)] underline underline-offset-4">시술 가격 참고표도 보기 ↗</Link>
         </div>
-      </footer>
+      </div>
     </main>
   );
 }

@@ -45,9 +45,9 @@ export function useQuoteConnection(next: string) {
 }
 
 export function QuoteConnectionNotice({ enabled, checked, english = false }: { enabled: boolean; checked: boolean; english?: boolean }) {
-  if (!checked) return <p role="status" className="rounded-2xl bg-white p-4 text-sm">{english ? "Checking availability…" : "이용 가능 상태를 확인하고 있어요."}</p>;
+  if (!checked) return <p role="status" className="rounded-2xl bg-[var(--cream)] p-4 text-sm text-[var(--color-muted)]">{english ? "Checking clinic connection…" : "상담 메모 작성 모드"}</p>;
   if (enabled) return null;
-  return <p role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7">
-    {english ? "Clinic delivery is coming later. On the request page, you can prepare and copy notes for a consultation." : "병원으로 요청서를 보내는 기능은 준비 중이에요. 요청서 화면에서 상담 메모를 작성하고 복사할 수 있어요."}
+  return <p role="status" className="rounded-2xl border border-[var(--hairline)] bg-[var(--cream)] p-4 text-sm leading-6 text-[var(--color-muted)]">
+    {english ? "Write and copy your consultation notes below to share directly with clinics." : "원하는 시술·예산·조건을 정리해 복사한 뒤 병원 상담에 바로 활용할 수 있습니다."}
   </p>;
 }

@@ -36,7 +36,7 @@ export default function BottomTabs() {
                 aria-current={active ? "page" : undefined}
                 className={`flex h-[50px] w-full flex-col items-center justify-center gap-0.5 rounded-[20px] text-[11px] font-semibold transition-all duration-200 ${
                   active
-                    ? "bg-[var(--brand)] text-white shadow-[0_8px_18px_-8px_rgba(23,58,49,0.65)]"
+                    ? "bg-[var(--brand)] text-white shadow-[0_8px_18px_-8px_rgba(17,19,21,0.55)]"
                     : "text-[var(--color-muted)] hover:text-[var(--color-carbon)]"
                 }`}
               >

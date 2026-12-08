@@ -1,3 +1,4 @@
+import { ConsultInputError } from "../../../lib/상담입력검증";
 import { boundedText, positivePrice } from "../../../lib/견적권한";
 import { isSameOrigin, quoteAccess, quoteResponse, readQuoteBody } from "../../../lib/견적서버";
 import { buildBidComment } from "../../../lib/bids";
@@ -24,5 +25,8 @@ export async function POST(request: Request) {
     if (error?.code === "23505") return quoteResponse({ error: "이 요청에 이미 제안을 보냈습니다." }, 409);
     if (error) return quoteResponse({ error: "제안을 저장하지 못했습니다. 입력 내용은 그대로 남아 있습니다." }, 503);
     return quoteResponse({ ok: true }, 201);
-  } catch { return quoteResponse({ error: "제안을 처리하지 못했습니다. 입력 내용을 확인해 주세요." }, 400); }
+  } catch (error) {
+    const known = error instanceof ConsultInputError;
+    return quoteResponse({ error: known ? error.message : "제안을 처리하지 못했습니다. 입력 내용을 확인해 주세요." }, known ? error.status : 400);
+  }
 }

@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Tangle";
+"NSPhotoLibraryUsageDescription" = "Tangle accesses your selected photo only when you use the AI review photo checker.";
+"NSCameraUsageDescription" = "Tangle accesses your camera only when you take a photo for the AI review photo checker.";

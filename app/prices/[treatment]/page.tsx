@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title,
       description,
       alternates: { canonical: `/prices/${encodeURIComponent(current.name)}` },
-      openGraph: { title, description, type: "article" },
+      openGraph: { title, description, type: "article", images: [{ url: "/og-tangle-v2.jpg", width: 1200, height: 630 }] },
     };
   }
   const entry = await getPriceIndexEntry(treatment);
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         title,
         description,
         alternates: { canonical: `/prices/${encodeURIComponent(name)}` },
-        openGraph: { title, description, type: "article" },
+        openGraph: { title, description, type: "article", images: [{ url: "/og-tangle-v2.jpg", width: 1200, height: 630 }] },
       };
     }
     // 지수에 없는 시술은 색인 대상이 아니므로 noindex
@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     alternates: { canonical: `/prices/${encodeURIComponent(name)}` },
-    openGraph: { title, description, type: "article" },
+    openGraph: { title, description, type: "article", images: [{ url: "/og-tangle-v2.jpg", width: 1200, height: 630 }] },
   };
 }
 
@@ -247,23 +247,40 @@ export default async function PriceTreatmentPage({ params }: PageProps) {
     `${name} 시술에 관심이 있습니다. 가격 지수를 보고 문의합니다.`,
   )}`;
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://tangle.kr").replace(/\/$/, "");
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "탱글", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "가격표", item: `${siteUrl}/prices` },
+      { "@type": "ListItem", position: 3, name: `${name} 가격`, item: `${siteUrl}/prices/${encodeURIComponent(name)}` },
+    ],
+  };
+
   const jsonLd = entry && !current
-    ? {
-        "@context": "https://schema.org",
-        "@type": "Dataset",
-        name: `${name} 강남권 가격 분포 (탱글 프라이스 인덱스)`,
-        description: `${name}의 강남권 공개 가격 근거 ${entry.evidence_count}건을 1회·세션 환산으로 집계한 분포. 중위 ${formatManwon(
-          entry.median_price,
-        )}, 범위 ${formatManwon(entry.min_price)}~${formatManwon(entry.max_price)}.`,
-        temporalCoverage: entry.last_evidence_at ?? undefined,
-        spatialCoverage: "서울 강남권(강남·서초·송파)",
-        isAccessibleForFree: true,
-      }
-    : null;
+    ? [
+        breadcrumbJsonLd,
+        {
+          "@context": "https://schema.org",
+          "@type": "Dataset",
+          name: `${name} 강남권 가격 분포 (탱글 프라이스 인덱스)`,
+          description: `${name}의 강남권 공개 가격 근거 ${entry.evidence_count}건을 1회·세션 환산으로 집계한 분포. 중위 ${formatManwon(
+            entry.median_price,
+          )}, 범위 ${formatManwon(entry.min_price)}~${formatManwon(entry.max_price)}.`,
+          temporalCoverage: entry.last_evidence_at ?? undefined,
+          spatialCoverage: "서울 강남권(강남·서초·송파)",
+          isAccessibleForFree: true,
+        },
+      ]
+    : breadcrumbJsonLd;
 
   return (
     <main>
-      {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} /> : null}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <SiteHeader />
 
       <div className="shell" style={{ padding: "48px 24px 72px", display: "grid", gap: "36px", maxWidth: "860px" }}>
@@ -345,7 +362,7 @@ export default async function PriceTreatmentPage({ params }: PageProps) {
             </h2>
             <DistributionBar entry={entry} />
             <p style={{ margin: 0, fontSize: "12px", color: "var(--color-muted)" }}>
-              노란 구간은 전체 근거의 중앙 50%(하위 25% ~ 상위 75%), 검은 표시는 중위값입니다.
+              민트색 구간은 전체 근거의 중앙 50%(하위 25% ~ 상위 75%), 검은 표시는 중위값입니다.
             </p>
           </section>
         ) : null}

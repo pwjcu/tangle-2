@@ -11,7 +11,7 @@ type PreviewItem = {
   spec: string;
   price: string;
   basis: string;
-  query: string;
+  href: string;
 };
 
 const previews: PreviewItem[] = [
@@ -21,23 +21,23 @@ const previews: PreviewItem[] = [
     spec: "써마지 FLX · 600샷",
     price: "2,279,750원",
     basis: "서울 공개 이벤트 평균 · VAT 포함 · 4곳 원문 확인",
-    query: "써마지 600샷",
+    href: "/prices/%EC%8D%A8%EB%A7%88%EC%A7%80",
   },
   {
     id: "rejuran",
     tab: "리쥬란 2cc",
     spec: "리쥬란 힐러 · 2cc",
-    price: "275,000원",
-    basis: "서울 공개 가격 기준 · VAT 포함 · 동일 용량 비교",
-    query: "리쥬란 2cc",
+    price: "255,933원",
+    basis: "서울 공개 이벤트 평균 · VAT 포함 · 3곳 원문 확인",
+    href: "/prices/%EB%A6%AC%EC%A5%AC%EB%9E%80",
   },
   {
-    id: "whitening",
-    tab: "치아미백",
-    spec: "전문가 치아미백 · 1회",
-    price: "165,000원",
-    basis: "서울 치과 공개 기준 · 적용 조건 및 원문 확인",
-    query: "치아미백",
+    id: "ultherapy",
+    tab: "울쎄라 300샷",
+    spec: "울쎄라피 프라임 · 300샷",
+    price: "1,471,250원",
+    basis: "서울 공개 일반가 평균 · VAT 포함 · 4곳 원문 확인",
+    href: "/prices/%EC%9A%B8%EC%8E%84%EB%9D%BC%ED%94%BC%20%ED%94%84%EB%9D%BC%EC%9E%84",
   },
 ];
 
@@ -191,7 +191,7 @@ export default function LiquidPreviewCard() {
             <div className="mt-5 flex items-center justify-between border-t border-[var(--hairline)] pt-3.5">
               <span className="text-[11.5px] text-[var(--color-muted-light)]">터치하거나 움직여 보세요</span>
               <Link
-                href={{ pathname: "/prices", query: { q: current.query } }}
+                href={current.href}
                 className="inline-flex items-center gap-1 text-[13px] font-bold text-[var(--color-carbon)] hover:text-[var(--mint)]"
               >
                 가격표 열기<Arrow />

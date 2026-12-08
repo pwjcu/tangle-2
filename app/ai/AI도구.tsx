@@ -209,7 +209,22 @@ function QuestionTool({ L, language }: ToolProps) {
               </section>
             ))}
           </div>
-          <button type="button" onClick={() => window.print()} className="action-secondary mt-6 print:hidden">{L(copy.print)}</button>
+          <div className="mt-6 flex flex-wrap gap-2 print:hidden">
+            <button
+              type="button"
+              onClick={() => {
+                const text = [
+                  result.sheet.title,
+                  ...result.sheet.sections.map((section) => `\n[${section.heading}]\n${section.items.map((item) => `- ${item}`).join("\n")}`),
+                ].join("\n");
+                void navigator.clipboard?.writeText(text);
+              }}
+              className="action-primary"
+            >
+              {L(copy.copy)}
+            </button>
+            <button type="button" onClick={() => window.print()} className="web-only action-secondary">{L(copy.print)}</button>
+          </div>
         </article>
       )}
     </div>
@@ -340,9 +355,9 @@ function TranslateTool({ L, language }: ToolProps) {
         </article>
       )}
       {big && result && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[60] flex items-center justify-center bg-white p-6" onClick={() => setBig(false)}>
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[60] flex items-center justify-center bg-white px-6 pb-[max(24px,env(safe-area-inset-bottom))] pt-[max(24px,env(safe-area-inset-top))]" onClick={() => setBig(false)}>
           <p lang="ko" className="max-w-3xl whitespace-pre-wrap text-center text-[clamp(28px,6vw,52px)] font-bold leading-tight text-[var(--color-carbon)]">{result.translated}</p>
-          <button type="button" aria-label="close" className="absolute right-5 top-5 h-11 w-11 rounded-full bg-[var(--cream)] text-xl">✕</button>
+          <button type="button" aria-label="close" className="absolute right-5 top-[max(20px,env(safe-area-inset-top))] h-11 w-11 rounded-full bg-[var(--cream)] text-xl">✕</button>
         </div>
       )}
     </div>

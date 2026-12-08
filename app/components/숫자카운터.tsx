@@ -28,9 +28,9 @@ export default function AnimatedCounter({
   className = "",
 }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
-  const currentRef = useRef(0);
+  const currentRef = useRef(value);
   const hasEnteredRef = useRef(false);
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
     const node = ref.current;
@@ -45,17 +45,16 @@ export default function AnimatedCounter({
 
     let rafId = 0;
 
-    const animateTo = (target: number) => {
+    const animateTo = (from: number, target: number) => {
       cancelAnimationFrame(rafId);
-      const start = currentRef.current;
-      const delta = target - start;
+      const delta = target - from;
       if (delta === 0) return;
       const startedAt = performance.now();
 
       const step = (now: number) => {
         const elapsed = now - startedAt;
         const progress = Math.min(1, elapsed / duration);
-        const next = start + delta * easeOutExpo(progress);
+        const next = from + delta * easeOutExpo(progress);
         currentRef.current = next;
         setDisplay(next);
         if (progress < 1) {
@@ -70,7 +69,7 @@ export default function AnimatedCounter({
     };
 
     if (hasEnteredRef.current) {
-      animateTo(value);
+      animateTo(currentRef.current, value);
       return () => cancelAnimationFrame(rafId);
     }
 
@@ -78,7 +77,7 @@ export default function AnimatedCounter({
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           hasEnteredRef.current = true;
-          animateTo(value);
+          animateTo(0, value);
           observer.disconnect();
         }
       },

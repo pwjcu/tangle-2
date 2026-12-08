@@ -44,7 +44,35 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     images: ["/og-tangle-v2.jpg"],
   },
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION ? { other: { "naver-site-verification": process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION } } : {}),
+  },
 };
+
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://tangle.kr").replace(/\/$/, "");
+const siteJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "탱글 (Tangle)",
+    url: siteUrl,
+    logo: `${siteUrl}/icons/icon-512.png`,
+    email: "hwaranguk@gmail.com",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "탱글",
+    alternateName: "Tangle",
+    url: siteUrl,
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${siteUrl}/prices?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
+  },
+];
 
 // 견적·로그인 기능은 준비가 끝나기 전까지 숨깁니다.
 const quoteEnabled = process.env.QUOTE_WORKFLOW_ENABLED === "true";
@@ -58,12 +86,16 @@ export default function RootLayout({
     <html lang="ko">
       <head>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd).replace(/</g, "\\u003c") }}
+        />
       </head>
       <body>
         <LanguageProvider>
           {children}
           <footer className="shell pb-28 pt-8 text-sm text-[var(--color-muted)]">
-            <div className="flex flex-wrap items-center justify-between gap-5 border-t border-[var(--hairline)] pt-6">
+            <div className="web-only flex flex-wrap items-center justify-between gap-5 border-t border-[var(--hairline)] pt-6">
               <div>
                 <TangleLogo size="sm" />
                 <p className="mt-1.5 text-[12px] font-medium text-[var(--color-muted)]">탱글한 너를 위한 투명한 의료 기준</p>

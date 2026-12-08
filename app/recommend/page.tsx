@@ -437,9 +437,9 @@ const engineLabels: Record<SupportedLanguage, string> = {
 const questionCopyLanguage: Record<SupportedLanguage, SupportedLanguage | null> = {
   ko: null,
   en: "en",
-  zh: "ko",
-  ja: "zh",
-  th: "ja",
+  zh: "zh",
+  ja: "ja",
+  th: "th",
 };
 
 function localizeQuestions(language: SupportedLanguage) {

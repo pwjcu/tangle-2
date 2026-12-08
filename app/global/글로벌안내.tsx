@@ -156,7 +156,7 @@ export default function GlobalGuide() {
       </div>
 
       {showCard && (
-        <div role="dialog" aria-modal="true" aria-label={L(copy.staffTitle)} className="fixed inset-0 z-50 overflow-y-auto bg-white p-5 sm:p-10">
+        <div role="dialog" aria-modal="true" aria-label={L(copy.staffTitle)} className="fixed inset-0 z-[60] overflow-y-auto bg-white px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-[max(20px,env(safe-area-inset-top))] sm:p-10">
           <div className="mx-auto max-w-3xl">
             <div className="flex items-center justify-between gap-3">
               <p className="text-sm font-semibold text-[#007a6e]">외국인 환자입니다 · {L(copy.staffTitle)}</p>

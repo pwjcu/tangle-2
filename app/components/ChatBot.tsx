@@ -67,7 +67,7 @@ export default function ChatBot() {
     }
   };
 
-  return <div className="fixed bottom-[calc(86px+env(safe-area-inset-bottom))] right-4 z-50 md:bottom-6 md:right-6 print:hidden">
+  return <div className="fixed bottom-[calc(86px+env(safe-area-inset-bottom))] right-4 z-40 md:bottom-6 md:right-6 print:hidden">
     {isOpen && <section id="tangle-chat" aria-label={title} className="mb-3 flex h-[min(36rem,calc(100dvh-7rem))] w-[min(25rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-[var(--color-silver-mist)] bg-white shadow-2xl">
       <div className="flex shrink-0 items-center justify-between bg-[#111315] px-5 py-4 text-white">
         <div><p className="text-[10px] tracking-widest text-[#67f0df]">TANGLE AI</p><h2 className="mt-1 text-base font-semibold">{title}</h2></div>
@@ -91,7 +91,7 @@ export default function ChatBot() {
             </p>
           </div>
         ))}
-        {loading && <p role="status" className="text-xs text-stone-500">{t("chat.loading")}</p>}
+        {loading && <p role="status" className="text-xs text-[var(--color-muted)]">{t("chat.loading")}</p>}
         {failedQuery && <div role="alert" className="rounded-2xl bg-amber-50 p-3 text-sm"><p>{t("chat.error")}</p><button onClick={() => void send(failedQuery)} className="mt-2 font-semibold underline">{ko ? "다시 시도" : "Retry"}</button></div>}
       </div>
       <div className="shrink-0 border-t border-[var(--hairline)] p-3">
@@ -100,7 +100,7 @@ export default function ChatBot() {
           <input ref={inputRef} aria-label={ko ? "질문 입력" : "Your question"} value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && event.nativeEvent.isComposing) event.preventDefault(); }} maxLength={2000} placeholder={ko ? "예: 코 재수술 상담 어디서 받을까요?" : "Ask Tangle AI"} className="field min-w-0 flex-1 !rounded-xl !py-2.5 !text-[16px]" />
           <button type="submit" disabled={loading || !input.trim()} aria-label={t("chat.send")} className="rounded-xl bg-[#111315] px-4 text-white disabled:opacity-40">↑</button>
         </form>
-        <p className="mt-2 text-[10px] leading-5 text-[var(--color-muted)]">{ko ? "질문은 답변을 위해 OpenAI로 전송되고 저장하지 않아요. 이름·연락처는 적지 마세요." : "Questions are sent to OpenAI to answer and are not stored. Do not include personal details."}</p>
+        <p className="mt-2 text-[10px] leading-5 text-[var(--color-muted)]">{ko ? "참고용 안내이며 의학적 진단을 대신하지 않아요. 질문은 답변을 위해 OpenAI로 전송되고 저장하지 않습니다." : "Reference only, not medical advice. Questions are sent to OpenAI to answer and are not stored."}</p>
       </div>
     </section>}
     <button ref={toggleRef} type="button" aria-label={isOpen ? t("chat.close") : title} aria-expanded={isOpen} aria-controls="tangle-chat" onClick={() => setIsOpen(!isOpen)} className="ml-auto flex h-12 items-center gap-2 rounded-full bg-[#111315] px-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_-8px_rgba(17,19,21,0.45)] hover:bg-[#262b30] md:h-14 md:px-5"><span aria-hidden="true" className="rounded-md bg-[#00c4b4] px-1.5 py-0.5 text-[10px] font-bold text-[#111315]">AI</span><span className="hidden md:inline">{ko ? "탱글 AI 상담" : "Ask Tangle AI"}</span></button>

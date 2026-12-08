@@ -156,7 +156,7 @@ export function GlassCheckbox({
         aria-hidden="true"
         className={`mt-0.5 flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[7px] border transition-all duration-200 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--accent)] ${
           checked
-            ? "border-[var(--brand)] bg-[var(--brand)] text-white shadow-[0_4px_12px_-4px_rgba(23,58,49,0.55)]"
+            ? "border-[var(--brand)] bg-[var(--brand)] text-white shadow-[0_4px_12px_-4px_rgba(17,19,21,0.45)]"
             : "border-[var(--hairline-strong)] bg-white/85 text-transparent group-hover:border-[var(--brand)]"
         }`}
       >
@@ -217,11 +217,9 @@ export function GlassDisclosure({
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
-      {open && (
-        <div id={contentId} className={contentClassName}>
-          {children}
-        </div>
-      )}
+      <div id={contentId} hidden={!open} className={contentClassName}>
+        {children}
+      </div>
     </div>
   );
 }

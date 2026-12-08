@@ -498,7 +498,14 @@ function buildFallbackResult(
   };
 }
 
+import { isCrossSite } from "../../../lib/요청출처";
+import { rateLimited } from "../../../lib/호출제한";
+
 export async function POST(req: Request) {
+  if (isCrossSite(req)) return NextResponse.json({ error: "요청 출처를 확인할 수 없습니다." }, { status: 403 });
+  if (process.env.NODE_ENV === "production" && rateLimited(req, "recommend", 40, 600_000)) {
+    return NextResponse.json({ error: "잠시 후 다시 시도해주세요." }, { status: 429 });
+  }
   try {
     const body = await readConsultBody(req);
     const age = readConsultChoice(body.age, ["20대", "30대", "40대", "50대 이상"], "나이대");
@@ -548,7 +555,7 @@ export async function POST(req: Request) {
       priceBasis: "catalog_range_midpoint",
       explanationSource: "catalog",
       items: fallback.items.map((item, index) => ({ ...item, priceMin: selected[index].treatment.price_min, priceMax: selected[index].treatment.price_max })),
-    });
+    }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     const known = error instanceof ConsultInputError;
     return NextResponse.json({ error: known ? error.message : "추천 자료를 불러오지 못했습니다. 잠시 후 다시 시도해주세요." }, { status: known ? error.status : 500 });

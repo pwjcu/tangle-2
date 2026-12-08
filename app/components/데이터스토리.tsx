@@ -102,7 +102,7 @@ export default function DataStorySection() {
         <div className="border-t border-[var(--hairline)] pt-16 sm:pt-24">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="eyebrow">SMART PREVENTION</p>
+              <p className="eyebrow">SMART PREVENTION · 예시 시뮬레이션</p>
               <h2 className="mt-4 text-[1.9rem] font-extrabold leading-[1.2] tracking-[-0.04em] text-[var(--color-carbon)] sm:text-[2.6rem] lg:text-[3rem]">
                 불필요한 시술과 과잉 진료,<br />
                 상담 전에 미리

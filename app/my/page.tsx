@@ -77,7 +77,7 @@ const myCopy: Record<SupportedLanguage, MyPageCopy> = {
     alerts: {
       loadFail: "제안 데이터를 불러오지 못했습니다.",
       noHistory: "등록된 요청 이력이 없습니다",
-      selected: (hospitalName) => `'${hospitalName}' 제안을 선택했습니다. 실제 예약 연결 단계는 다음 리팩토링에서 이어집니다.`,
+      selected: (hospitalName) => `'${hospitalName}' 제안을 선택했습니다. 예약 안내를 확인해 병원에 직접 문의해 주세요.`,
     },
   },
   en: {

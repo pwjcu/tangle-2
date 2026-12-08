@@ -21,9 +21,9 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "추천 병원", url: "/clinics", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "병원 탐색", url: "/clinics", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
       { name: "탱글 AI 상담", url: "/ai", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
-      { name: "시술 가격", url: "/prices", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "가격표", url: "/prices", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
     ],
   };
 }

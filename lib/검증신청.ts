@@ -43,7 +43,16 @@ export function parseApplication(body: Record<string, unknown>): Application | s
   const email = typeof body.contact_email === "string" && body.contact_email.trim() ? body.contact_email.trim() : null;
   if (email && (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) return "이메일 주소를 확인해 주세요.";
   const website = typeof body.website === "string" && body.website.trim() ? body.website.trim() : null;
-  if (website && (website.length > 300 || !/^https?:\/\//i.test(website))) return "홈페이지 주소는 https:// 로 시작해야 해요.";
+  if (website) {
+    let validHttps = false;
+    try {
+      const parsed = new URL(website);
+      validHttps = parsed.protocol === "https:" && Boolean(parsed.hostname);
+    } catch {
+      validHttps = false;
+    }
+    if (website.length > 300 || !validHttps) return "홈페이지 주소는 https:// 로 시작해야 해요.";
+  }
   if (typeof body.performs_surgery !== "boolean") return "수술 여부를 선택해 주세요.";
   const raw = body.declarations && typeof body.declarations === "object" ? body.declarations as Record<string, unknown> : {};
   const needed = declarationItems.filter((item) => !item.surgeryOnly || body.performs_surgery);

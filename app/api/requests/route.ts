@@ -1,3 +1,4 @@
+import { ConsultInputError } from "../../../lib/상담입력검증";
 import { boundedText, positivePrice } from "../../../lib/견적권한";
 import { isSameOrigin, quoteAccess, quoteResponse, readQuoteBody } from "../../../lib/견적서버";
 import { treatmentCategories } from "../../../lib/siteContent";
@@ -22,5 +23,8 @@ export async function POST(request: Request) {
     });
     if (error) return quoteResponse({ error: "요청을 저장하지 못했습니다. 입력 내용은 그대로 남아 있습니다." }, 503);
     return quoteResponse({ ok: true }, 201);
-  } catch { return quoteResponse({ error: "요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요." }, 400); }
+  } catch (error) {
+    const known = error instanceof ConsultInputError;
+    return quoteResponse({ error: known ? error.message : "요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요." }, known ? error.status : 400);
+  }
 }

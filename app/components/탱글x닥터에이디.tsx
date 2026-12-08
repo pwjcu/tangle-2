@@ -9,13 +9,14 @@ export default function TangleXDrAidee({ variant = "feature", placement }: Props
 
   if (variant === "strip") {
     return (
-      <aside aria-label="탱글 파트너 브랜드" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[rgba(32,34,31,0.08)] bg-white/70 px-4 py-3 text-xs">
-        <div className="flex flex-wrap items-center gap-3">
+      <aside aria-label="탱글 운영진 브랜드 광고" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--hairline)] bg-white/80 px-4 py-3 text-xs">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="rounded-full bg-[var(--sand)] px-2 py-0.5 text-[10px] font-bold tracking-wide text-[var(--color-muted)]">광고</span>
           <span className="flex -space-x-2" aria-hidden="true">
             {drAideePartner.models.map((model) => <Image key={model.src} src={model.src} alt="" width={64} height={64} className="h-8 w-8 rounded-full border-2 border-white object-cover object-top" />)}
           </span>
           <strong className="text-[14px] font-normal text-[var(--color-carbon)]">탱글 × <span className="font-draidee text-[15px]">Doctor Aidee</span></strong>
-          <span className="text-[var(--color-muted)]">{drAideePartner.tagline}</span>
+          <span className="text-[var(--color-muted)]">{drAideePartner.tagline} · 운영진 브랜드</span>
         </div>
         {href && <a href={href} target="_blank" rel="sponsored noopener noreferrer" className="font-semibold text-[var(--color-carbon)] underline underline-offset-4">공식몰 보기 ↗</a>}
       </aside>
@@ -31,10 +32,14 @@ export default function TangleXDrAidee({ variant = "feature", placement }: Props
   );
 
   return (
-    <aside aria-label="탱글 파트너 브랜드" className="mx-auto max-w-[1080px]">
-      <div className="overflow-hidden rounded-[24px] border border-[rgba(32,34,31,0.08)] bg-white sm:rounded-[32px]">
+    <aside aria-label="탱글 운영진 브랜드 광고" className="mx-auto max-w-[1080px]">
+      <div className="mb-2 flex items-center gap-2 px-1 text-[11px] font-medium text-[var(--color-muted)]">
+        <span className="rounded-full bg-[var(--sand)] px-2 py-0.5 text-[10px] font-bold text-[var(--color-carbon)]">AD · 광고</span>
+        <span>{drAideePartner.disclosure}</span>
+      </div>
+      <div className="overflow-hidden rounded-[24px] border border-[var(--hairline)] bg-white sm:rounded-[32px]">
         {href ? <a href={href} target="_blank" rel="sponsored noopener noreferrer" aria-label={`${drAideePartner.name} 공식몰 열기`} className="block hover:opacity-95">{images}</a> : images}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[rgba(32,34,31,0.06)] px-5 py-5 sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--hairline)] px-5 py-5 sm:px-8">
           <div>
             <p className="text-xl font-semibold tracking-[-0.03em] text-[var(--color-carbon)] sm:text-2xl">{drAideePartner.tagline}</p>
             <p className="mt-1 text-sm text-[var(--color-muted)]">{drAideePartner.product}</p>
@@ -42,9 +47,6 @@ export default function TangleXDrAidee({ variant = "feature", placement }: Props
           {href && <a href={href} target="_blank" rel="sponsored noopener noreferrer" className="inline-flex w-full items-center justify-center rounded-full bg-[var(--color-carbon)] px-6 py-3 text-sm font-semibold text-white hover:opacity-90 sm:w-auto">공식몰에서 보기 ↗</a>}
         </div>
       </div>
-      <p className="mt-2 flex flex-wrap items-center gap-x-2 px-1 text-[11px] leading-5 text-[var(--color-muted)]">
-        <span>{drAideePartner.disclosure}</span>
-      </p>
     </aside>
   );
 }

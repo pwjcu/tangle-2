@@ -35,10 +35,16 @@ export default function AppBridge() {
 
     void cap.Plugins?.StatusBar?.setStyle?.({ style: "LIGHT" }).catch(() => {});
     void cap.Plugins?.StatusBar?.setBackgroundColor?.({ color: "#ffffff" }).catch(() => {});
-    void cap.Plugins?.SplashScreen?.hide?.({ fadeOutDuration: 250 }).catch(() => {});
+    const hideSplash = () => void cap.Plugins?.SplashScreen?.hide?.({ fadeOutDuration: 220 }).catch(() => {});
+    hideSplash();
+    const fallbackTimer = window.setTimeout(hideSplash, 1500);
 
     let handle: { remove: () => Promise<void> } | null = null;
     void cap.Plugins?.App?.addListener?.("backButton", ({ canGoBack }) => {
+      if (document.querySelector('[role="dialog"]')) {
+        window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+        return;
+      }
       if (canGoBack && window.location.pathname !== "/") {
         window.history.back();
       } else {
@@ -49,6 +55,7 @@ export default function AppBridge() {
     }).catch(() => {});
 
     return () => {
+      window.clearTimeout(fallbackTimer);
       void handle?.remove?.().catch(() => {});
     };
   }, []);

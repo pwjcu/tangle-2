@@ -22,23 +22,25 @@ workflows:
           cd mobile
           npm ci || npm install
           npx cap sync android
-      - name: Configure Android release signing (when keystore is provided)
+      - name: Configure Android release signing (required for Play Store release)
         script: |
-          if [ -n "${CM_KEYSTORE:-}" ]; then
-            echo "$CM_KEYSTORE" | base64 --decode > mobile/android/app/upload-keystore.jks
-            cat <<EOF > mobile/android/key.properties
+          if [ -z "${CM_KEYSTORE:-}" ] || [ -z "${CM_KEYSTORE_PASSWORD:-}" ] || [ -z "${CM_KEY_ALIAS:-}" ] || [ -z "${CM_KEY_PASSWORD:-}" ]; then
+            echo "ERROR: android_signing environment variables (CM_KEYSTORE, CM_KEYSTORE_PASSWORD, CM_KEY_ALIAS, CM_KEY_PASSWORD) are required for Play Store release builds." >&2
+            exit 1
+          fi
+          echo "$CM_KEYSTORE" | base64 --decode > mobile/android/app/upload-keystore.jks
+          cat <<EOF > mobile/android/key.properties
           storePassword=$CM_KEYSTORE_PASSWORD
           keyPassword=$CM_KEY_PASSWORD
           keyAlias=$CM_KEY_ALIAS
           storeFile=upload-keystore.jks
           EOF
-          fi
       - name: Build Android App Bundle (.aab)
         script: |
           cd mobile/android
           sed -i 's/\r$//' gradlew
           chmod +x gradlew
-          ./gradlew bundleRelease --no-daemon
+          ./gradlew bundleRelease -PversionCode=${BUILD_NUMBER:-1} -PversionName=1.0.${BUILD_NUMBER:-0} --no-daemon
     artifacts:
       - mobile/android/app/build/outputs/bundle/release/*.aab
       - mobile/android/app/build/outputs/mapping/release/mapping.txt

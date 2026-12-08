@@ -35,7 +35,7 @@ export default function SiteHeader({ right }: { right?: React.ReactNode }) {
 
   return (
     <>
-    <header className="glass-bar sticky top-0 z-40">
+    <header className="glass-bar sticky top-0 z-40 pt-[env(safe-area-inset-top)]">
       <div className="shell flex h-16 items-center justify-between gap-3">
         <TangleLogo />
         <nav aria-label="주 메뉴" className="hidden items-center gap-1 lg:flex">
@@ -55,7 +55,7 @@ export default function SiteHeader({ right }: { right?: React.ReactNode }) {
     </header>
 
       {open && (
-        <div id="site-menu" className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-[var(--cream)] lg:hidden">
+        <div id="site-menu" role="dialog" aria-modal="true" aria-label={key === "ko" ? "전체 메뉴" : "All menu"} className="fixed inset-x-0 bottom-0 top-[calc(4rem+env(safe-area-inset-top))] z-[60] overflow-y-auto bg-[var(--cream)] lg:hidden">
           <nav aria-label={key === "ko" ? "전체 메뉴" : "All menu"} className="shell grid gap-8 pb-28 pt-6">
             {menuGroups[key].map((group) => (
               <section key={group.title}>

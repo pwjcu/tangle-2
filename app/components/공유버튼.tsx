@@ -42,7 +42,7 @@ export default function ShareButton({ title, text, label = "공유하기", class
       }
       setStatus("주소창의 링크를 복사해 주세요");
     } catch (error) {
-      if (error instanceof Error && error.name === "AbortError") return;
+      if (error instanceof Error && (error.name === "AbortError" || /cancel/i.test(error.message))) return;
       setStatus("공유를 열지 못했어요");
     }
   };
