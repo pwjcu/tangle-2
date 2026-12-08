@@ -34,7 +34,7 @@ export default function AppBridge() {
     document.documentElement.dataset.nativeApp = "true";
 
     void cap.Plugins?.StatusBar?.setStyle?.({ style: "LIGHT" }).catch(() => {});
-    void cap.Plugins?.StatusBar?.setBackgroundColor?.({ color: "#f8f5f0" }).catch(() => {});
+    void cap.Plugins?.StatusBar?.setBackgroundColor?.({ color: "#ffffff" }).catch(() => {});
     void cap.Plugins?.SplashScreen?.hide?.({ fadeOutDuration: 250 }).catch(() => {});
 
     let handle: { remove: () => Promise<void> } | null = null;

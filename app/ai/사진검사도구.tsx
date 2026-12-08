@@ -19,7 +19,7 @@ const t = {
   note: { ko: "숨은 정보는 지우거나 바꿀 수 있어서, 흔적이 없다고 진짜라는 뜻은 아니에요. 전후 사진은 같은 조명·각도인지도 함께 보세요.", en: "Metadata can be removed or edited, so no traces does not prove a photo is real. Also compare lighting and angles in before/after photos.", zh: "隐藏信息可被删除或修改，没有痕迹不代表一定真实。也请比较前后照片的光线和角度。", ja: "メタデータは削除・変更できるため、痕跡がなくても本物とは限りません。前後写真の照明や角度も比べてください。", th: "ข้อมูลแฝงลบหรือแก้ได้ การไม่มีร่องรอยไม่ได้แปลว่าเป็นของจริง โปรดเทียบแสงและมุมของรูปก่อน-หลังด้วย" },
 } satisfies Record<string, Text>;
 
-const levelColor = { high: "bg-[var(--accent)]", mid: "bg-amber-400", low: "bg-[var(--brand)]", info: "bg-[#b8c0b9]" } as const;
+const levelColor = { high: "bg-[var(--signal)]", mid: "bg-amber-400", low: "bg-[var(--mint)]", info: "bg-[#9aa3ad]" } as const;
 
 /** 사진을 긴 변 768px JPEG로 줄입니다. 원본 메타데이터는 함께 지워집니다. */
 async function downscale(file: File): Promise<string> {
@@ -79,12 +79,12 @@ export default function PhotoTool({ L, language }: { L: (text: Text) => string; 
 
   return (
     <div className="mt-5">
-      <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[22px] border-2 border-dashed border-[#cfdcc9] bg-[var(--cream)] px-6 py-10 text-center hover:border-[var(--brand)]">
+      <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[22px] border-2 border-dashed border-[var(--hairline)] bg-[var(--cream)] px-6 py-10 text-center hover:border-[var(--mint)]">
         <span className="text-[16px] font-bold text-[var(--brand)]">{L(t.pick)}</span>
         <span className="text-[13px] text-[var(--color-muted)]">{L(t.local)}</span>
         <input type="file" accept="image/*" className="sr-only" onChange={(event) => void pick(event.target.files?.[0])} />
       </label>
-      {error && <p role="alert" className="mt-4 text-[14px] text-[var(--accent)]">{error}</p>}
+      {error && <p role="alert" className="mt-4 text-[14px] text-[var(--signal)]">{error}</p>}
 
       {check && (
         <article className="mt-6 grid gap-6 rounded-[22px] bg-[var(--cream)] p-5 sm:grid-cols-[180px_1fr] sm:p-7">
@@ -102,7 +102,7 @@ export default function PhotoTool({ L, language }: { L: (text: Text) => string; 
                 {L(t.consent)}
               </GlassCheckbox>
               <button type="button" disabled={!consent || loading} onClick={() => void askAI()} className="action-secondary mt-3 disabled:opacity-40">{loading ? "…" : `✦ ${L(t.deeper)}`}</button>
-              {aiError && <p role="alert" className="mt-3 text-[13px] text-[var(--accent)]">{aiError}</p>}
+              {aiError && <p role="alert" className="mt-3 text-[13px] text-[var(--signal)]">{aiError}</p>}
               {ai && (
                 <div className="mt-4 rounded-2xl bg-white p-4">
                   <p className="text-[11px] font-bold tracking-wider text-[var(--accent)]">✦ TANGLE AI</p>

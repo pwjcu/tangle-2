@@ -2,7 +2,7 @@
   "appId": "kr.tangle.app",
   "appName": "탱글",
   "webDir": "www",
-  "backgroundColor": "#f8f5f0",
+  "backgroundColor": "#ffffff",
   "server": {
     "url": "https://tangle.kr/?source=app",
     "cleartext": false,
@@ -12,12 +12,12 @@
   "ios": {
     "contentInset": "automatic",
     "preferredContentMode": "mobile",
-    "backgroundColor": "#f8f5f0",
+    "backgroundColor": "#ffffff",
     "allowsLinkPreview": false,
     "limitsNavigationsToAppBoundDomains": false
   },
   "android": {
-    "backgroundColor": "#f8f5f0",
+    "backgroundColor": "#ffffff",
     "allowMixedContent": false,
     "captureInput": true,
     "webContentsDebuggingEnabled": false
@@ -26,7 +26,7 @@
     "SplashScreen": {
       "launchShowDuration": 1200,
       "launchAutoHide": true,
-      "backgroundColor": "#f8f5f0",
+      "backgroundColor": "#ffffff",
       "androidScaleType": "CENTER_CROP",
       "showSpinner": false,
       "splashFullScreen": false,
@@ -34,7 +34,7 @@
     },
     "StatusBar": {
       "style": "LIGHT",
-      "backgroundColor": "#f8f5f0",
+      "backgroundColor": "#ffffff",
       "overlaysWebView": false
     }
   }

@@ -10,7 +10,7 @@ import TangleLogo from "./components/탱글로고";
 import TangleXDrAidee from "./components/탱글x닥터에이디";
 import FooterPartnerStrip from "./components/푸터파트너띠";
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#f8f5f0" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffffff" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://tangle.kr"),
@@ -52,8 +52,11 @@ export default function RootLayout({
         <LanguageProvider>
           {children}
           <footer className="shell pb-28 pt-8 text-sm text-[var(--color-muted)]">
-            <div className="flex flex-wrap items-center justify-between gap-5 border-t border-[var(--color-silver-mist)] pt-6">
-              <TangleLogo size="sm" />
+            <div className="flex flex-wrap items-center justify-between gap-5 border-t border-[var(--hairline)] pt-6">
+              <div>
+                <TangleLogo size="sm" />
+                <p className="mt-1.5 text-[12px] font-medium text-[var(--color-muted)]">탱글한 너를 위한 투명한 의료 기준</p>
+              </div>
               <nav aria-label="서비스 바로가기" className="flex flex-wrap gap-x-5 gap-y-3">
                 <Link href="/clinics?category=skin">피부과</Link>
                 <Link href="/clinics?category=surgery">성형외과</Link>

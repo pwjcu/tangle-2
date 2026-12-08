@@ -72,8 +72,8 @@ export default function PrivacyPage() {
             <section key={section.title}>
               <h2 className="text-[18px] font-bold text-[var(--color-carbon)]">{section.title}</h2>
               {section.body.map((block, index) => Array.isArray(block)
-                ? <ul key={index} className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-7 text-[#4d5c52]">{block.map((line) => <li key={line}>{line}</li>)}</ul>
-                : <p key={index} className="mt-3 text-[15px] leading-7 text-[#4d5c52]">{block}</p>)}
+                ? <ul key={index} className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-7 text-[var(--color-muted)]">{block.map((line) => <li key={line}>{line}</li>)}</ul>
+                : <p key={index} className="mt-3 text-[15px] leading-7 text-[var(--color-muted)]">{block}</p>)}
             </section>
           ))}
         </div>

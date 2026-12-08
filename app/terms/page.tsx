@@ -47,7 +47,7 @@ export default function TermsPage() {
           {articles.map((article) => (
             <section key={article.title}>
               <h2 className="text-[17px] font-bold text-[var(--color-carbon)]">{article.title}</h2>
-              {article.body.map((line) => <p key={line} className="mt-2 text-[15px] leading-7 text-[#4d5c52]">{line}</p>)}
+              {article.body.map((line) => <p key={line} className="mt-2 text-[15px] leading-7 text-[var(--color-muted)]">{line}</p>)}
             </section>
           ))}
           <p className="text-[14px] text-[var(--color-muted)]">시행일: {EFFECTIVE} · 운영: 탱글 (대표 전치욱) · 문의: hwaranguk@gmail.com</p>

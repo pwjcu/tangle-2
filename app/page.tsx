@@ -10,7 +10,7 @@ import type { SupportedLanguage } from "../lib/i18n";
 import { displayCategoryName, treatmentCategories } from "../lib/siteContent";
 import HomeExplore from "./components/홈탐색";
 import DataStorySection from "./components/데이터스토리";
-import LiquidGlassPrism from "./components/리퀴드프리즘";
+import LiquidPreviewCard from "./components/리퀴드프리뷰카드";
 import { globalGuideCopy } from "../lib/글로벌가이드";
 import { useLanguage } from "./components/LanguageProvider";
 import Arrow from "./components/화살표";
@@ -28,7 +28,7 @@ const homeContent: Record<
 > = {
   ko: {
     heroEyebrow: "광고 없는 병원 정보",
-    heroTitle: ["병원 가기 전,", "탱글에서 먼저", "확인하세요."],
+    heroTitle: ["병원 가기 전,", "탱글에서 먼저", "확인하세요"],
     heroBody:
       "광고 없이 선별한 피부·성형·치과 병원 정보와 서울 병원의 규격별 공개 시술 가격을 한눈에 비교하세요.",
     secondaryCta: "시술 가격 비교하기",
@@ -209,8 +209,8 @@ export default function Home() {
               </div>
               <p className="cta-note"><span>Free</span><span>No sign-up</span><span>No paid rankings</span></p>
             </div>
-            <div className="relative mx-auto aspect-square w-full max-w-[320px] sm:max-w-[380px]">
-              <LiquidGlassPrism className="h-full w-full" />
+            <div>
+              <LiquidPreviewCard />
             </div>
           </section>
         )}
@@ -263,17 +263,17 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4. 외국인 환자 안내 (불필요한 대형 배너 대신 단정한 다크 글라스 스트립) */}
+        {/* 4. 외국인 환자 안내 (옵시디언 다크 글라스 스트립) */}
         <section className="shell max-w-[1180px] pb-16 lg:pb-24" aria-labelledby="global-title">
           <div className="flex flex-col justify-between gap-6 rounded-[30px] bg-[var(--brand)] px-6 py-9 text-white sm:px-10 sm:py-11 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
-              <p className="text-[12px] font-semibold tracking-[0.12em] text-[#f3b3a6]">GLOBAL PATIENTS · EN · 中文 · 日本語 · ไทย</p>
+              <p className="text-[12px] font-semibold tracking-[0.12em] text-[#67f0df]">GLOBAL PATIENTS · EN · 中文 · 日本語 · ไทย</p>
               <h2 id="global-title" className="mt-3 whitespace-pre-line text-[1.6rem] font-bold leading-snug tracking-[-0.03em] sm:text-[2.1rem]">
                 {globalGuideCopy.title[language]}
               </h2>
               <p className="mt-3 text-[15px] leading-7 text-white/80">{globalGuideCopy.intro[language]}</p>
             </div>
-            <Link href="/global" className="inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 text-[15px] font-semibold text-[var(--brand)] transition hover:bg-[#f2f0ea]">
+            <Link href="/global" className="inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 text-[15px] font-semibold text-[var(--brand)] transition hover:bg-[var(--sand)]">
               {t("nav.global")}<Arrow />
             </Link>
           </div>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#f8f5f0" />
+  <meta name="theme-color" content="#ffffff" />
   <title>탱글</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -14,8 +14,8 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: #f8f5f0;
-      color: #1d1f1c;
+      background: #ffffff;
+      color: #111315;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       text-align: center;
     }
@@ -25,25 +25,17 @@
       height: 72px;
       margin: 0 auto 20px;
       border-radius: 20px;
-      background: #173a31;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 12px 24px -12px rgba(23, 58, 49, 0.45);
-    }
-    .dot {
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      background: #e8624f;
+      overflow: hidden;
+      box-shadow: 0 14px 28px -12px rgba(17, 19, 21, 0.35);
     }
     h1 { font-size: 22px; font-weight: 700; margin: 0 0 10px; letter-spacing: -0.03em; }
-    p { font-size: 15px; line-height: 1.6; color: rgba(29, 31, 28, 0.7); margin: 0 0 24px; }
+    p { font-size: 15px; line-height: 1.6; color: #555d66; margin: 0 0 24px; }
     button {
       width: 100%;
       min-height: 52px;
       border: 0;
       border-radius: 999px;
-      background: #173a31;
+      background: #111315;
       color: #ffffff;
       font-size: 15px;
       font-weight: 600;
@@ -54,7 +46,26 @@
 </head>
 <body>
   <main>
-    <div class="badge" aria-hidden="true"><span class="dot"></span></div>
+    <div class="badge" aria-hidden="true">
+      <svg width="72" height="72" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="m" x1="12" y1="14" x2="54" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#67F0DF"/>
+            <stop offset="55%" stop-color="#00C4B4"/>
+            <stop offset="100%" stop-color="#009688"/>
+          </linearGradient>
+          <linearGradient id="g" x1="20" y1="22" x2="44" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+            <stop offset="100%" stop-color="#DFFBF7" stop-opacity="0.86"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="18" fill="#111315"/>
+        <path d="M16 23.5C16 19.3579 19.3579 16 23.5 16H40.5C44.6421 16 48 19.3579 48 23.5C48 27.6421 44.6421 31 40.5 31H23.5C19.3579 31 16 27.6421 16 23.5Z" fill="url(#m)"/>
+        <path d="M32 23.5C36.4183 23.5 40 27.0817 40 31.5V41C40 45.4183 36.4183 49 32 49C27.5817 49 24 45.4183 24 41V31.5C24 27.0817 27.5817 23.5 32 23.5Z" fill="url(#g)"/>
+        <circle cx="32" cy="31" r="4.2" fill="#00C4B4" fill-opacity="0.34"/>
+        <circle cx="32" cy="31" r="2.2" fill="#FFFFFF"/>
+      </svg>
+    </div>
     <h1>인터넷 연결을 확인해 주세요</h1>
     <p>네트워크 연결이 불안정하여 탱글 화면을 불러오지 못했습니다. 연결 상태를 확인한 뒤 다시 시도해 주세요.</p>
     <button type="button" onclick="window.location.href='https://tangle.kr/?source=app'">다시 시도</button>

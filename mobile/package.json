@@ -7,7 +7,7 @@
     "sync": "cap sync",
     "sync:android": "cap sync android",
     "sync:ios": "cap sync ios",
-    "assets": "capacitor-assets generate --ios --android --iconBackgroundColor \"#173a31\" --iconBackgroundColorDark \"#173a31\" --splashBackgroundColor \"#f8f5f0\" --splashBackgroundColorDark \"#173a31\""
+    "assets": "capacitor-assets generate --ios --android --iconBackgroundColor \"#111315\" --iconBackgroundColorDark \"#111315\" --splashBackgroundColor \"#ffffff\" --splashBackgroundColorDark \"#111315\""
   },
   "dependencies": {
     "@capacitor/android": "^7.4.0",

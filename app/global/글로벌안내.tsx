@@ -75,25 +75,25 @@ export default function GlobalGuide() {
       </section>
 
       <div className="shell space-y-10">
-        <section className="grid gap-4 rounded-[28px] border border-[#dce8df] bg-white p-5 sm:grid-cols-2 sm:p-7" aria-label={L(copy.planQuestion)}>
+        <section className="grid gap-4 rounded-[28px] border border-[var(--hairline)] bg-white p-5 sm:grid-cols-2 sm:p-7" aria-label={L(copy.planQuestion)}>
           <fieldset>
-            <legend className="text-sm font-semibold text-[#304a3a]">{L(copy.planQuestion)}</legend>
+            <legend className="text-sm font-semibold text-[var(--color-carbon)]">{L(copy.planQuestion)}</legend>
             <div className="mt-3 grid gap-2">
-              {(["skin", "surgery"] as const).map((value) => <button key={value} type="button" aria-pressed={plan === value} onClick={() => setPlan(value)} className={`rounded-2xl border px-4 py-3 text-left text-sm font-medium ${plan === value ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[#e0e6db] text-[#4c604d] hover:bg-[#f3f6ee]"}`}>{L(copy.plans[value])}</button>)}
+              {(["skin", "surgery"] as const).map((value) => <button key={value} type="button" aria-pressed={plan === value} onClick={() => setPlan(value)} className={`rounded-2xl border px-4 py-3 text-left text-sm font-medium ${plan === value ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[var(--hairline)] text-[var(--color-muted)] hover:bg-[var(--cream)]"}`}>{L(copy.plans[value])}</button>)}
             </div>
           </fieldset>
           <fieldset>
-            <legend className="text-sm font-semibold text-[#304a3a]">{L(copy.stayQuestion)}</legend>
+            <legend className="text-sm font-semibold text-[var(--color-carbon)]">{L(copy.stayQuestion)}</legend>
             <div className="mt-3 grid gap-2">
-              {(["short", "long"] as const).map((value) => <button key={value} type="button" aria-pressed={stay === value} onClick={() => setStay(value)} className={`rounded-2xl border px-4 py-3 text-left text-sm font-medium ${stay === value ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[#e0e6db] text-[#4c604d] hover:bg-[#f3f6ee]"}`}>{L(copy.stays[value])}</button>)}
+              {(["short", "long"] as const).map((value) => <button key={value} type="button" aria-pressed={stay === value} onClick={() => setStay(value)} className={`rounded-2xl border px-4 py-3 text-left text-sm font-medium ${stay === value ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[var(--hairline)] text-[var(--color-muted)] hover:bg-[var(--cream)]"}`}>{L(copy.stays[value])}</button>)}
             </div>
           </fieldset>
         </section>
 
         <div className="grid gap-4 md:grid-cols-2">
           {globalGuideSections.map((section) => (
-            <section key={section.id} aria-labelledby={`section-${section.id}`} className="rounded-[24px] border border-[#dde6da] bg-white p-5 sm:p-6">
-              <h2 id={`section-${section.id}`} className="text-lg font-semibold text-[#2f4a3a]">{L(section.title)}</h2>
+            <section key={section.id} aria-labelledby={`section-${section.id}`} className="rounded-[24px] border border-[var(--hairline)] bg-white p-5 sm:p-6">
+              <h2 id={`section-${section.id}`} className="text-lg font-bold text-[var(--color-carbon)]">{L(section.title)}</h2>
               <ul className="mt-4 space-y-2">
                 {tipsFor(section, plan, stay).map((tip) => {
                   const id = `${section.id}:${tip.text.ko}`;
@@ -103,9 +103,9 @@ export default function GlobalGuide() {
                       <GlassCheckbox
                         checked={isChecked}
                         onChange={() => setChecked(toggle(checked, id))}
-                        className="rounded-xl px-2 py-2 text-[14px] leading-6 text-[#3f5138] hover:bg-[#f6f9f3]"
+                        className="rounded-xl px-2 py-2 text-[14px] leading-6 text-[var(--color-carbon)] hover:bg-[var(--cream)]"
                       >
-                        <span className={isChecked ? "text-[#9aa595] line-through" : ""}>{L(tip.text)}</span>
+                        <span className={isChecked ? "text-[var(--color-muted-light)] line-through" : ""}>{L(tip.text)}</span>
                       </GlassCheckbox>
                     </li>
                   );
@@ -114,35 +114,35 @@ export default function GlobalGuide() {
             </section>
           ))}
         </div>
-        <p className="-mt-6 text-xs text-[#7c8778]">{L(copy.checklistHint)}</p>
+        <p className="-mt-6 text-xs text-[var(--color-muted)]">{L(copy.checklistHint)}</p>
 
-        <section aria-labelledby="staff-title" className="rounded-[28px] border border-[#d3e6df] bg-[#eef7f1] p-5 sm:p-7">
-          <h2 id="staff-title" className="text-xl font-semibold text-[#243f33]">{L(copy.staffTitle)}</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#4f5f55]">{L(copy.staffIntro)}</p>
+        <section aria-labelledby="staff-title" className="rounded-[28px] border border-[#c8f2ec] bg-[var(--brand-soft)] p-5 sm:p-7">
+          <h2 id="staff-title" className="text-xl font-bold text-[var(--color-carbon)]">{L(copy.staffTitle)}</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--color-muted)]">{L(copy.staffIntro)}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {visiblePhrases.map((phrase) => {
               const active = phrases.includes(phrase.id);
-              return <button key={phrase.id} type="button" aria-pressed={active} onClick={() => setPhrases(toggle(phrases, phrase.id))} className={`rounded-full border px-4 py-2 text-left text-sm ${active ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[#cfe0d6] bg-white text-[#3f5138] hover:bg-[#f6faf7]"}`}>{L(phrase.text)}</button>;
+              return <button key={phrase.id} type="button" aria-pressed={active} onClick={() => setPhrases(toggle(phrases, phrase.id))} className={`rounded-full border px-4 py-2 text-left text-sm ${active ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[var(--hairline)] bg-white text-[var(--color-carbon)] hover:border-[var(--mint)]"}`}>{L(phrase.text)}</button>;
             })}
           </div>
-          <button type="button" onClick={() => setShowCard(true)} disabled={!selectedPhrases.length} className="mt-5 w-full rounded-2xl bg-[#243f33] px-6 py-4 text-base font-semibold text-white disabled:opacity-40 sm:w-auto">{L(copy.staffShow)} ({selectedPhrases.length})</button>
-          <Link href="/ai#translate" className="mt-3 block rounded-2xl border border-[var(--color-silver-mist)] bg-white px-5 py-4 text-[15px] font-semibold text-[var(--brand)] hover:bg-[var(--cream)]"><span className="mr-2 rounded-md bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-bold text-white">AI</span>{L({ ko: "원하는 문장이 없나요? AI 병원 번역으로 직접 써 보세요 →", en: "Need another sentence? Write it with the AI clinic interpreter →", zh: "没有想要的句子？用 AI 医院翻译自己写 →", ja: "必要な文がない？AIクリニック通訳で書いてみましょう →", th: "ไม่มีประโยคที่ต้องการ? ลองใช้ AI ล่ามคลินิก →" })}</Link>
-          {!selectedPhrases.length && <p className="mt-2 text-xs text-[#6b7867]">{L(copy.staffEmpty)}</p>}
+          <button type="button" onClick={() => setShowCard(true)} disabled={!selectedPhrases.length} className="mt-5 w-full rounded-2xl bg-[var(--brand)] px-6 py-4 text-base font-semibold text-white disabled:opacity-40 sm:w-auto">{L(copy.staffShow)} ({selectedPhrases.length})</button>
+          <Link href="/ai#translate" className="mt-3 block rounded-2xl border border-[var(--hairline)] bg-white px-5 py-4 text-[15px] font-semibold text-[var(--color-carbon)] hover:border-[var(--mint)]"><span className="mr-2 rounded-md bg-[var(--mint)] px-1.5 py-0.5 text-[10px] font-bold text-white">AI</span>{L({ ko: "원하는 문장이 없나요? AI 병원 번역으로 직접 써 보세요 →", en: "Need another sentence? Write it with the AI clinic interpreter →", zh: "没有想要的句子？用 AI 医院翻译自己写 →", ja: "必要な文がない？AIクリニック通訳で書いてみましょう →", th: "ไม่มีประโยคที่ต้องการ? ลองใช้ AI ล่ามคลินิก →" })}</Link>
+          {!selectedPhrases.length && <p className="mt-2 text-xs text-[var(--color-muted)]">{L(copy.staffEmpty)}</p>}
         </section>
 
         <section aria-labelledby="partners-title">
-          <h2 id="partners-title" className="text-2xl font-semibold text-[#2f4a3a]">{L(copy.partnersTitle)}</h2>
-          <p className="mt-2 text-sm text-[#6b7867]">{L(copy.partnersNote)}</p>
+          <h2 id="partners-title" className="text-2xl font-bold text-[var(--color-carbon)]">{L(copy.partnersTitle)}</h2>
+          <p className="mt-2 text-sm text-[var(--color-muted)]">{L(copy.partnersNote)}</p>
           <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {partnerClinics.map((clinic) => (
-              <article key={clinic.id} className="flex flex-col rounded-[24px] border border-[#dde6da] bg-white p-5 sm:p-6">
-                <h3 className="mt-3 text-lg font-semibold text-[#31492e]">{L(clinic.name)}</h3>
-                {language !== "ko" && <p className="text-xs text-[#8a9786]">{clinic.name.ko}</p>}
-                <p className="mt-2 text-sm text-[#65725c]">{L(clinic.area)}</p>
-                {clinic.doctor && <p className="mt-1 text-sm text-[#65725c]">{L(clinic.doctor)}</p>}
-                <p className="mt-3 flex-1 text-[14px] leading-6 text-[#3f5138]">{L(clinic.highlights)}</p>
+              <article key={clinic.id} className="flex flex-col rounded-[24px] border border-[var(--hairline)] bg-white p-5 sm:p-6">
+                <h3 className="mt-3 text-lg font-bold text-[var(--color-carbon)]">{L(clinic.name)}</h3>
+                {language !== "ko" && <p className="text-xs text-[var(--color-muted-light)]">{clinic.name.ko}</p>}
+                <p className="mt-2 text-sm text-[var(--color-muted)]">{L(clinic.area)}</p>
+                {clinic.doctor && <p className="mt-1 text-sm text-[var(--color-muted)]">{L(clinic.doctor)}</p>}
+                <p className="mt-3 flex-1 text-[14px] leading-6 text-[var(--color-carbon)]">{L(clinic.highlights)}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">
-                  {clinic.links.map((link) => <a key={link.url} href={link.url} target={link.kind === "phone" ? undefined : "_blank"} rel="noopener noreferrer" className={`rounded-full px-3 py-1.5 text-xs font-semibold ${link.kind === "whatsapp" || link.kind === "booking" ? "bg-[var(--brand)] text-white hover:bg-[#0f2b24]" : "border border-[#cfe0d6] text-[#2f5544] hover:bg-[#eef6f1]"}`}>{L(partnerLinkLabels[link.kind])}{link.note ? ` (${L(link.note)})` : ""} ↗</a>)}
+                  {clinic.links.map((link) => <a key={link.url} href={link.url} target={link.kind === "phone" ? undefined : "_blank"} rel="noopener noreferrer" className={`rounded-full px-3 py-1.5 text-xs font-semibold ${link.kind === "whatsapp" || link.kind === "booking" ? "bg-[var(--brand)] text-white hover:bg-[var(--brand-hover)]" : "border border-[var(--hairline)] text-[var(--color-carbon)] hover:border-[var(--mint)] hover:bg-[var(--brand-soft)]"}`}>{L(partnerLinkLabels[link.kind])}{link.note ? ` (${L(link.note)})` : ""} ↗</a>)}
                 </div>
               </article>
             ))}
@@ -160,14 +160,14 @@ export default function GlobalGuide() {
         <div role="dialog" aria-modal="true" aria-label={L(copy.staffTitle)} className="fixed inset-0 z-50 overflow-y-auto bg-white p-5 sm:p-10">
           <div className="mx-auto max-w-3xl">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-sm font-semibold text-[#4a705d]">외국인 환자입니다 · {L(copy.staffTitle)}</p>
-              <button type="button" onClick={() => setShowCard(false)} autoFocus className="rounded-full border border-[#cfe0d6] px-5 py-2 text-sm font-semibold">{L(copy.staffClose)}</button>
+              <p className="text-sm font-semibold text-[#007a6e]">외국인 환자입니다 · {L(copy.staffTitle)}</p>
+              <button type="button" onClick={() => setShowCard(false)} autoFocus className="rounded-full border border-[var(--hairline)] px-5 py-2 text-sm font-semibold">{L(copy.staffClose)}</button>
             </div>
             <ol className="mt-6 space-y-5">
               {selectedPhrases.map((phrase) => (
-                <li key={phrase.id} className="rounded-3xl border border-[#dce8df] p-5 sm:p-7">
-                  <p lang="ko" className="text-[1.6rem] font-semibold leading-snug text-[#1f2f27] sm:text-[2.2rem]">{phrase.text.ko}</p>
-                  {language !== "ko" && <p className="mt-3 text-base text-[#6b7867]">{L(phrase.text)}</p>}
+                <li key={phrase.id} className="rounded-3xl border border-[var(--hairline)] p-5 sm:p-7">
+                  <p lang="ko" className="text-[1.6rem] font-semibold leading-snug text-[var(--color-carbon)] sm:text-[2.2rem]">{phrase.text.ko}</p>
+                  {language !== "ko" && <p className="mt-3 text-base text-[var(--color-muted)]">{L(phrase.text)}</p>}
                 </li>
               ))}
             </ol>

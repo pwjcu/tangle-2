@@ -64,10 +64,10 @@ function readSavedIds(value: string): string[] {
 }
 
 const statusStyles: Record<ClinicStatus, string> = {
-  experience: "border-[#d3e6df] bg-[#eef7f1] text-[#285c48]",
-  confirm: "border-[#eadbb9] bg-[#fff8e7] text-[#7e5b1f]",
-  insufficient: "border-slate-200 bg-slate-50 text-slate-600",
-  withheld: "border-[#e1d9ed] bg-[#f5f1fa] text-[#685682]",
+  experience: "border-[#b8efe8] bg-[#e6f8f5] text-[#007a6e]",
+  confirm: "border-[#e5eaee] bg-[#f4f6f8] text-[#454d56]",
+  insufficient: "border-[#e5eaee] bg-[#f7f9fa] text-[#68737d]",
+  withheld: "border-[#e5eaee] bg-[#f7f9fa] text-[#68737d]",
 };
 
 function formatPhone(tel: string) {
@@ -171,18 +171,18 @@ export default function ClinicRecommendationsList() {
       </section>
       <section className="shell" aria-labelledby="search-heading">
         <div className="mb-5"><HospitalCategories selected={category} onSelect={id => updateFilters({ category: category === id ? "all" : id })} /></div>
-        <div className="rounded-[24px] border border-[var(--color-silver-mist)] bg-white p-5 sm:p-6">
+        <div className="rounded-[24px] border border-[var(--hairline)] bg-white p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="search-heading" className="text-lg font-semibold !leading-snug text-[#304a3a]">시술명, 병원명 또는 원장님 이름 검색</h2>
-            <button type="button" onClick={() => void share()} className="rounded-full border border-[#dce5da] px-4 py-2 text-xs font-semibold text-[#48654f] hover:bg-[#f4f7ef]">검색 결과 공유 ↗</button>
+            <h2 id="search-heading" className="text-lg font-semibold !leading-snug text-[var(--color-carbon)]">시술명, 병원명 또는 원장님 이름 검색</h2>
+            <button type="button" onClick={() => void share()} className="rounded-full border border-[var(--hairline)] px-4 py-2 text-xs font-semibold text-[var(--color-carbon)] hover:border-[var(--mint)] hover:bg-[var(--brand-soft)]">검색 결과 공유 ↗</button>
           </div>
           <form className="mt-4 flex gap-2" onSubmit={(event) => { event.preventDefault(); const data = new FormData(event.currentTarget); updateFilters({ q: String(data.get("q") ?? "").trim() }); }}>
             <label htmlFor="clinic-search" className="sr-only">시술, 병원, 원장 이름 검색</label>
-            <input key={query} id="clinic-search" name="q" type="search" defaultValue={query} maxLength={100} placeholder="예: 리쥬란, 김창식, 창피부과" className="min-w-0 flex-1 rounded-2xl border border-[#dce5da] bg-[var(--cream)] px-4 py-3 text-[16px] outline-none focus:border-[#719579] focus:ring-2 focus:ring-[#dce9d9]" />
-            <button className="rounded-2xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0f2b24]" type="submit">검색</button>
+            <input key={query} id="clinic-search" name="q" type="search" defaultValue={query} maxLength={100} placeholder="예: 리쥬란, 김창식, 창피부과" className="min-w-0 flex-1 rounded-2xl border border-[var(--hairline)] bg-[var(--cream)] px-4 py-3 text-[16px] outline-none focus:border-[var(--mint)] focus:ring-2 focus:ring-[var(--brand-soft)]" />
+            <button className="rounded-2xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-hover)]" type="submit">검색</button>
           </form>
-          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#edf0e9] pt-4">
-            <span className="text-xs font-medium text-[#6c7968]">정보 상태</span>
+          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[var(--hairline)] pt-4">
+            <span className="text-xs font-medium text-[var(--color-muted)]">정보 상태</span>
             <GlassSelect
               value={status}
               onChange={(value) => updateFilters({ status: value })}
@@ -193,22 +193,22 @@ export default function ClinicRecommendationsList() {
                 ...Object.entries(uiStatusLabels).map(([value, label]) => ({ value, label })),
               ]}
             />
-            <button type="button" aria-pressed={firsthandOnly} onClick={() => updateFilters({ firsthand: firsthandOnly ? null : "1" })} className={`rounded-full border px-3 py-2 text-sm ${firsthandOnly ? "border-[#c98f55] bg-[#fff1e2] text-[#7a4a1c]" : "border-[#e0e6db] text-[#647160]"}`}>상세 기록만</button>
-            <button type="button" aria-pressed={savedOnly} onClick={() => updateFilters({ saved: savedOnly ? null : "1" })} className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-sm ${savedOnly ? "border-[#78987a] bg-[#eff5e8] text-[var(--brand)]" : "border-[#e0e6db] text-[#647160]"}`}><BookmarkIcon filled={savedOnly} /> 저장한 항목 <span>{savedIds.length}</span></button>
-            {(query || category !== "all" || status !== "all" || savedOnly || firsthandOnly || focusedId) && <button type="button" onClick={() => router.replace(pathname, { scroll: false })} className="ml-auto rounded-lg px-3 py-2 text-xs font-semibold text-[#6c7968] underline underline-offset-4">필터 초기화</button>}
+            <button type="button" aria-pressed={firsthandOnly} onClick={() => updateFilters({ firsthand: firsthandOnly ? null : "1" })} className={`rounded-full border px-3 py-2 text-sm font-medium ${firsthandOnly ? "border-[var(--brand)] bg-[var(--brand)] text-white" : "border-[var(--hairline)] text-[var(--color-muted)] hover:border-[var(--brand)]"}`}>상세 기록만</button>
+            <button type="button" aria-pressed={savedOnly} onClick={() => updateFilters({ saved: savedOnly ? null : "1" })} className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-sm font-medium ${savedOnly ? "border-[var(--mint)] bg-[var(--brand-soft)] text-[#007a6e]" : "border-[var(--hairline)] text-[var(--color-muted)] hover:border-[var(--mint)]"}`}><BookmarkIcon filled={savedOnly} /> 저장한 항목 <span>{savedIds.length}</span></button>
+            {(query || category !== "all" || status !== "all" || savedOnly || firsthandOnly || focusedId) && <button type="button" onClick={() => router.replace(pathname, { scroll: false })} className="ml-auto rounded-lg px-3 py-2 text-xs font-semibold text-[var(--color-muted)] underline underline-offset-4">필터 초기화</button>}
           </div>
         </div>
 
-        <div className="mt-4 min-h-6 text-sm text-[#405b45]" role="status" aria-live="polite">{message}</div>
-        {shareFallback && <div className="mb-4 rounded-xl border border-[#dce5da] bg-white p-4"><label htmlFor="clinic-share-link" className="block text-sm font-medium">공유 링크</label><input id="clinic-share-link" readOnly value={shareFallback} onFocus={(event) => event.currentTarget.select()} className="mt-2 w-full rounded-lg border border-[#dce5da] p-3 text-sm" /><button type="button" onClick={() => setShareFallback("")} className="mt-2 text-sm underline">닫기</button></div>}
+        <div className="mt-4 min-h-6 text-sm text-[var(--mint)]" role="status" aria-live="polite">{message}</div>
+        {shareFallback && <div className="mb-4 rounded-xl border border-[var(--hairline)] bg-white p-4"><label htmlFor="clinic-share-link" className="block text-sm font-medium">공유 링크</label><input id="clinic-share-link" readOnly value={shareFallback} onFocus={(event) => event.currentTarget.select()} className="mt-2 w-full rounded-lg border border-[var(--hairline)] p-3 text-sm" /><button type="button" onClick={() => setShareFallback("")} className="mt-2 text-sm underline">닫기</button></div>}
         <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
-          <p className="text-sm font-medium text-[#42573f]" aria-live="polite">{query ? `“${query}” 검색 결과` : focusedId ? "공유된 항목" : savedOnly ? "저장한 항목" : "분야별 병원"} <strong className="ml-1 text-lg">{filtered.length}</strong><span className="ml-1 text-[#7c8778]">개</span></p>
+          <p className="text-sm font-medium text-[var(--color-carbon)]" aria-live="polite">{query ? `“${query}” 검색 결과` : focusedId ? "공유된 항목" : savedOnly ? "저장한 항목" : "분야별 병원"} <strong className="tabular-nums ml-1 text-lg">{filtered.length}</strong><span className="ml-1 text-[var(--color-muted)]">개</span></p>
         </div>
 
         {filtered.length === 0 ? (
-          <div className="rounded-[28px] border border-dashed border-[#cfdcc9] bg-white/60 px-6 py-16 text-center">
-            <h3 className="text-xl font-semibold !leading-snug text-[#42573f]">조건에 맞는 항목이 없습니다</h3>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#71806b]">{savedOnly ? "관심 있는 항목의 저장 버튼을 눌러 나만의 목록을 만들어 보세요." : "시술명이나 이름을 짧게 입력하거나 필터를 초기화해 보세요. 등록되지 않은 정보는 임의로 추천하지 않습니다."}</p>
+          <div className="rounded-[28px] border border-[var(--hairline)] bg-white px-6 py-16 text-center">
+            <h3 className="text-xl font-bold !leading-snug text-[var(--color-carbon)]">조건에 맞는 항목이 없습니다</h3>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[var(--color-muted)]">{savedOnly ? "관심 있는 항목의 저장 버튼을 눌러 나만의 목록을 만들어 보세요." : "시술명이나 이름을 짧게 입력하거나 필터를 초기화해 보세요. 등록되지 않은 정보는 임의로 추천하지 않습니다."}</p>
             <button type="button" onClick={() => router.replace(pathname, { scroll: false })} className="mt-6 rounded-full bg-[var(--brand)] px-6 py-3 text-sm font-semibold text-white">전체 {clinicRecommendations.length}개 항목 보기</button>
           </div>
         ) : (
@@ -218,32 +218,32 @@ export default function ClinicRecommendationsList() {
               const providers = firsthandOnly ? item.providers.filter((provider) => provider.experience) : item.providers;
               const experienceNotes = providers.filter((provider) => provider.experience);
               const consultationCheck = providers.some((provider) => !provider.experience) && clinicConsultationChecks[item.id];
-              return <article key={item.id} id={item.id} aria-labelledby={`title-${item.id}`} className="overflow-hidden rounded-[22px] border border-[var(--color-silver-mist)] bg-white">
+              return <article key={item.id} id={item.id} aria-labelledby={`title-${item.id}`} className="overflow-hidden rounded-[22px] border border-[var(--hairline)] bg-white">
                 <div className="p-5 sm:p-6">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2"><span className="text-[11px] font-semibold text-[#7b8b73]">{clinicCategoryLabels[item.category]}</span>{item.status !== "experience" && <span className={`rounded-full border px-2 py-1 text-[10px] font-semibold ${statusStyles[item.status]}`}>{uiStatusLabels[item.status]}</span>}</div>
-                    <button type="button" onClick={() => toggleSaved(item)} aria-label={`${item.title} ${isSaved ? "저장 해제" : "저장"}`} aria-pressed={isSaved} className={`-mr-2 -mt-2 shrink-0 rounded-full p-2.5 ${isSaved ? "bg-[#f0f5e9] text-[#507744]" : "text-[#929f89] hover:bg-[#f5f7f0]"}`}><BookmarkIcon filled={isSaved} /></button>
+                    <div className="flex flex-wrap items-center gap-2"><span className="text-[11px] font-semibold text-[var(--mint)]">{clinicCategoryLabels[item.category]}</span>{item.status !== "experience" && <span className={`rounded-full border px-2 py-1 text-[10px] font-semibold ${statusStyles[item.status]}`}>{uiStatusLabels[item.status]}</span>}</div>
+                    <button type="button" onClick={() => toggleSaved(item)} aria-label={`${item.title} ${isSaved ? "저장 해제" : "저장"}`} aria-pressed={isSaved} className={`-mr-2 -mt-2 shrink-0 rounded-full p-2.5 ${isSaved ? "bg-[var(--brand-soft)] text-[var(--mint)]" : "text-[var(--color-muted-light)] hover:bg-[var(--cream)]"}`}><BookmarkIcon filled={isSaved} /></button>
                   </div>
-                  <h3 id={`title-${item.id}`} className="mt-4 text-xl font-semibold !leading-snug text-[#31492e]">{item.title}</h3>
-                  <p className="mt-2 text-[14px] leading-6 text-[#5f6d63]">{item.summary}</p>
-                  {item.guide_href && <Link href={item.guide_href} className="mt-3 inline-block text-sm font-semibold text-[var(--brand)] underline underline-offset-4">자세히 보기 →</Link>}
+                  <h3 id={`title-${item.id}`} className="mt-4 text-xl font-bold !leading-snug text-[var(--color-carbon)]">{item.title}</h3>
+                  <p className="mt-2 text-[14px] leading-6 text-[var(--color-muted)]">{item.summary}</p>
+                  {item.guide_href && <Link href={item.guide_href} className="mt-3 inline-block text-sm font-semibold text-[var(--mint)] underline underline-offset-4">자세히 보기 →</Link>}
                   <div className="mt-5 space-y-4">
-                    {providers.map((provider, index) => <div key={`${provider.clinic}-${index}`} className={index ? "border-t border-[#eef1e9] pt-4" : ""}>
-                      <p className="flex flex-wrap items-center gap-2 text-[15px] font-semibold text-[#3f5138]">{provider.clinic ?? "병원 확인 중"}{provider.region && <span className="text-[13px] font-medium text-[#8a6a2b]">({provider.region})</span>}</p>
-                      {provider.doctors.length > 0 && <p className="mt-1 text-sm text-[#65725c]">{provider.doctors.map((name) => `${name} 원장`).join(" · ")}</p>}
-                      {provider.address ? <p className="mt-2 text-xs leading-5 text-[#829078]">주소: {provider.address}</p> : provider.location_hint && <p className="mt-2 text-xs leading-5 text-[#829078]">위치: {provider.location_hint}</p>}
+                    {providers.map((provider, index) => <div key={`${provider.clinic}-${index}`} className={index ? "border-t border-[var(--hairline)] pt-4" : ""}>
+                      <p className="flex flex-wrap items-center gap-2 text-[15px] font-semibold text-[var(--color-carbon)]">{provider.clinic ?? "병원 확인 중"}{provider.region && <span className="text-[13px] font-medium text-[var(--mint)]">({provider.region})</span>}</p>
+                      {provider.doctors.length > 0 && <p className="mt-1 text-sm text-[var(--color-muted)]">{provider.doctors.map((name) => `${name} 원장`).join(" · ")}</p>}
+                      {provider.address ? <p className="mt-2 text-xs leading-5 text-[var(--color-muted-light)]">주소: {provider.address}</p> : provider.location_hint && <p className="mt-2 text-xs leading-5 text-[var(--color-muted-light)]">위치: {provider.location_hint}</p>}
                       {provider.links?.length ? <div className="mt-2 flex flex-wrap gap-1.5">{provider.links.map((link) => <LinkChip key={link.url} href={link.url} label={link.kind === "phone" ? `전화 ${formatPhone(link.url)}` : partnerLinkLabels[link.kind].ko} />)}</div> : null}
-                      {provider.note && <p className="mt-2 text-xs leading-5 text-[#829078]">{provider.note}</p>}
+                      {provider.note && <p className="mt-2 text-xs leading-5 text-[var(--color-muted-light)]">{provider.note}</p>}
                       {partnerClinicById(provider.partner_id) && <div className="mt-3 flex flex-wrap gap-1.5">{partnerClinicById(provider.partner_id)!.links.map((link) => <LinkChip key={link.url} href={link.url} label={`${partnerLinkLabels[link.kind].ko}${link.note ? ` (${link.note.ko})` : ""}`} />)}</div>}
-                      {provider.clinic && <span className="mt-2 flex flex-wrap gap-3 text-xs font-medium text-[#507045]"><a href={`https://map.naver.com/p/search/${encodeURIComponent(provider.address ?? `${provider.region ? provider.region + " " : /대구|구리|경기|부산/.test(provider.location_hint ?? "") ? "" : "서울 "}${provider.clinic} ${provider.location_hint ?? ""}`.trim())}`} target="_blank" rel="noopener noreferrer" className="underline decoration-[#b2c2a6] underline-offset-4" aria-label={`${provider.clinic} 네이버 지도에서 보기, 새 창`}>네이버 지도 ↗</a><a href={`https://map.kakao.com/?q=${encodeURIComponent(provider.address ?? `${provider.region ?? ""} ${provider.clinic} ${provider.location_hint ?? ""}`.trim())}`} target="_blank" rel="noopener noreferrer" className="underline decoration-[#b2c2a6] underline-offset-4" aria-label={`${provider.clinic} 카카오맵에서 보기, 새 창`}>카카오맵 ↗</a></span>}
+                      {provider.clinic && <span className="mt-2 flex flex-wrap gap-3 text-xs font-medium text-[var(--color-carbon)]"><a href={`https://map.naver.com/p/search/${encodeURIComponent(provider.address ?? `${provider.region ? provider.region + " " : /대구|구리|경기|부산/.test(provider.location_hint ?? "") ? "" : "서울 "}${provider.clinic} ${provider.location_hint ?? ""}`.trim())}`} target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--hairline-strong)] underline-offset-4 hover:text-[var(--mint)]" aria-label={`${provider.clinic} 네이버 지도에서 보기, 새 창`}>네이버 지도 ↗</a><a href={`https://map.kakao.com/?q=${encodeURIComponent(provider.address ?? `${provider.region ?? ""} ${provider.clinic} ${provider.location_hint ?? ""}`.trim())}`} target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--hairline-strong)] underline-offset-4 hover:text-[var(--mint)]" aria-label={`${provider.clinic} 카카오맵에서 보기, 새 창`}>카카오맵 ↗</a></span>}
                     </div>)}
                     {(experienceNotes.length > 0 || consultationCheck) && (
-                      <div className="rounded-xl bg-[#f1f6ed] px-4 py-3 text-[13px] leading-6 text-[#4f634b]">
-                        <h4 className="font-semibold">{clinicConsultationLabel}</h4>
+                      <div className="rounded-xl bg-[var(--cream)] px-4 py-3 text-[13px] leading-6 text-[var(--color-muted)]">
+                        <h4 className="font-semibold text-[var(--color-carbon)]">{clinicConsultationLabel}</h4>
                         <div className="mt-1 space-y-2">
                           {experienceNotes.map((provider, index) => (
                             <p key={`${provider.clinic}-${index}`}>
-                              {providers.length > 1 && provider.clinic && <strong className="mr-1 font-semibold">{provider.clinic}</strong>}
+                              {providers.length > 1 && provider.clinic && <strong className="mr-1 font-semibold text-[var(--color-carbon)]">{provider.clinic}</strong>}
                               {provider.experience}
                             </p>
                           ))}
@@ -251,11 +251,11 @@ export default function ClinicRecommendationsList() {
                         </div>
                       </div>
                     )}
-                    {item.note && <p className={`rounded-xl px-3 py-3 text-xs leading-6 ${item.providers.length ? "bg-[#f7f9f3] text-[#7c896f]" : "bg-[#f4f5f1] text-[#707b68]"}`}>{item.note}</p>}
+                    {item.note && <p className="rounded-xl bg-[var(--cream)] px-3 py-3 text-xs leading-6 text-[var(--color-muted)]">{item.note}</p>}
                   </div>
                 </div>
-                <div className="border-t border-[#edf0e7] bg-[#fbfcf8] px-5 py-3 sm:px-6">
-                  <button type="button" onClick={() => void share(item)} className="rounded-md py-2 text-xs font-semibold text-[#567048]" aria-label={`${item.title} 항목 공유`}>이 항목 공유 ↗</button>
+                <div className="border-t border-[var(--hairline)] bg-[var(--cream)]/60 px-5 py-3 sm:px-6">
+                  <button type="button" onClick={() => void share(item)} className="rounded-md py-2 text-xs font-semibold text-[var(--color-carbon)] hover:text-[var(--mint)]" aria-label={`${item.title} 항목 공유`}>이 항목 공유 ↗</button>
                 </div>
               </article>;
             })}
@@ -263,9 +263,9 @@ export default function ClinicRecommendationsList() {
         )}
       </section>
       <footer className="shell mt-10">
-        <div className="flex flex-wrap items-start justify-between gap-5 border-t border-[#dce5d4] pt-7 text-xs leading-6 text-[#7d8973]">
+        <div className="flex flex-wrap items-start justify-between gap-5 border-t border-[var(--hairline)] pt-7 text-xs leading-6 text-[var(--color-muted)]">
           <p className="max-w-2xl">{clinicRecommendationMeta.notice}</p>
-          <Link href="/prices" className="font-semibold text-[#4b6640] underline underline-offset-4">시술 가격 참고표도 보기 ↗</Link>
+          <Link href="/prices" className="font-semibold text-[var(--mint)] underline underline-offset-4">시술 가격 참고표도 보기 ↗</Link>
         </div>
       </footer>
     </main>

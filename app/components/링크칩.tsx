@@ -3,7 +3,7 @@ export default function LinkChip({ href, label }: { href: string; label: string 
   const phone = href.startsWith("tel:");
   return (
     <a href={href} target={phone ? undefined : "_blank"} rel={phone ? undefined : "noopener noreferrer"}
-      className="rounded-full border border-[#cfe0d6] bg-white px-3 py-1.5 text-xs font-semibold text-[#2f5544] hover:bg-[#eef6f1]">
+      className="rounded-full border border-[var(--hairline)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--color-carbon)] transition hover:border-[#b8efe8] hover:bg-[var(--brand-soft)] hover:text-[#007a6e]">
       {label} ↗
     </a>
   );

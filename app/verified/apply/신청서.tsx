@@ -95,7 +95,7 @@ export default function VerifiedApplyForm({ kakaoUrl }: { kakaoUrl: string | nul
       <div id="apply-steps" className="shell max-w-3xl scroll-mt-20 pb-5">
         <p className="text-[14px] font-semibold text-[var(--color-carbon)]"><span className="text-[var(--brand)]">{step}</span> / 3 · {stepNames[step - 1]}</p>
         <ol className="mt-2 grid grid-cols-3 gap-1.5" aria-label="신청 단계">
-          {stepNames.map((name, index) => <li key={name} aria-current={step === index + 1 ? "step" : undefined} className={`h-1.5 rounded-full ${index < step ? "bg-[var(--brand)]" : "bg-[#e2ddd4]"}`}><span className="sr-only">{name}</span></li>)}
+          {stepNames.map((name, index) => <li key={name} aria-current={step === index + 1 ? "step" : undefined} className={`h-1.5 rounded-full ${index < step ? "bg-[var(--brand)]" : "bg-[var(--sand)]"}`}><span className="sr-only">{name}</span></li>)}
         </ol>
       </div>
 
@@ -167,7 +167,7 @@ export default function VerifiedApplyForm({ kakaoUrl }: { kakaoUrl: string | nul
           <span><strong className="text-[var(--color-carbon)]">[필수] 개인정보 수집·이용 동의</strong> — {consentText}</span>
         </GlassCheckbox>
 
-        {error && <p role="alert" className="text-[14px] font-semibold text-[var(--accent)]">{error}</p>}
+        {error && <p role="alert" className="text-[14px] font-semibold text-[var(--signal)]">{error}</p>}
         <div className="flex gap-2">
         <button type="button" onClick={() => goTo(2)} className="action-secondary">이전</button>
         <button type="submit" disabled={loading || !allChecked || !consent} className="action-primary flex-1 disabled:opacity-40 sm:flex-none">{loading ? <><span aria-hidden="true" className="cta-spinner" />보내는 중…</> : <>검증 신청하기<Arrow /></>}</button>

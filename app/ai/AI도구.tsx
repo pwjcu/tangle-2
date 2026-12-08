@@ -195,7 +195,7 @@ function QuestionTool({ L, language }: ToolProps) {
         </label>
         <button type="submit" disabled={loading || !treatment.trim()} className="action-primary w-full sm:w-auto disabled:opacity-50">{loading ? <><span aria-hidden="true" className="cta-spinner" />{L(copy.loading)}</> : <>{L(copy.make)}<Arrow /></>}</button>
       </form>
-      {error && <p role="alert" className="mt-4 text-[14px] text-[var(--accent)]">{error}</p>}
+      {error && <p role="alert" className="mt-4 text-[14px] text-[var(--signal)]">{error}</p>}
       {result && (
         <article className="mt-8 rounded-[22px] bg-[var(--cream)] p-5 sm:p-7 print:bg-white">
           <SourceTag ai={result.ai} L={L} />
@@ -239,7 +239,7 @@ function ReviewTool({ L, language }: ToolProps) {
   };
 
   const score = result?.check.score ?? 0;
-  const tone = score >= 60 ? "bg-[var(--accent)]" : score >= 35 ? "bg-amber-400" : "bg-[var(--brand)]";
+  const tone = score >= 60 ? "bg-[var(--signal)]" : score >= 35 ? "bg-amber-400" : "bg-[var(--mint)]";
 
   return (
     <div>
@@ -258,7 +258,7 @@ function ReviewTool({ L, language }: ToolProps) {
         <p className="-mt-2 text-right text-[12px] text-[var(--color-muted)]">{text.length} / 3000</p>
         <button type="submit" disabled={loading || !text.trim()} className="action-primary w-full sm:w-auto disabled:opacity-50">{loading ? <><span aria-hidden="true" className="cta-spinner" />{L(copy.loading)}</> : <>{L(copy.check)}<Arrow /></>}</button>
       </form>
-      {error && <p role="alert" className="mt-4 text-[14px] text-[var(--accent)]">{error}</p>}
+      {error && <p role="alert" className="mt-4 text-[14px] text-[var(--signal)]">{error}</p>}
       {result && (
         <article className="mt-8 rounded-[22px] bg-[var(--cream)] p-5 sm:p-7">
           <SourceTag ai={result.ai} L={L} />
@@ -330,7 +330,7 @@ function TranslateTool({ L, language }: ToolProps) {
         </label>
         <button type="submit" disabled={loading || !text.trim()} className="action-primary w-full sm:w-auto disabled:opacity-50">{loading ? <><span aria-hidden="true" className="cta-spinner" />{L(copy.loading)}</> : <>{L(copy.translateBtn)}<Arrow /></>}</button>
       </form>
-      {error && <p role="alert" className="mt-4 text-[14px] text-[var(--accent)]">{error} {error === L(copy.unavailable) && <Link href="/global" className="font-semibold underline">/global</Link>}</p>}
+      {error && <p role="alert" className="mt-4 text-[14px] text-[var(--signal)]">{error} {error === L(copy.unavailable) && <Link href="/global" className="font-semibold underline">/global</Link>}</p>}
       {result && (
         <article className="mt-8 rounded-[22px] bg-[var(--cream)] p-5 sm:p-7">
           <SourceTag ai L={L} />

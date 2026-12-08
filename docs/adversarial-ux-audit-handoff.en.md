@@ -14,7 +14,7 @@ Read these repository files first before forming any opinion:
 2. `AGENTS.md`
 3. `docs/ux-audit-20-journeys-2026-12.md`
 4. `app/globals.css`, `app/layout.tsx`, `app/page.tsx`
-5. `app/components/홈탐색.tsx`, `app/components/데이터스토리.tsx`, `app/components/리퀴드프리즘.tsx`, `app/components/UI위젯.tsx`, `app/components/사이트헤더.tsx`, `app/components/하단탭.tsx`
+5. `app/components/홈탐색.tsx`, `app/components/데이터스토리.tsx`, `app/components/리퀴드프리뷰카드.tsx`, `app/components/탱글로고.tsx`, `app/components/UI위젯.tsx`, `app/components/사이트헤더.tsx`, `app/components/하단탭.tsx`
 6. `app/clinics/서울경험추천목록.tsx`, `app/prices/page.tsx`, `app/prices/[treatment]/page.tsx`, `app/guide/breast/page.tsx`, `app/ai/AI도구.tsx`, `app/verified/page.tsx`
 
 If a browser tool is available, inspect `https://tangle.kr` (or local `npm run dev`) at BOTH **375×812 (iPhone)** and **1440×900 (Desktop)**, capturing screenshots and checking computed contrast, horizontal overflow, Three.js frame time, and scroll-triggered counter animations.
@@ -40,7 +40,8 @@ Benchmark strictly against:
 - **Apple HIG (Liquid Glass):** Is translucency legible over both light and dark scrolled content? Do floating chrome elements (`사이트헤더`, `하단탭` dock, `ChatBot` FAB) ever collide or obscure text/CTAs on 375px screens?
 - **Toss Design System (TDS):** Are kinetic numbers (`데이터스토리.tsx`) instant to comprehend with zero horizontal digit jitter (`tabular-nums`), clear visual hierarchy, and honest simulation disclaimers? Does switching tabs feel crisp without layout shift (CLS)?
 - **Karrot SEED Design:** Are semantic tokens (`design-seed.json`) respected consistently across ALL pages, or do legacy pages (`/recommend`, `/booking`, `/category/[name]`, `/treatment/[id]`) drift visually into an older aesthetic?
-- **Three.js (`리퀴드프리즘.tsx`):** Check bundle impact, mobile GPU cost, intersection pause, `prefers-reduced-motion` fallback, and whether the 3D sculpture elevates the brand or distracts from the primary search task.
+- **Interactive 3D Liquid Glass Preview Stack (`리퀴드프리뷰카드.tsx`):** Check pointer tilt smoothness on both desktop mouse and 375px touch (`touch-action: pan-y`), legibility of layered glass cards, and whether the interactive price tabs genuinely clarify the platform's value in under 2 seconds.
+- **No-AI-Tell Typography & Palette Audit:** Verify ZERO headings (`h1/h2/h3`) end with trailing periods (`.`), and confirm the Pure White + Monochrome Obsidian (`#111315`) + Aqua-Mint (`#009e8e`) palette has ZERO leftover legacy beige/forest-green/orange hex values.
 
 ### D. 20-Journey Stress Test & Information Architecture Attack
 Audit the 20 journeys in `docs/ux-audit-20-journeys-2026-12.md` and try to BREAK at least 5 of them:
