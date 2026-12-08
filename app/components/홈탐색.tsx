@@ -16,7 +16,7 @@ export default function HomeExplore() {
         <div>
           <p className="eyebrow">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--mint)]" />
-            탱글한 너를 위한 투명한 기준 · 광고비 0원
+            광고비 0원 · 투명한 기준
           </p>
           <h1
             id="explore-title"
@@ -24,18 +24,15 @@ export default function HomeExplore() {
             className="balance mt-5 text-[clamp(2.25rem,5vw,3.9rem)] font-extrabold leading-[1.12] tracking-[-0.048em] text-[var(--color-carbon)]"
           >
             병원 가기 전,<br />
-            <span className="text-[var(--mint)]">숫자와 기준</span>부터 확인하세요
+            <span className="text-[var(--mint)]">숫자와 기준</span>부터
           </h1>
-          <p className="mt-5 max-w-[500px] text-[16px] leading-7 text-[var(--color-muted)] sm:text-[17px] sm:leading-8">
-            광고 후기를 걷어낸 병원 정보와 규격별 공개 시술 가격을 한곳에 모았습니다. 불필요한 시술과 헛걸음을 상담 전에 줄이세요.
-          </p>
 
           {/* 리퀴드 글라스 즉시 검색 */}
           <form
             action="/prices"
             role="search"
             aria-label="시술 가격 검색"
-            className="glass-surface mt-8 flex items-center gap-2 rounded-[20px] p-1.5 transition focus-within:border-[var(--mint)]/60"
+            className="glass-surface mt-7 flex items-center gap-2 rounded-[20px] p-1.5 transition focus-within:border-[var(--mint)]/60"
           >
             <label htmlFor="home-query" className="sr-only">시술명 또는 규격</label>
             <input

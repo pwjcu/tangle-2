@@ -27,10 +27,10 @@ const homeContent: Record<
   }
 > = {
   ko: {
-    heroEyebrow: "광고 없는 병원 정보",
-    heroTitle: ["병원 가기 전,", "탱글에서 먼저", "확인하세요"],
+    heroEyebrow: "광고비 0원 · 투명한 기준",
+    heroTitle: ["병원 가기 전,", "숫자와 기준부터"],
     heroBody:
-      "광고 없이 선별한 피부·성형·치과 병원 정보와 서울 병원의 규격별 공개 시술 가격을 한눈에 비교하세요.",
+      "광고 없는 병원 정보와 규격별 공개 시술 가격",
     secondaryCta: "시술 가격 비교하기",
     categoryEyebrow: "시술 가격",
     categoryTitle: ["상담 전에, 가격부터"],
@@ -178,9 +178,9 @@ export default function Home() {
   );
 
   const aiItems = [
-    { href: "/ai#questions", title: ko ? "상담 질문지" : "AI question sheet", body: ko ? "내 고민과 예산에 맞춰 진료실에서 꼭 물어볼 질문을 정리합니다." : "Personal questions to bring to your clinic consultation." },
-    { href: "/ai#review", title: ko ? "가짜 후기 필터" : "Fake-review filter", body: ko ? "후기 글의 협찬·체험단 신호와 사진의 AI·보정 흔적을 점검합니다." : "Spot sponsored text and AI or retouched before/after photos." },
-    { href: "/ai#translate", title: ko ? "병원 번역" : "AI clinic interpreter", body: ko ? "증상과 주의사항을 병원 직원에게 바로 보여줄 한국어로 바꿉니다." : "Show clear Korean medical sentences directly to clinic staff." },
+    { href: "/ai#questions", title: ko ? "상담 질문지" : "AI question sheet", body: ko ? "진료실 필수 질문 정리" : "Personal questions for your consultation" },
+    { href: "/ai#review", title: ko ? "가짜 후기 필터" : "Fake-review filter", body: ko ? "협찬 글·AI 보정 사진 점검" : "Spot sponsored text & retouched photos" },
+    { href: "/ai#translate", title: ko ? "병원 번역" : "AI clinic interpreter", body: ko ? "직원에게 보여줄 한국어 카드" : "Korean medical cards for clinic staff" },
   ];
 
   return (
@@ -226,10 +226,8 @@ export default function Home() {
               <h2 id="ai-title" className="type-section mt-4">
                 {ko ? "광고 없이 데이터로 답하는\n탱글 AI" : "Tangle AI, built on ad-free data"}
               </h2>
-              <p className="mt-4 max-w-md text-[15px] leading-7 text-[var(--color-muted)]">
-                {ko
-                  ? "탱글의 병원 정보와 공개 시술 가격 데이터만 근거로 상담 준비를 돕습니다. 로그인 없이 무료로 바로 쓸 수 있습니다."
-                  : "Ask about Tangle's clinic directory and published prices, prepare consultation questions, or check reviews for advertising signals."}
+              <p className="mt-3 text-[15px] text-[var(--color-muted)]">
+                {ko ? "로그인 없이 무료로 바로 씁니다" : "Free to use · no sign-up required"}
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <button type="button" onClick={openTangleChat} className="action-primary">
@@ -271,7 +269,6 @@ export default function Home() {
               <h2 id="global-title" className="mt-3 whitespace-pre-line text-[1.6rem] font-bold leading-snug tracking-[-0.03em] sm:text-[2.1rem]">
                 {globalGuideCopy.title[language]}
               </h2>
-              <p className="mt-3 text-[15px] leading-7 text-white/80">{globalGuideCopy.intro[language]}</p>
             </div>
             <Link href="/global" className="inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 text-[15px] font-semibold text-[var(--brand)] transition hover:bg-[var(--sand)]">
               {t("nav.global")}<Arrow />

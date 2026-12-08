@@ -23,7 +23,7 @@ const scenarios: Scenario[] = [
     trialCost: 240,
     informedCost: 148,
     savingRate: 38,
-    summary: "중복 패키지와 불필요한 추가 샷을 덜어내고, 규격이 확인된 시술만 선택했을 때의 연간 비교 예시입니다.",
+    summary: "중복 패키지·추가 샷 제외 예시",
   },
   {
     id: "surgery",
@@ -31,7 +31,7 @@ const scenarios: Scenario[] = [
     trialCost: 850,
     informedCost: 560,
     savingRate: 34,
-    summary: "충동적인 복합 수술이나 재수술 위험을 줄이고, 체형·기준에 맞는 단일 계획을 세웠을 때의 비교 예시입니다.",
+    summary: "불필요한 복합·재수술 예방 예시",
   },
   {
     id: "dental",
@@ -39,7 +39,7 @@ const scenarios: Scenario[] = [
     trialCost: 320,
     informedCost: 215,
     savingRate: 33,
-    summary: "재료·포함 항목을 사전에 비교해 과잉 보철과 불필요한 추가 처치를 예방했을 때의 비교 예시입니다.",
+    summary: "과잉 보철·추가 처치 제외 예시",
   },
 ];
 
@@ -71,9 +71,6 @@ export default function DataStorySection() {
               <p className="text-[13px] font-semibold text-[var(--color-muted)]">시중에 쌓인 온라인 병원·시술 후기 (추산)</p>
               <p className="mt-3 text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-none tracking-[-0.045em] text-[var(--color-carbon)]">
                 <AnimatedCounter value={1200000} suffix="+건" duration={1700} />
-              </p>
-              <p className="mt-4 max-w-md text-[15px] leading-7 text-[var(--color-muted)]">
-                체험단·후기 할인 이벤트·보정 사진·단순 칭찬 글이 섞여 있어, 겉모습만으로는 실제 경험과 광고를 가려내기 어렵습니다.
               </p>
             </div>
 
@@ -108,7 +105,7 @@ export default function DataStorySection() {
               <p className="eyebrow">SMART PREVENTION</p>
               <h2 className="mt-4 text-[1.9rem] font-extrabold leading-[1.2] tracking-[-0.04em] text-[var(--color-carbon)] sm:text-[2.6rem] lg:text-[3rem]">
                 불필요한 시술과 과잉 진료,<br />
-                상담 전에 미리 예방하세요
+                상담 전에 미리
               </h2>
             </div>
 
@@ -146,7 +143,6 @@ export default function DataStorySection() {
                 <AnimatedCounter value={current.trialCost} suffix="만 원" duration={950} />
               </p>
               <div className="mt-5 h-2 w-full rounded-full bg-[#e8edf1]" aria-hidden="true" />
-              <p className="mt-3 text-[13px] leading-6 text-[var(--color-muted)]">규격 비교 없이 현장 권유에 따라 반복 결제한 경우</p>
             </div>
 
             <div>
@@ -160,7 +156,6 @@ export default function DataStorySection() {
                   style={{ width: `${informedRatio}%` }}
                 />
               </div>
-              <p className="mt-3 text-[13px] leading-6 text-[var(--color-muted)]">샷 수·용량·공개 가격을 확인하고 필요한 진료만 선택</p>
             </div>
 
             <div className="glass-surface flex flex-col justify-between rounded-[28px] p-6 sm:p-7">
@@ -178,7 +173,7 @@ export default function DataStorySection() {
           </div>
 
           <p className="mt-8 text-[12px] leading-6 text-[var(--color-muted)]">
-            * 위 수치와 절감률은 상담 전 규격·가격을 비교하는 합리적 소비의 이해를 돕기 위한 예시 시뮬레이션이며, 실제 진료비와 효과는 병원 및 개인 상태에 따라 달라집니다.
+            * 상담 전 비교 이해를 돕기 위한 예시이며, 실제 비용은 병원·상태에 따라 다릅니다.
           </p>
         </div>
 
@@ -192,13 +187,10 @@ export default function DataStorySection() {
               <AnimatedCounter value={2} suffix="시간" duration={1100} className="text-[var(--color-carbon)]" />
             </p>
             <h3 className="mt-5 text-[1.25rem] font-bold tracking-[-0.025em] text-[var(--color-carbon)]">
-              나에게 맞는 병원 찾으려 예약하고 날린 시간, 헛걸음까지 줄이세요
+              병원 찾느라 버린 시간과 헛걸음
             </h3>
-            <p className="mt-3 text-[15px] leading-7 text-[var(--color-muted)]">
-              발품 팔아 상담실을 돌며 같은 질문을 반복할 필요 없이, 공개 가격표와 상담 체크리스트로 핵심 후보만 먼저 추려 보세요.
-            </p>
             <Link href="/prices" className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--color-carbon)] underline decoration-[var(--mint)]/50 underline-offset-4 hover:text-[var(--mint)] hover:decoration-[var(--mint)]">
-              규격별 공개 가격표 보기<Arrow />
+              가격표 보기<Arrow />
             </Link>
           </div>
 
@@ -208,13 +200,10 @@ export default function DataStorySection() {
               <AnimatedCounter value={8} suffix="가지 서류 검증" duration={1150} />
             </p>
             <h3 className="mt-5 text-[1.25rem] font-bold tracking-[-0.025em] text-[var(--color-carbon)]">
-              오진료를 예방하고, 신뢰할 수 있는 의료진에게 진료받으세요
+              의사면허·학위·행정처분·CCTV 기준 확인
             </h3>
-            <p className="mt-3 text-[15px] leading-7 text-[var(--color-muted)]">
-              의사면허·학위·행정처분·수술실 CCTV 운영 여부까지 서류로 확인하는 기준을 공개합니다. 탱글은 병원으로부터 광고비 0원을 원칙으로 합니다.
-            </p>
             <Link href="/verified" className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--color-carbon)] underline decoration-[var(--mint)]/50 underline-offset-4 hover:text-[var(--mint)] hover:decoration-[var(--mint)]">
-              서류 검증 기준 확인하기<Arrow />
+              서류 검증 기준 보기<Arrow />
             </Link>
           </div>
         </div>

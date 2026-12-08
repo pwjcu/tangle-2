@@ -119,25 +119,22 @@ export default function AITools() {
   return (
     <main className="min-h-screen pb-28">
       <SiteHeader />
-      <section className="shell pb-8 pt-10 sm:pt-14" aria-labelledby="ai-title">
-        <p className="eyebrow mb-5"><span className="rounded-md bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-bold text-white">AI</span>{L(copy.eyebrow)}</p>
+      <section className="shell pb-6 pt-10 sm:pt-14" aria-labelledby="ai-title">
+        <p className="eyebrow mb-4"><span className="rounded-md bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-bold text-white">AI</span>{L(copy.eyebrow)}</p>
         <h1 id="ai-title" className="type-title whitespace-pre-line">{L(copy.title)}</h1>
-        <p className="mt-6 max-w-2xl text-[16px] leading-8 text-[var(--color-muted)]">{L(copy.intro)}</p>
       </section>
 
       <section className="shell grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="AI tools">
         <button type="button" onClick={openTangleChat} className="rounded-[22px] bg-[var(--brand)] p-5 text-left text-white transition hover:opacity-95">
-          <p className="text-[12px] font-bold tracking-wider text-white/70">01</p>
-          <p className="mt-2 text-[18px] font-bold">{L(copy.chat)}</p>
-          <p className="mt-2 text-[14px] leading-6 text-white/80">{L(copy.chatBody)}</p>
-          <p className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold">{L(copy.chatCta)}<Arrow /></p>
+          <p className="text-[18px] font-bold">{L(copy.chat)}</p>
+          <p className="mt-1.5 text-[13.5px] leading-6 text-white/80">{L(copy.chatBody)}</p>
+          <p className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold">{L(copy.chatCta)}<Arrow /></p>
         </button>
-        {tabs.map((tab, index) => (
+        {tabs.map((tab) => (
           <button key={tab.id} type="button" onClick={() => select(tab.id)} aria-pressed={tool === tab.id}
-            className={`rounded-[22px] border p-5 text-left transition ${tool === tab.id ? "border-[var(--brand)] bg-white shadow-[0_10px_30px_rgba(23,58,49,0.08)]" : "border-[var(--color-silver-mist)] bg-white/60 hover:bg-white"}`}>
-            <p className="text-[12px] font-bold tracking-wider text-[var(--accent)]">0{index + 2}</p>
-            <p className="mt-2 text-[18px] font-bold text-[var(--color-carbon)]">{L(tab.title)}</p>
-            <p className="mt-2 text-[14px] leading-6 text-[var(--color-muted)]">{L(tab.body)}</p>
+            className={`rounded-[22px] border p-5 text-left transition ${tool === tab.id ? "border-[var(--brand)] bg-white shadow-[0_10px_30px_rgba(17,19,21,0.08)]" : "border-[var(--color-silver-mist)] bg-white/60 hover:bg-white"}`}>
+            <p className="text-[18px] font-bold text-[var(--color-carbon)]">{L(tab.title)}</p>
+            <p className="mt-1.5 text-[13.5px] leading-6 text-[var(--color-muted)]">{L(tab.body)}</p>
           </button>
         ))}
       </section>

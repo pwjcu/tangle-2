@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { QuoteConnectionNotice, useQuoteConnection } from "../components/견적연결";
 import type { SupportedLanguage } from "../../lib/i18n";
-import { commonUi, localizeCategoryName } from "../../lib/localizedUi";
+import { localizeCategoryName } from "../../lib/localizedUi";
 import { treatmentCategories } from "../../lib/siteContent";
 import { useLanguage } from "../components/LanguageProvider";
 import { GlassCheckbox, GlassSelect } from "../components/UI위젯";
@@ -151,12 +151,15 @@ const requestCopy: Record<
 const draftKey = "tangle-quote-login-draft-v1";
 const initialForm = { category: "리프팅", budget: "", preferred_area: "서울", symptom: "" };
 
+const quickChipsKo = ["탄력·리프팅 고민", "자연스러운 변화", "다운타임 짧게", "예산 내 추가 권유 없이", "원장님 직접 시술"];
+const quickChipsEn = ["Lifting & firmness", "Natural result", "Minimal downtime", "No upselling", "Doctor-performed"];
+
 export default function RequestPage() {
   const router = useRouter();
   const { language } = useLanguage();
   const copy = requestCopy[language];
-  const ui = commonUi[language];
   const english = language !== "ko";
+  const quickChips = english ? quickChipsEn : quickChipsKo;
   const connection = useQuoteConnection("/request");
   const [formData, setFormData] = useState(initialForm);
   const [loading, setLoading] = useState(false);
@@ -214,63 +217,88 @@ export default function RequestPage() {
     } catch (reason) { setError(reason instanceof Error ? reason.message : copy.alerts.fail); }
     finally { setLoading(false); }
   }
-  return <main className="shell py-8">
+  function toggleChip(chip: string) {
+    setFormData((previous) => {
+      const current = previous.symptom.trim();
+      if (current.includes(chip)) return previous;
+      const next = current ? `${current}, ${chip}` : chip;
+      return { ...previous, symptom: next.slice(0, 2000) };
+    });
+  }
+
+  return <main className="shell max-w-2xl py-8 pb-28">
     <nav className="mb-8 flex items-center justify-between gap-4" aria-label={english ? "Request navigation" : "요청 메뉴"}>
       <Link href="/" className="ghost-link">탱글</Link>
       <Link href="/my" className="action-secondary">{english ? "My offers" : "받은 제안함"}</Link>
     </nav>
-    <section className="rounded-[32px] bg-white p-6 sm:p-9">
-      <p className="eyebrow">{english ? "CLINIC OFFERS" : "상담 준비"}</p>
-      <h1 className="type-section mt-4">{english ? "Request clinic offers" : "병원 역제안 요청서"}</h1>
-      <p className="mt-4 type-copy">{english ? "Compare your budget, goals, recovery time, and questions before contacting a clinic." : "원하는 시술과 예산을 먼저 적어 두세요. 병원이 보낸 시술 계획과 비용은 받은 제안함에서 비교할 수 있어요."}</p>
-      <div className="mt-6"><QuoteConnectionNotice {...connection} english={english} /></div>
+    <section className="rounded-[28px] border border-[var(--hairline)] bg-white p-6 sm:p-8">
+      <p className="eyebrow">{english ? "CLINIC OFFERS" : "역제안"}</p>
+      <h1 className="type-section mt-3">{english ? "Request clinic offers" : "병원 역제안 요청서"}</h1>
+      <div className="mt-5"><QuoteConnectionNotice {...connection} english={english} /></div>
     </section>
-    <div className="mt-5 grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
-      <form onSubmit={handleSubmit} className="rounded-[28px] bg-white p-6 sm:p-8">
-        {connection.enabled && <div className="mb-6 rounded-2xl bg-[var(--color-porcelain-gray)] p-4">
-          {connection.userId ? <p className="text-sm">{english ? "Request account" : "요청 계정"}: {connection.email || (english ? "Email missing" : "이메일 없음")}</p> : <button type="button" onClick={() => void login()} className="action-secondary">{english ? "Log in with Kakao" : "초안을 유지하고 카카오 로그인"}</button>}
-        </div>}
-        <fieldset disabled={loading} className="grid gap-6 sm:grid-cols-2">
-          <div className="space-y-2"><span className="block text-sm font-semibold">{english ? copy.labels.category : "시술 카테고리"}</span>
-            <GlassSelect
-              value={formData.category}
-              onChange={(value) => setFormData((previous) => ({ ...previous, category: value }))}
-              ariaLabel={english ? copy.labels.category : "시술 카테고리"}
-              className="w-full [&>button]:w-full [&>button]:rounded-[18px]"
-              options={[
-                ...treatmentCategories.map((category) => ({ value: category.name, label: localizeCategoryName(category.name, language) })),
-                { value: "기타", label: copy.labels.other },
-              ]}
-            />
+    <form onSubmit={handleSubmit} className="mt-5 rounded-[28px] border border-[var(--hairline)] bg-white p-6 sm:p-8">
+      {connection.enabled && <div className="mb-6 rounded-2xl bg-[var(--cream)] p-4">
+        {connection.userId ? <p className="text-sm">{english ? "Request account" : "요청 계정"}: {connection.email || (english ? "Email missing" : "이메일 없음")}</p> : <button type="button" onClick={() => void login()} className="action-secondary">{english ? "Log in with Kakao" : "초안을 유지하고 카카오 로그인"}</button>}
+      </div>}
+      <fieldset disabled={loading} className="grid gap-5 sm:grid-cols-2">
+        <div className="space-y-2"><span className="block text-sm font-semibold">{english ? copy.labels.category : "시술 카테고리"}</span>
+          <GlassSelect
+            value={formData.category}
+            onChange={(value) => setFormData((previous) => ({ ...previous, category: value }))}
+            ariaLabel={english ? copy.labels.category : "시술 카테고리"}
+            className="w-full [&>button]:w-full [&>button]:rounded-[18px]"
+            options={[
+              ...treatmentCategories.map((category) => ({ value: category.name, label: localizeCategoryName(category.name, language) })),
+              { value: "기타", label: copy.labels.other },
+            ]}
+          />
+        </div>
+        <label className="space-y-2"><span className="text-sm font-semibold">{english ? copy.labels.budget : "예산 상한 (만원)"}</span>
+          <input type="number" name="budget" value={formData.budget} onChange={handleChange} min="0.1" max="100000" step="0.1" inputMode="decimal" required className="field" placeholder="예: 120" />
+        </label>
+        <label className="space-y-2 sm:col-span-2"><span className="text-sm font-semibold">{english ? copy.labels.area : "선호 지역"}</span>
+          <input name="preferred_area" value={formData.preferred_area} onChange={handleChange} maxLength={100} required className="field" placeholder={english ? "e.g. Seoul Gangnam, Seongsu" : "예: 서울 강남, 성수"} />
+        </label>
+        <div className="space-y-2 sm:col-span-2">
+          <label htmlFor="request-symptom" className="block text-sm font-semibold">{english ? copy.labels.concern : "원하는 조건 · 고민 (탭해서 빠르게 입력)"}</label>
+          <div className="flex flex-wrap gap-1.5">
+            {quickChips.map((chip) => {
+              const added = formData.symptom.includes(chip);
+              return (
+                <button
+                  key={chip}
+                  type="button"
+                  onClick={() => toggleChip(chip)}
+                  className={`rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition ${
+                    added
+                      ? "border-[var(--mint)] bg-[var(--brand-soft)] text-[#007a6e]"
+                      : "border-[var(--hairline)] bg-[var(--cream)] text-[var(--color-muted)] hover:border-[var(--mint)] hover:text-[var(--color-carbon)]"
+                  }`}
+                >
+                  + {chip}
+                </button>
+              );
+            })}
           </div>
-          <label className="space-y-2"><span className="text-sm font-semibold">{english ? copy.labels.budget : "예산 상한 (만원)"}</span>
-            <input type="number" name="budget" value={formData.budget} onChange={handleChange} min="0.1" max="100000" step="0.1" inputMode="decimal" required className="field" placeholder="예: 120" />
-          </label>
-          <label className="space-y-2 sm:col-span-2"><span className="text-sm font-semibold">{english ? copy.labels.area : "선호 지역"}</span>
-            <input name="preferred_area" value={formData.preferred_area} onChange={handleChange} maxLength={100} required className="field" placeholder={english ? "e.g. Seoul Gangnam, Seongsu" : "예: 서울 강남, 성수"} />
-          </label>
-          <label className="space-y-2 sm:col-span-2"><span className="text-sm font-semibold">{english ? copy.labels.concern : "고민과 확인하고 싶은 점"}</span>
-            <textarea name="symptom" value={formData.symptom} onChange={handleChange} minLength={5} maxLength={2000} rows={7} required className="field resize-y" placeholder={copy.placeholders.concern} />
-            <span className="block text-right text-xs text-[var(--color-muted)]">{formData.symptom.length}/2000</span>
-          </label>
-        </fieldset>
-        <p className="mt-3 text-sm leading-6 text-[var(--color-muted)]">{english ? "Include only what is needed for a first consultation. Do not enter phone numbers or identity documents here." : "첫 상담에 필요한 고민만 적어 주세요. 전화번호나 신분증 정보는 입력하지 않아도 됩니다."}</p>
-        {connection.enabled && (
-          <GlassCheckbox checked={consent} onChange={setConsent} required className="mt-5 text-sm leading-6">
-            <span>{english ? "I agree to share these consultation notes with approved partner clinics for quote proposals." : "견적 제안을 받기 위해 이 상담 내용을 승인된 병원 계정에 공유하는 데 동의합니다."}</span>
-          </GlassCheckbox>
-        )}
-        {(error || connection.error) && <p role="alert" className="mt-4 text-sm text-red-700">{error || connection.error}</p>}
-        {message && <p role="status" className="mt-4 text-sm text-emerald-800">{message}</p>}
-        <div className="mt-6 flex flex-wrap gap-3">
+          <textarea id="request-symptom" name="symptom" value={formData.symptom} onChange={handleChange} minLength={5} maxLength={2000} rows={4} required className="field resize-y" placeholder={english ? "Keywords are enough (e.g. jawline lifting, minimal downtime)" : "짧게 키워드만 적어도 됩니다 (예: 턱선 리프팅, 다운타임 짧게)"} />
+        </div>
+      </fieldset>
+      {connection.enabled && (
+        <GlassCheckbox checked={consent} onChange={setConsent} required className="mt-5 text-sm leading-6">
+          <span>{english ? "I agree to share these consultation notes with approved partner clinics for quote proposals." : "견적 제안을 받기 위해 이 상담 내용을 승인된 병원 계정에 공유하는 데 동의합니다."}</span>
+        </GlassCheckbox>
+      )}
+      {(error || connection.error) && <p role="alert" className="mt-4 text-sm text-[var(--signal)]">{error || connection.error}</p>}
+      {message && <p role="status" className="mt-4 text-sm text-[#007a6e]">{message}</p>}
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-3">
           <button type="button" onClick={() => void copyNotes()} className="action-secondary">{english ? "Copy notes" : "상담 메모 복사"}</button>
           {connection.enabled && <button type="submit" disabled={loading || !connection.userId || !connection.email} className="action-primary disabled:opacity-50">{loading ? copy.submitting : copy.submit}</button>}
         </div>
-      </form>
-      <aside className="space-y-4">
-        {copy.tips.slice(0, 2).map((tip) => <section key={tip.title} className="rounded-[28px] bg-white p-6"><h2 className="text-xl font-semibold">{tip.title}</h2><p className="mt-3 type-copy">{tip.body}</p></section>)}
-        <section className="rounded-[28px] bg-[var(--color-porcelain-gray)] p-6"><h2 className="text-xl font-semibold">{english ? "Explore Seoul clinics" : "서울 추천 기록도 함께 확인"}</h2><p className="mt-3 type-copy">{english ? "Personal experience records help prepare questions. Verify the current clinic and doctor before contacting them." : "경험 기반 추천 기록에서 시술별 병원과 원장님을 살펴보고, 현재 소속과 진료 여부를 확인해 보세요."}</p><Link href="/clinics" className="action-secondary mt-5">{english ? "Browse records" : "서울 추천 보기"} {ui.open}</Link></section>
-      </aside>
-    </div>
+        <Link href="/clinics" className="text-[13px] font-semibold text-[var(--color-muted)] underline-offset-4 hover:text-[var(--mint)] hover:underline">
+          {english ? "Browse clinics →" : "병원 탐색 보기 →"}
+        </Link>
+      </div>
+    </form>
   </main>;
 }
